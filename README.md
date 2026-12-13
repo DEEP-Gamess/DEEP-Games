@@ -1,115 +1,197 @@
-# 🪙 GoldCoin
 
-### Your golden journey starts here.
+<div align="center">
 
-\<p align="center">   \<strong>A game by RAVEN Games\</strong> \</p>
+<img src="https://img.shields.io/badge/RAVEN_GAMES-151515?style=for-the-badge&labelColor=D9A441" />
 
-\<p align="center">   \<a href="[https://github.com/kesug-slots/raven-games/releases/latest/download/GoldCoin.exe](https://github.com/kesug-slots/raven-games/releases/latest/download/GoldCoin.exe)">     \<img src="[https://img.shields.io/badge/Windows-DOWNLOAD-DAA520?style=for-the-badge&logo=windows&logoColor=white](https://img.shields.io/badge/Windows-DOWNLOAD-DAA520?style=for-the-badge\&logo=windows\&logoColor=white)" />   \</a>   \<a href="[https://github.com/kesug-slots/raven-games/releases/latest/download/GoldCoin.apk](https://github.com/kesug-slots/raven-games/releases/latest/download/GoldCoin.apk)">     \<img src="[https://img.shields.io/badge/Android-DOWNLOAD-3DDC84?style=for-the-badge&logo=android&logoColor=white](https://img.shields.io/badge/Android-DOWNLOAD-3DDC84?style=for-the-badge\&logo=android\&logoColor=white)" />   \</a> \</p>
+# 🪙 GOLDCOIN
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Platform-Windows%20%7C%20Android-222222?style=flat-square](https://img.shields.io/badge/Platform-Windows%20%7C%20Android-222222?style=flat-square)" />   \<img src="[https://img.shields.io/badge/Genre-Idle%20%2F%20Clicker-D6A642?style=flat-square](https://img.shields.io/badge/Genre-Idle%20%2F%20Clicker-D6A642?style=flat-square)" />   \<img src="[https://img.shields.io/badge/Studio-RAVEN%20Games-black?style=flat-square](https://img.shields.io/badge/Studio-RAVEN%20Games-black?style=flat-square)" /> \</p>
+### YOUR GOLDEN JOURNEY STARTS HERE.
 
----
+**An independent game by RAVEN Games**
 
-## ✨ Welcome to GoldCoin
+<img src="https://img.shields.io/badge/STATUS-RELEASED-D9A441?style=for-the-badge" />
+<img src="https://img.shields.io/badge/WINDOWS-AVAILABLE-333333?style=for-the-badge&logo=windows&logoColor=white" />
+<img src="https://img.shields.io/badge/ANDROID-AVAILABLE-269B55?style=for-the-badge&logo=android&logoColor=white" />
 
-**GoldCoin** — это игра, в которой всё начинается с одной монеты.
+<br/>
 
-Зарабатывай внутриигровую валюту, покупай улучшения, развивай свой прогресс и постепенно создавай собственную золотую империю.
+<a href="https://github.com/kesug-slots/raven-games/releases/latest/download/GoldCoin.exe">
+<img src="https://img.shields.io/badge/⬇_DOWNLOAD_FOR_WINDOWS-62_MB-D9A441?style=for-the-badge&logo=windows&logoColor=white" />
+</a>
 
-Начни с малого. Продумай развитие. Собери своё состояние.
+<a href="https://github.com/kesug-slots/raven-games/releases/latest/download/GoldCoin.apk">
+<img src="https://img.shields.io/badge/⬇_DOWNLOAD_FOR_ANDROID-2_MB-269B55?style=for-the-badge&logo=android&logoColor=white" />
+</a>
 
-\<p align="center">   \<strong>COLLECT. UPGRADE. BECOME RICH.\</strong> \</p>
+<br/><br/>
 
----
+**COLLECT · UPGRADE · DEVELOP · PROSPER**
 
-## 🎮 Game Features
-
-| Feature            | Description                                         |
-| ------------------ | --------------------------------------------------- |
-| 🪙 Coin Collection | Собирай игровые монеты и увеличивай баланс          |
-| ⚡ Upgrades         | Улучшай возможности и ускоряй развитие              |
-| 📈 Progression     | Развивайся и отслеживай игровой прогресс            |
-| 🤖 Automation      | Используй механики автоматического заработка        |
-| 👤 Player Profile  | Следи за своей статистикой                          |
-| 🎨 Game Interface  | Наслаждайся тёмным интерфейсом с золотыми акцентами |
+</div>
 
 ---
 
-## 💻 Available Platforms
+<div align="center">
 
-GoldCoin доступен в виде отдельных приложений.
+## ✨ ABOUT GOLDCOIN
 
-### Windows
+*One coin. Countless possibilities.*
 
-\<p>   \<img src="[https://img.shields.io/badge/Windows-EXE-0078D4?style=for-the-badge&logo=windows&logoColor=white](https://img.shields.io/badge/Windows-EXE-0078D4?style=for-the-badge\&logo=windows\&logoColor=white)" /> \</p>
+</div>
 
-- Формат: `.exe`
-- Размер сборки: около 62 MB
-- Отдельное окно приложения.
+GoldCoin — игра, где всё начинается с одной монеты.
 
-[**⬇ DOWNLOAD GOLDCOIN FOR WINDOWS**](https://github.com/kesug-slots/raven-games/releases/latest/download/GoldCoin.exe)
+Зарабатывай внутриигровую валюту, приобретай улучшения, развивай свой прогресс и постепенно создавай собственную золотую империю.
 
-### Android
-
-\<p>
-&#x20; \<img src="[https://img.shields.io/badge/Android-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white](https://img.shields.io/badge/Android-APK-3DDC84?style=for-the-badge\&logo=android\&logoColor=white)" />
-\</p>
-
-- Формат: `.apk`
-- Размер сборки: около 2 MB
-- Установка на Android-устройства.
-
-[**⬇ DOWNLOAD GOLDCOIN FOR ANDROID**](https://github.com/kesug-slots/raven-games/releases/latest/download/GoldCoin.apk)
+Начиная с малого, ты открываешь новые возможности и строишь свою игровую историю.
 
 ---
 
-## 📥 Installation
+## 🎮 GAME FEATURES
 
-### Windows
+<table>
+<tr>
+<td align="center" width="33%">
+<h3>🪙</h3>
+<b>COIN COLLECTION</b>
+<br/>
+Собирай игровые монеты.
+</td>
+<td align="center" width="33%">
+<h3>⚡</h3>
+<b>UPGRADES</b>
+<br/>
+Развивай возможности.
+</td>
+<td align="center" width="33%">
+<h3>📈</h3>
+<b>PROGRESSION</b>
+<br/>
+Продвигайся вперёд.
+</td>
+</tr>
+<tr>
+<td align="center">
+<h3>🤖</h3>
+<b>AUTOMATION</b>
+<br/>
+Автоматический заработок.
+</td>
+<td align="center">
+<h3>👤</h3>
+<b>PLAYER PROFILE</b>
+<br/>
+Игровая статистика.
+</td>
+<td align="center">
+<h3>🎨</h3>
+<b>INTERFACE</b>
+<br/>
+Современный тёмный дизайн.
+</td>
+</tr>
+</table>
 
-1. Скачай GoldCoin.exe.
+---
+
+<div align="center">
+
+## 💻 AVAILABLE PLATFORMS
+
+</div>
+
+<table>
+<tr>
+<td width="50%" align="center">
+
+### 🖥️ WINDOWS
+
+<img src="https://img.shields.io/badge/FORMAT-EXE-D9A441?style=flat-square" />
+
+<img src="https://img.shields.io/badge/SIZE-62_MB-333333?style=flat-square" />
+
+Отдельное приложение для Windows.
+
+<br/>
+
+<a href="https://github.com/kesug-slots/raven-games/releases/latest/download/GoldCoin.exe">
+<img src="https://img.shields.io/badge/DOWNLOAD-WINDOWS-D9A441?style=for-the-badge&logo=windows&logoColor=white" />
+</a>
+
+</td>
+<td width="50%" align="center">
+
+### 📱 ANDROID
+
+<img src="https://img.shields.io/badge/FORMAT-APK-269B55?style=flat-square" />
+
+<img src="https://img.shields.io/badge/SIZE-2_MB-333333?style=flat-square" />
+
+Мобильная версия GoldCoin.
+
+<br/>
+
+<a href="https://github.com/kesug-slots/raven-games/releases/latest/download/GoldCoin.apk">
+<img src="https://img.shields.io/badge/DOWNLOAD-ANDROID-269B55?style=for-the-badge&logo=android&logoColor=white" />
+</a>
+
+</td>
+</tr>
+</table>
+
+---
+
+## 📥 INSTALLATION
+
+<details>
+<summary><b>🖥️ Windows installation</b></summary>
+
+1. Скачай `GoldCoin.exe`.
 2. Открой загруженный файл.
 3. Следуй инструкциям установщика, если они появятся.
+4. Запусти игру.
+
+</details>
+
+<details>
+<summary><b>📱 Android installation</b></summary>
+
+1. Скачай `GoldCoin.apk`.
+2. Открой файл на устройстве.
+3. Подтверди установку, если Android запросит разрешение.
 4. Запусти GoldCoin.
 
-### Android
-
-1. Скачай GoldCoin.apk.
-2. Открой загруженный файл.
-3. Подтверди установку приложения, если Android запросит разрешение.
-4. Запусти GoldCoin.
+</details>
 
 ---
 
-## 🏢 About RAVEN Games
+## 🔗 OFFICIAL LINKS
 
-**RAVEN Games** — независимая игровая студия, создающая собственные игровые проекты.
-
-Наша цель — разрабатывать интересные игры, улучшать их с каждым обновлением и делать игровой опыт доступным на разных устройствах.
-
-GoldCoin — один из проектов нашей студии.
-
----
-
-## 🔗 Links
-
-- **GitHub Repository:** [https://github.com/kesug-slots/raven-games](https://github.com/kesug-slots/raven-games)
-- **Latest Release:** [https://github.com/kesug-slots/raven-games/releases/latest](https://github.com/kesug-slots/raven-games/releases/latest)
-- **Windows Download:** [https://github.com/kesug-slots/raven-games/releases/latest/download/GoldCoin.exe](https://github.com/kesug-slots/raven-games/releases/latest/download/GoldCoin.exe)
-- **Android Download:** [https://github.com/kesug-slots/raven-games/releases/latest/download/GoldCoin.apk](https://github.com/kesug-slots/raven-games/releases/latest/download/GoldCoin.apk)
+| Ресурс | Ссылка |
+|:---|:---|
+| 🎮 Game Repository | [GitHub](https://github.com/kesug-slots/raven-games) |
+| 📦 Latest Release | [Releases](https://github.com/kesug-slots/raven-games/releases/latest) |
+| 🖥️ Windows | [Download EXE](https://github.com/kesug-slots/raven-games/releases/latest/download/GoldCoin.exe) |
+| 📱 Android | [Download APK](https://github.com/kesug-slots/raven-games/releases/latest/download/GoldCoin.apk) |
 
 ---
 
-## ❤️ Thank You!
+<div align="center">
 
-Спасибо каждому игроку, который скачивает GoldCoin, играет и поддерживает развитие проекта.
+## 🏢 RAVEN GAMES
 
-Каждая загрузка, отзыв и предложение помогают нам становиться лучше.
+**INDEPENDENT GAME DEVELOPMENT**
 
-\<p align="center">
-&#x20; \<strong>GOLDCOIN IS JUST THE BEGINNING.\</strong>
-\</p>
+Мы создаём собственные игровые проекты, развиваем идеи и выпускаем игры для разных платформ.
 
-\<p align="center">
-&#x20; 🖤 \<strong>RAVEN Games\</strong> · 2026
-\</p>
+<br/>
+
+### GOLDCOIN IS JUST THE BEGINNING.
+
+<img src="https://img.shields.io/badge/POWERED_BY-RAVEN_GAMES-171717?style=for-the-badge&labelColor=D9A441" />
+
+**© 2026 RAVEN Games**
+
+*Thank you for being part of our journey.*
+
+</div>
