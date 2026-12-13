@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090c12">
+  <meta name="description" content="GoldCoin — официальная загрузка игры от RAVEN Games для Windows и Android.">
+  <title>GoldCoin — RAVEN Games</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/goldcoin-mark.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090c12;
+      --text: #f7f5ef;
+      --muted: #9da6b5;
+      --gold: #f0bf62;
+      --gold-bright: #ffe3a2;
+      --line: rgba(235, 220, 190, .13);
+      --content: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-width: 320px; min-height: 100%; background: var(--bg); }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--text);
+      background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 5px; }
+
+    .site-shell {
+      position: relative;
+      display: flex;
+      min-height: 100vh;
+      min-height: 100svh;
+      flex-direction: column;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 15%, rgba(128, 83, 25, .16), transparent 35%),
+        radial-gradient(ellipse at 14% 82%, rgba(35, 67, 102, .16), transparent 40%),
+        linear-gradient(135deg, #090c12 0%, #0d121b 52%, #090c12 100%);
+    }
+
+    /* Lightweight animated atmosphere: CSS only, no video or heavy canvas. */
+    .backdrop, .backdrop::before, .backdrop::after {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+    }
+    .backdrop {
+      overflow: hidden;
+      background-image:
+        radial-gradient(1.5px 1.5px at 8% 18%, rgba(255,230,178,.68) 99%, transparent),
+        radial-gradient(1px 1px at 24% 73%, rgba(255,255,255,.50) 99%, transparent),
+        radial-gradient(2px 2px at 42% 34%, rgba(241,194,108,.55) 99%, transparent),
+        radial-gradient(1px 1px at 59% 82%, rgba(255,255,255,.48) 99%, transparent),
+        radial-gradient(1.5px 1.5px at 77% 24%, rgba(255,222,159,.62) 99%, transparent),
+        radial-gradient(1px 1px at 91% 67%, rgba(255,255,255,.50) 99%, transparent);
+      background-size: 390px 340px;
+      opacity: .46;
+      animation: star-drift 42s linear infinite;
+    }
+    .backdrop::before {
+      content: "";
+      inset: -18%;
+      background:
+        radial-gradient(ellipse at 70% 43%, rgba(207,148,55,.16), transparent 24%),
+        radial-gradient(ellipse at 27% 62%, rgba(46,102,151,.14), transparent 28%);
+      filter: blur(26px);
+      animation: atmosphere 18s ease-in-out infinite alternate;
+    }
+    .backdrop::after {
+      content: "";
+      opacity: .18;
+      background-image:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at 55% 48%, #000 0%, transparent 76%);
+    }
+    .ambient {
+      position: absolute;
+      z-index: -1;
+      width: 410px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(85px);
+      opacity: .20;
+      animation: ambient-float 17s ease-in-out infinite alternate;
+    }
+    .ambient.one { top: 5%; right: 3%; background: #b57d2d; }
+    .ambient.two { bottom: 4%; left: -9%; width: 360px; background: #285d83; animation-delay: -8s; }
+
+    .topbar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      width: min(var(--content), calc(100% - 64px));
+      min-height: 82px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      min-width: 0;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: block;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 5px 16px rgba(237,181,83,.17));
+    }
+    .brand-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .19em;
+    }
+    .brand-subtitle {
+      display: block;
+      margin-top: 4px;
+      color: #8490a1;
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .24em;
+    }
+    .version {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(17, 22, 30, .58);
+      color: #c1c8d2;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .07em;
+      white-space: nowrap;
+    }
+    .version-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #76d9a8;
+      box-shadow: 0 0 12px rgba(118,217,168,.8);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: min(var(--content), calc(100% - 64px));
+      flex: 1;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, .78fr);
+      align-items: center;
+      gap: clamp(24px, 5vw, 72px);
+      margin: 0 auto;
+      padding: 52px 0 58px;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+      animation: rise-in .8s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: .28em;
+    }
+    .eyebrow::before {
+      width: 25px;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    h1 {
+      margin: 20px 0 0;
+      font-size: clamp(60px, 8.2vw, 108px);
+      font-weight: 950;
+      line-height: .88;
+      letter-spacing: -.085em;
+      text-shadow: 0 14px 55px rgba(0,0,0,.32);
+    }
+    h1 span {
+      display: block;
+      margin-top: 8px;
+      color: var(--gold-bright);
+      text-shadow: 0 0 42px rgba(255,205,111,.18);
+    }
+    .tagline {
+      margin: 23px 0 31px;
+      color: #aab4c2;
+      font-size: clamp(14px, 1.5vw, 17px);
+      line-height: 1.65;
+      letter-spacing: .015em;
+    }
+    .downloads {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .download {
+      position: relative;
+      display: inline-flex;
+      min-width: 218px;
+      min-height: 62px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px 19px;
+      overflow: hidden;
+      border: 1px solid rgba(255,227,162,.25);
+      border-radius: 15px;
+      background: linear-gradient(116deg, #ffe8b1 0%, #f2c56f 48%, #d89a3d 100%);
+      box-shadow: 0 12px 34px rgba(203,145,54,.18), inset 0 1px rgba(255,255,255,.68);
+      color: #21180d;
+      text-decoration: none;
+      transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+    }
+    .download::after {
+      position: absolute;
+      top: -80%;
+      left: -45%;
+      width: 35%;
+      height: 260%;
+      content: "";
+      transform: rotate(25deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.33), transparent);
+      transition: left .55s ease;
+    }
+    .download:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.045);
+      box-shadow: 0 17px 40px rgba(203,145,54,.26), inset 0 1px rgba(255,255,255,.72);
+    }
+    .download:hover::after { left: 120%; }
+    .download:active { transform: translateY(0) scale(.985); }
+    .download.secondary {
+      border-color: rgba(181,199,225,.19);
+      background: linear-gradient(145deg, rgba(38,49,66,.96), rgba(20,28,40,.97));
+      box-shadow: 0 12px 32px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.08);
+      color: #f0f4fb;
+    }
+    .download.secondary:hover { box-shadow: 0 17px 38px rgba(0,0,0,.30), 0 0 25px rgba(104,151,212,.13); }
+    .download-icon { width: 23px; height: 23px; flex: 0 0 auto; }
+    .download-label { display: grid; gap: 3px; text-align: left; }
+    .download-label strong { font-size: 13px; font-weight: 900; }
+    .download-label small { opacity: .68; font-size: 9px; font-weight: 800; letter-spacing: .13em; }
+
+    .art-stage {
+      position: relative;
+      display: grid;
+      min-height: 420px;
+      place-items: center;
+      isolation: isolate;
+      animation: art-in 1s .12s both;
+    }
+    .art-halo {
+      position: absolute;
+      width: min(37vw, 430px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(225,166,69,.20) 0%, rgba(174,121,43,.08) 43%, transparent 71%);
+      filter: blur(15px);
+      animation: halo-pulse 6s ease-in-out infinite;
+    }
+    .orbit {
+      position: absolute;
+      width: min(36vw, 390px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(238,197,125,.16);
+      border-radius: 50%;
+      animation: orbit-turn 38s linear infinite;
+    }
+    .orbit::before, .orbit::after {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      content: "";
+      border: 2px solid rgba(255,225,171,.72);
+      border-radius: 50%;
+      background: #d7a24f;
+      box-shadow: 0 0 18px rgba(241,190,103,.65);
+    }
+    .orbit::before { top: 12%; left: 19%; }
+    .orbit::after { right: 8%; bottom: 27%; width: 6px; height: 6px; }
+    .coin-emblem {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: min(27vw, 290px);
+      min-width: 190px;
+      filter: drop-shadow(0 28px 32px rgba(0,0,0,.48));
+      animation: coin-float 6.5s ease-in-out infinite;
+    }
+    .art-caption {
+      position: absolute;
+      bottom: 10px;
+      color: rgba(216,190,148,.65);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .34em;
+    }
+
+    footer {
+      position: relative;
+      z-index: 3;
+      border-top: 1px solid var(--line);
+      background: rgba(6,9,14,.48);
+      backdrop-filter: blur(15px);
+    }
+    .footer-inner {
+      display: flex;
+      width: min(var(--content), calc(100% - 64px));
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 0 auto;
+      padding: 12px 0;
+    }
+    .copyright {
+      color: #788496;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 9px 22px;
+    }
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #aab4c2;
+      font-size: 10px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: color .18s ease;
+    }
+    .footer-links a:hover { color: var(--gold-bright); }
+    .footer-links svg { width: 13px; height: 13px; opacity: .72; }
+
+    @keyframes star-drift {
+      from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+      to { background-position: 390px 340px, -390px 340px, 195px -340px, 390px -170px, -195px 340px, -390px -340px; }
+    }
+    @keyframes atmosphere {
+      from { transform: translate3d(-2%, -1%, 0) scale(.97); }
+      to { transform: translate3d(3%, 2%, 0) scale(1.06); }
+    }
+    @keyframes ambient-float {
+      from { transform: translate3d(-14px, -15px, 0) scale(.94); }
+      to { transform: translate3d(24px, 25px, 0) scale(1.08); }
+    }
+    @keyframes halo-pulse {
+      0%, 100% { opacity: .65; transform: scale(.94); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    @keyframes orbit-turn { to { transform: rotate(360deg); } }
+    @keyframes coin-float {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(17px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes art-in {
+      from { opacity: 0; transform: translateY(12px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 820px) {
+      .topbar, main, .footer-inner { width: min(100% - 42px, 620px); }
+      main {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 52px 0 38px;
+      }
+      .hero-copy { max-width: 100%; text-align: center; }
+      .eyebrow { justify-content: center; }
+      .eyebrow::before { display: none; }
+      h1 { font-size: clamp(64px, 13vw, 88px); }
+      .tagline { margin: 18px auto 27px; }
+      .downloads { justify-content: center; }
+      .art-stage { min-height: 245px; margin-top: 4px; }
+      .art-halo { width: min(68vw, 300px); }
+      .orbit { width: min(61vw, 275px); }
+      .coin-emblem { width: min(43vw, 205px); min-width: 155px; }
+      .art-caption { bottom: 0; }
+      .footer-inner { min-height: auto; align-items: center; flex-direction: column; gap: 13px; padding: 17px 0 calc(17px + env(safe-area-inset-bottom)); }
+      .footer-links { justify-content: center; gap: 12px 19px; }
+    }
+    @media (max-width: 520px) {
+      .topbar, main, .footer-inner { width: calc(100% - 36px); }
+      .topbar { min-height: 68px; }
+      .brand-mark { width: 37px; height: 37px; }
+      .brand-name { font-size: 10px; }
+      .brand-subtitle { font-size: 8px; }
+      .version { padding: 7px 9px; font-size: 9px; gap: 6px; }
+      main { padding: 45px 0 28px; }
+      h1 { margin-top: 17px; font-size: clamp(58px, 16vw, 78px); }
+      .tagline { max-width: 280px; font-size: 13px; }
+      .downloads { width: 100%; flex-direction: column; gap: 10px; }
+      .download { width: 100%; min-width: 0; min-height: 58px; justify-content: flex-start; padding-inline: 23px; }
+      .download-label strong { font-size: 13px; }
+      .download-label small { font-size: 9px; }
+      .art-stage { min-height: 205px; }
+      .coin-emblem { width: 160px; }
+      .art-caption { font-size: 8px; letter-spacing: .25em; }
+      .footer-links { gap: 13px 17px; }
+    }
+    @media (max-width: 360px) {
+      .topbar, main, .footer-inner { width: calc(100% - 28px); }
+      .brand { gap: 8px; }
+      .version { font-size: 8px; padding: 6px 7px; }
+      h1 { font-size: 56px; }
+    }
+    @media (max-height: 700px) and (min-width: 821px) {
+      main { padding-top: 25px; padding-bottom: 25px; }
+      .art-stage { min-height: 320px; }
+      .coin-emblem { width: min(23vw, 235px); }
+      .orbit { width: min(30vw, 315px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="ambient one" aria-hidden="true"></div>
+    <div class="ambient two" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="https://github.com/raven-gamess/raven-games" aria-label="RAVEN Games — GitHub">
+        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="GoldCoin">
+          <defs>
+            <linearGradient id="brandGold" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#fff0c8"/><stop offset=".48" stop-color="#e8b65b"/><stop offset="1" stop-color="#9e6421"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="29" fill="#16130e" stroke="url(#brandGold)" stroke-width="2.5"/>
+          <circle cx="32" cy="32" r="23" fill="none" stroke="#e9bb69" stroke-opacity=".48"/>
+          <path d="M43 20.5c-3-3-7-4.5-12-4.5-9 0-15 6.5-15 16s6 16 15 16c5 0 9-1.6 12-4.7v-10H30v6h6v1.1c-1.4 1.1-3.1 1.6-5.3 1.6-5.2 0-8.6-3.9-8.6-10s3.4-10 8.6-10c2.8 0 5 .8 7 2.7z" fill="url(#brandGold)"/>
+        </svg>
+        <span>
+          <span class="brand-name">RAVEN GAMES</span>
+          <span class="brand-subtitle">GOLDCOIN</span>
+        </span>
+      </a>
+      <span class="version"><i class="version-dot"></i> GOLDCOIN · 3.3.1</span>
+    </header>
+
+    <main>
+      <section class="hero-copy" aria-label="Скачать GoldCoin">
+        <div class="eyebrow">YOUR GOLDEN JOURNEY</div>
+        <h1>GOLD<span>COIN</span></h1>
+        <p class="tagline">Твоя игра. Твоя золотая история.</p>
+
+        <div class="downloads">
+          <a class="download" href="https://github.com/raven-gamess/raven-games/releases/latest/download/GoldCoin.exe" aria-label="Скачать GoldCoin для Windows">
+            <svg class="download-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M2.5 5.2 10.4 4v7.1H2.5zm9.1-1.4L21.5 2v9.1h-9.9zM2.5 12.9h7.9V20l-7.9-1.2zm9.1 0h9.9V22l-9.9-1.5z"/>
+            </svg>
+            <span class="download-label"><strong>Скачать на ПК</strong><small>WINDOWS · EXE</small></span>
+            <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/>
+            </svg>
+          </a>
+
+          <a class="download secondary" href="https://github.com/raven-gamess/raven-games/releases/latest/download/GoldCoin.apk" aria-label="Скачать GoldCoin для Android">
+            <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m7 4 2 3m8-3-2 3M5 9h14v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/>
+              <path d="M8.5 12.5v3m7-3v3M3 11v5m18-5v5"/>
+            </svg>
+            <span class="download-label"><strong>Скачать на телефон</strong><small>ANDROID · APK</small></span>
+            <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <div class="art-stage" aria-hidden="true">
+        <div class="art-halo"></div>
+        <div class="orbit"></div>
+        <svg class="coin-emblem" viewBox="0 0 320 320">
+          <defs>
+            <linearGradient id="coinFace" x1=".1" y1="0" x2=".9" y2="1">
+              <stop offset="0" stop-color="#fff0bd"/>
+              <stop offset=".25" stop-color="#f1c56f"/>
+              <stop offset=".58" stop-color="#c98d37"/>
+              <stop offset="1" stop-color="#80501e"/>
+            </linearGradient>
+            <linearGradient id="coinEdge" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#fff0c0"/><stop offset=".45" stop-color="#d69b45"/><stop offset="1" stop-color="#714419"/>
+            </linearGradient>
+            <radialGradient id="coinShine" cx=".28" cy=".18" r=".8">
+              <stop stop-color="#fff9e6" stop-opacity=".64"/><stop offset=".48" stop-color="#ffe4a0" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="coinShadow" x="-30%" y="-30%" width="160%" height="170%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+              <feOffset dy="8" result="offset"/>
+              <feComponentTransfer><feFuncA type="linear" slope=".38"/></feComponentTransfer>
+              <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g filter="url(#coinShadow)">
+            <circle cx="160" cy="160" r="143" fill="#4c2f13" stroke="#f3d28e" stroke-width="3"/>
+            <circle cx="160" cy="155" r="137" fill="url(#coinEdge)" stroke="#744719" stroke-width="3"/>
+            <circle cx="160" cy="151" r="125" fill="url(#coinFace)" stroke="#fff0c5" stroke-opacity=".75" stroke-width="3"/>
+            <circle cx="160" cy="151" r="113" fill="none" stroke="#956123" stroke-width="2" stroke-opacity=".7"/>
+            <circle cx="160" cy="151" r="103" fill="none" stroke="#fff0c1" stroke-width="1.5" stroke-opacity=".42"/>
+            <path d="M224 97a90 90 0 0 0-128 0" fill="none" stroke="#fff6d8" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+            <path d="M105 203c18 20 48 31 79 25" fill="none" stroke="#81501d" stroke-opacity=".3" stroke-width="5" stroke-linecap="round"/>
+            <path d="M205 102c-12-10-28-15-47-15-42 0-69 27-69 65s27 65 69 65c22 0 39-7 52-20v-43h-61v25h29v5c-6 5-13 7-22 7-23 0-37-15-37-39s14-39 37-39c13 0 23 4 32 12z" fill="#714518" opacity=".55" transform="translate(3 5)"/>
+            <path d="M205 97c-12-10-28-15-47-15-42 0-69 27-69 65s27 65 69 65c22 0 39-7 52-20v-43h-61v25h29v5c-6 5-13 7-22 7-23 0-37-15-37-39s14-39 37-39c13 0 23 4 32 12z" fill="#fff0c5"/>
+            <circle cx="160" cy="151" r="125" fill="url(#coinShine)"/>
+            <path d="M66 144a95 95 0 0 1 155-69" fill="none" stroke="#fff9e5" stroke-opacity=".34" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <g fill="#fff2cb" opacity=".82">
+            <path d="m52 91 4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+            <path d="m263 205 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+          </g>
+        </svg>
+        <div class="art-caption">COLLECT · UPGRADE · PROSPER</div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span class="copyright">© 2026 RAVEN Games</span>
+        <nav class="footer-links" aria-label="Полезные ссылки">
+          <a href="https://raven-gamess.github.io/raven-games/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
+            Играть онлайн
+          </a>
+          <a href="https://github.com/raven-gamess/raven-games">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.31-3.76-1.31-.51-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.24-5.11 5.51.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9z"/></svg>
+            GitHub
+          </a>
+          <a href="https://github.com/raven-gamess/raven-games/releases">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>
+            Релизы
+          </a>
+          <a href="https://t.me/kesugslots">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 4.4 18.5 20c-.24 1.1-.87 1.37-1.76.85l-4.87-3.59-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.96 9.02-8.15c.39-.35-.08-.55-.61-.2L6.15 13.9l-4.77-1.49c-1.04-.33-1.06-1.04.22-1.55L20.25 3.7c.86-.31 1.61.21 1.45.7Z"/></svg>
+            Telegram
+          </a>
+          <a href="https://t.me/kesug_slots_bot">Бот</a>
+          <a href="https://t.me/pekeeeq">Контакт</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
