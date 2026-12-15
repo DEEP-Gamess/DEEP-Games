@@ -1,0 +1,1874 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>WHOAMI — опросы о себе</title>
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#090a0d;
+  --bg2:#0e1015;
+  --text:#f1f3f8;
+  --muted:#98a1b2;
+  --dim:#6d7584;
+  --silver:#dfe4ec;
+  --silver2:#aeb6c4;
+  --good:#a8f0d0;
+  --bad:#ffb3b3;
+  --radius:28px;
+  --glass: rgba(255,255,255,.07);
+  --stroke: rgba(255,255,255,.14);
+  --stroke2: rgba(255,255,255,.24);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background:#090a0d;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+body.modal-open{overflow:hidden}
+[hidden]{display:none!important}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer;border:0;background:none;color:inherit}
+button:disabled{opacity:.42;cursor:not-allowed}
+::selection{background:rgba(210,225,250,.25)}
+:focus-visible{outline:2px solid rgba(220,230,250,.7);outline-offset:2px}
+
+/* ambient graphite */
+.ambient{
+  position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(900px 600px at 15% -10%, rgba(160,180,220,.16), transparent 60%),
+    radial-gradient(800px 600px at 100% 10%, rgba(200,210,230,.10), transparent 55%),
+    radial-gradient(900px 700px at 50% 120%, rgba(120,140,170,.12), transparent 60%),
+    linear-gradient(180deg,#0a0b0e,#0e1015 50%,#090a0d);
+}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:floatOrb 18s ease-in-out infinite alternate}
+.orb-1{width:420px;height:420px;left:-120px;top:10%;background:radial-gradient(circle,rgba(210,220,240,.35),transparent 70%)}
+.orb-2{width:360px;height:360px;right:-100px;top:35%;background:radial-gradient(circle,rgba(150,170,200,.28),transparent 70%);animation-delay:-6s}
+.orb-3{width:520px;height:520px;left:30%;bottom:-220px;background:radial-gradient(circle,rgba(120,140,170,.22),transparent 70%);animation-delay:-12s}
+@keyframes floatOrb{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(40px,-30px,0) scale(1.12)}}
+
+/* glass */
+.glass{
+  position:relative;
+  background:linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.035) 38%, rgba(255,255,255,.07));
+  border:1px solid var(--stroke);
+  border-radius:var(--radius);
+  box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(255,255,255,.04);
+  backdrop-filter:blur(26px) saturate(160%);
+  -webkit-backdrop-filter:blur(26px) saturate(160%);
+}
+.glass-strong{
+  background:linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.06) 40%, rgba(255,255,255,.1));
+  border-color:rgba(255,255,255,.22);
+}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:linear-gradient(180deg,rgba(10,11,14,.88),rgba(10,11,14,.35));
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.container{width:min(1120px,calc(100% - 32px));margin:0 auto}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;cursor:pointer}
+.brand-orb{
+  width:38px;height:38px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(255,255,255,.38),rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 8px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.55);
+  font-weight:900;font-size:20px;color:#0b0c0f;
+}
+.brand-name{
+  font-size:18px;font-weight:900;letter-spacing:.18em;
+  background:linear-gradient(180deg,#fff,#b9c0cd);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.header-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.short-text{display:none}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:42px;padding:0 16px;border-radius:14px;
+  font-weight:800;font-size:13px;letter-spacing:.01em;
+  transition:transform .16s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+  white-space:nowrap;border:1px solid transparent;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{
+  background:linear-gradient(180deg,#ffffff,#c9d0db 45%,#aab2c0);
+  color:#0b0c0f;border-color:rgba(255,255,255,.6);
+  box-shadow:0 10px 26px rgba(180,195,220,.18), inset 0 1px 0 rgba(255,255,255,.8), inset 0 -2px 0 rgba(0,0,0,.12);
+}
+.btn-primary:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 14px 32px rgba(180,195,220,.25), inset 0 1px 0 rgba(255,255,255,.9)}
+.btn-glass{
+  background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:var(--text);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.btn-glass:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);transform:translateY(-1px)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--muted);padding:0 10px}
+.btn-ghost:hover{color:var(--text);background:rgba(255,255,255,.06)}
+.btn-danger{background:linear-gradient(180deg,#ff9a9a,#e76d6d);color:#210606;border-color:rgba(255,255,255,.35)}
+.btn-sm{height:34px;padding:0 12px;font-size:12px;border-radius:11px}
+.btn-lg{height:52px;padding:0 22px;font-size:15px;border-radius:16px}
+.btn-icon{width:40px;height:40px;padding:0;border-radius:12px;font-size:18px}
+.btn-ghost-danger{color:var(--muted)}
+.btn-ghost-danger:hover{color:#ffb3b3;background:rgba(255,120,120,.1);border-color:rgba(255,120,120,.25)}
+.btn svg{width:17px;height:17px;display:block;flex:0 0 auto}
+
+/* typography */
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{margin:0;letter-spacing:-.03em}
+.silver-text{
+  background:linear-gradient(180deg,#ffffff 0%,#d7dce6 35%,#9aa3b5 70%,#e8ecf4 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.muted{color:var(--muted)}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:8px 0 0}
+
+/* inputs */
+.input{
+  width:100%;height:48px;border-radius:14px;
+  background:rgba(8,9,12,.55);
+  border:1px solid rgba(255,255,255,.12);
+  color:var(--text);padding:0 14px;font-size:15px;font-weight:600;outline:none;
+  transition:.2s;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+.input::placeholder{color:rgba(200,206,216,.4)}
+.input:focus{
+  border-color:rgba(220,228,244,.55);
+  box-shadow:0 0 0 4px rgba(200,215,240,.12), inset 0 1px 0 rgba(255,255,255,.06);
+  background:rgba(8,9,12,.7);
+}
+.textarea{height:auto;padding:12px 14px;resize:vertical;min-height:90px;line-height:1.45}
+.field-label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:block}
+
+/* views */
+main{padding:28px 0 80px}
+.view{display:none}
+.view.active{display:block;animation:viewIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+/* hero */
+.hero{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:28px;
+  padding:36px;border-radius:36px;overflow:hidden;margin-bottom:24px;
+}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:.98;font-weight:900;margin:10px 0 16px}
+.hero p{font-size:16px;line-height:1.6;color:var(--muted);max-width:560px;margin:0 0 24px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  font-size:11px;font-weight:700;color:var(--muted);
+}
+.badge svg{width:14px;height:14px;display:block}
+
+.hero-visual{display:grid;place-items:center;min-width:0}
+.preview-card{
+  width:min(100%,360px);padding:22px;border-radius:28px;transform:rotate(-1.5deg);
+  position:relative;animation:cardFloat 7s ease-in-out infinite alternate;
+}
+@keyframes cardFloat{0%{transform:rotate(-1.5deg) translateY(0)}100%{transform:rotate(1deg) translateY(-10px)}}
+.preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.preview-title{font-size:18px;font-weight:900;margin-top:3px}
+.preview-score{
+  font-size:34px;font-weight:900;
+  background:linear-gradient(180deg,#fff,#aab3c4);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.preview-ring{position:relative;width:132px;height:132px;margin:0 auto 14px}
+.preview-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.preview-rows{display:grid;gap:8px}
+.preview-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.preview-row b{color:var(--silver)}
+.preview-chip{
+  position:absolute;padding:8px 12px;border-radius:12px;font-size:11px;font-weight:800;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  animation:chipFloat 6s ease-in-out infinite alternate;
+}
+.chip-1{right:-14px;top:18%;color:#dff5ea}
+.chip-2{left:-18px;bottom:14%;color:#e8edf7;animation-delay:-3s}
+@keyframes chipFloat{0%{transform:translateY(0)}100%{transform:translateY(-8px)}}
+
+/* features */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.feature-card{padding:22px;border-radius:24px;transition:.25s}
+.feature-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.24)}
+.feature-icon{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;
+  background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.16);color:var(--silver);
+}
+.feature-icon svg{width:22px;height:22px;display:block}
+.feature-card h3{font-size:17px;font-weight:900;margin-bottom:6px}
+.feature-card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+
+/* section */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 16px}
+.section-head h2{font-size:28px;font-weight:900;margin-top:4px}
+.quiz-item{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 20px;border-radius:22px;margin-bottom:12px;transition:.22s;cursor:pointer;
+}
+.quiz-item:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.24);box-shadow:0 28px 60px rgba(0,0,0,.6)}
+.quiz-item-title{font-size:17px;font-weight:850;margin-bottom:4px;overflow-wrap:anywhere}
+.quiz-meta{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.quiz-item-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.empty{padding:34px;border-radius:24px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
+.empty-icon{font-size:34px;color:var(--silver);margin-bottom:8px}
+.empty .btn{margin-top:14px}
+
+/* view head */
+.view-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.view-head > div{flex:1;min-width:0}
+.view-head h2{font-size:26px;font-weight:900;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* builder */
+.builder-card{padding:22px;border-radius:24px;margin-bottom:16px;display:grid;gap:14px}
+.question-card{padding:20px;border-radius:24px;margin-bottom:14px;animation:cardIn .35s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.question-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.q-badge{
+  width:32px;height:32px;border-radius:11px;display:grid;place-items:center;
+  font-size:12px;font-weight:900;color:var(--silver);
+  background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.16);
+}
+.q-title{font-size:14px;font-weight:800;color:var(--silver);flex:1}
+.q-hint{font-size:11.5px;color:var(--muted);margin:8px 0 10px}
+.options-list{display:grid;gap:8px;margin-bottom:10px}
+.option-row{display:grid;grid-template-columns:36px 1fr 36px;gap:8px;align-items:center}
+.option-row .input{min-width:0}
+.correct-radio{position:relative;width:36px;height:36px;display:grid;place-items:center;cursor:pointer}
+.correct-radio input{position:absolute;opacity:0;width:0;height:0}
+.radio-dot{
+  width:22px;height:22px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.04);
+  display:grid;place-items:center;transition:.18s;
+}
+.radio-dot::after{
+  content:"";width:10px;height:10px;border-radius:50%;
+  background:linear-gradient(180deg,#fff,#b8c0cf);
+  transform:scale(0);transition:.18s;
+  box-shadow:0 0 12px rgba(220,230,250,.5);
+}
+.correct-radio input:checked + .radio-dot{border-color:rgba(255,255,255,.75);background:rgba(255,255,255,.12)}
+.correct-radio input:checked + .radio-dot::after{transform:scale(1)}
+.add-question-btn{
+  width:100%;height:52px;border-radius:16px;border-style:dashed;
+  border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.03);
+  font-size:14px;margin-bottom:16px;
+}
+.builder-footer{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+
+/* quiz detail */
+.quiz-detail-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-bottom:16px}
+.share-card,.stats-card,.results-card{padding:22px;border-radius:24px}
+.link-row{display:flex;gap:8px;margin:10px 0 12px;flex-wrap:wrap}
+.link-row .input{flex:1;min-width:200px;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.share-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-align:center}
+.stat b{display:block;font-size:24px;font-weight:900;color:var(--silver)}
+.stat span{font-size:11px;color:var(--muted);font-weight:700}
+.results-card .section-head{margin-bottom:12px}
+.result-item{
+  border-radius:16px;background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.08);margin-bottom:10px;overflow:hidden;transition:.2s;
+}
+.result-summary{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
+.result-avatar{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;
+  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.16);color:var(--silver);
+}
+.result-info{flex:1;min-width:0}
+.result-info b{display:block;font-size:14px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result-info span{font-size:11.5px;color:var(--muted)}
+.result-score{font-size:18px;font-weight:900;color:var(--silver)}
+.result-details{padding:0 14px 14px;border-top:1px solid rgba(255,255,255,.07)}
+
+/* breakdown */
+.breakdown-item{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.breakdown-item:last-child{border-bottom:0}
+.breakdown-q{display:flex;gap:8px;font-size:13.5px;font-weight:700;margin-bottom:6px;line-height:1.4}
+.breakdown-num{
+  width:22px;height:22px;border-radius:8px;display:grid;place-items:center;
+  font-size:11px;font-weight:900;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);flex:0 0 auto;
+}
+.ans-line{font-size:12.5px;color:var(--muted);line-height:1.5;display:flex;gap:6px}
+.ans-label{color:rgba(200,206,216,.55);min-width:78px}
+.breakdown-item.ok .ans-user{color:var(--good);font-weight:800}
+.breakdown-item.bad .ans-user{color:var(--bad);font-weight:800}
+.ans-correct{color:var(--good);font-weight:800}
+
+/* take */
+.take-head{text-align:center;margin-bottom:20px}
+.take-head h2{font-size:clamp(28px,5vw,42px);font-weight:900;margin:6px 0}
+.take-head p{color:var(--muted);font-size:14px;margin:0}
+.take-card{padding:24px;border-radius:28px;margin-bottom:16px}
+.take-progress-row{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px}
+.progress{height:10px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.progress-fill{
+  height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#9aa3b5,#ffffff);
+  transition:width .45s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 0 18px rgba(200,215,240,.35);
+}
+.take-q-text{font-size:24px;font-weight:850;letter-spacing:-.02em;margin:22px 0 18px;line-height:1.25}
+.take-options{display:grid;gap:10px}
+.option-btn{
+  display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;
+  border-radius:16px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);color:var(--text);
+  font-size:15px;font-weight:700;text-align:left;transition:.18s;cursor:pointer;
+}
+.option-btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);transform:translateY(-1px)}
+.option-btn.selected{
+  background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.08));
+  border-color:rgba(255,255,255,.55);
+  box-shadow:0 0 0 3px rgba(200,215,240,.1),0 12px 30px rgba(0,0,0,.35);
+}
+.opt-letter{
+  width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  font-size:12px;font-weight:900;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);flex:0 0 auto;
+}
+.option-btn.selected .opt-letter{background:linear-gradient(180deg,#fff,#c4cbd8);color:#0b0c0f}
+.take-actions{display:flex;justify-content:space-between;gap:12px;margin-bottom:18px}
+.take-actions .btn{min-width:120px}
+
+/* finish / result */
+.finish-card{padding:28px;border-radius:30px;text-align:center}
+.finish-card h2{
+  font-size:56px;font-weight:900;margin:6px 0 10px;
+  background:linear-gradient(180deg,#fff,#aeb7c8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.score-ring{position:relative;width:180px;height:180px;margin:10px auto 16px}
+.score-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:10}
+.ring-fill{
+  fill:none;stroke:url(#silverGrad);stroke-width:10;stroke-linecap:round;
+  transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1);
+  filter:drop-shadow(0 0 10px rgba(210,225,250,.4));
+}
+.ring-label{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-label b{
+  font-size:34px;font-weight:900;
+  background:linear-gradient(180deg,#fff,#b8c0cf);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.ring-label span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.finish-card .field-label{text-align:left;margin-top:16px}
+.link-box{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.link-box .input{flex:1;min-width:200px;font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.finish-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+
+.result-hero{display:flex;align-items:center;gap:28px;padding:28px;border-radius:30px;margin-bottom:16px;flex-wrap:wrap}
+.result-hero .score-ring{width:160px;height:160px;margin:0}
+.result-hero-info{flex:1;min-width:220px}
+.result-hero-info h3{font-size:32px;font-weight:900;margin:6px 0}
+.breakdown-card{padding:22px;border-radius:24px;margin-bottom:16px}
+.result-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.modal-panel{
+  position:relative;z-index:1;width:min(520px,100%);max-height:90vh;overflow:auto;
+  padding:22px;border-radius:26px;animation:modalIn .3s cubic-bezier(.2,1,.3,1) both;
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.modal-head h3{font-size:20px;font-weight:900}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
+  transform:translate(-50%,20px);z-index:200;
+  padding:12px 18px;border-radius:14px;
+  background:rgba(20,22,28,.92);border:1px solid rgba(255,255,255,.18);
+  color:#fff;font-size:13px;font-weight:700;
+  box-shadow:0 16px 40px rgba(0,0,0,.55);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  opacity:0;visibility:hidden;transition:.25s ease;
+  max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* responsive */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding:26px}
+  .features{grid-template-columns:1fr}
+  .quiz-detail-grid{grid-template-columns:1fr}
+  .result-hero{flex-direction:column;text-align:center}
+  .result-hero .score-ring{margin:0 auto}
+}
+@media (max-width:640px){
+  .container{width:calc(100% - 20px)}
+  main{padding:16px 0 60px}
+  .header-inner{min-height:58px;gap:8px}
+  .brand-orb{width:34px;height:34px;border-radius:12px;font-size:18px}
+  .brand-name{font-size:15px;letter-spacing:.12em}
+  .header-nav{gap:6px}
+  .header-nav .full-text{display:none}
+  .header-nav .short-text{display:inline}
+  .header-nav .btn{padding:0 10px;height:38px;font-size:12px}
+  .header-nav .btn-icon{width:38px;height:38px}
+  .hero{padding:20px;border-radius:28px}
+  .hero h1{font-size:38px}
+  .hero p{font-size:14px}
+  .hero-actions .btn{flex:1 1 auto}
+  .preview-card{padding:16px}
+  .preview-chip{display:none}
+  .section-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .quiz-item{flex-direction:column;align-items:stretch;padding:16px}
+  .quiz-item-actions{justify-content:flex-start}
+  .view-head{flex-wrap:wrap;gap:10px}
+  .view-head h2{font-size:22px}
+  .builder-card,.question-card,.share-card,.stats-card,.results-card,.take-card,.finish-card,.breakdown-card,.result-hero{padding:16px;border-radius:22px}
+  .option-row{grid-template-columns:34px 1fr 34px;gap:6px}
+  .take-q-text{font-size:21px}
+  .take-actions .btn{flex:1}
+  .score-ring{width:150px;height:150px}
+  .finish-card h2{font-size:44px}
+  .link-box,.link-row{flex-direction:column}
+  .link-box .btn,.link-row .btn{width:100%}
+  .stats-row{grid-template-columns:1fr}
+  .result-hero{padding:20px}
+  .result-hero-info h3{font-size:26px}
+  .modal-panel{padding:18px;border-radius:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div class="ambient">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="silverGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#c7cedb"/>
+      <stop offset="100%" stop-color="#8f98a8"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand" id="brandBtn">
+      <span class="brand-orb">?</span>
+      <span class="brand-name">WHOAMI</span>
+    </div>
+    <nav class="header-nav">
+      <button class="btn btn-ghost" id="navMy" type="button">
+        <span class="full-text">Мои опросы</span>
+        <span class="short-text">Мои</span>
+      </button>
+      <button class="btn btn-glass btn-icon" id="pasteLinkBtn" type="button" title="Вставить ссылку" aria-label="Вставить ссылку">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </button>
+      <button class="btn btn-primary" id="createBtn" type="button">
+        <span class="full-text">Создать опрос</span>
+        <span class="short-text">Создать</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+    <div class="hero glass">
+      <div class="hero-copy">
+        <div class="eyebrow">ПЕРСОНАЛЬНЫЕ ОПРОСЫ О СЕБЕ</div>
+        <h1>Узнай, <span class="silver-text">кто ты</span><br>для своих друзей</h1>
+        <p>Создай опрос о себе, отправь ссылку друзьям и получи результаты в процентах. Без регистрации и серверов — всё хранится в ссылке.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" id="heroCreateBtn" type="button">Создать опрос</button>
+          <button class="btn btn-glass btn-lg" id="heroPasteBtn" type="button">Пройти по ссылке</button>
+        </div>
+        <div class="hero-badges">
+          <span class="badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 5v10l-8 5-8-5V8l8-5z" stroke-linejoin="round"/></svg>
+            Без сервера
+          </span>
+          <span class="badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            Данные в ссылке
+          </span>
+          <span class="badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg>
+            Результаты в %
+          </span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="preview-card glass-strong">
+          <div class="preview-top">
+            <div>
+              <div class="eyebrow">ПРИМЕР</div>
+              <div class="preview-title">Кто я?</div>
+            </div>
+            <div class="preview-score">87%</div>
+          </div>
+          <div class="preview-ring">
+            <svg viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="48"/>
+              <circle class="ring-fill" cx="60" cy="60" r="48" stroke-dasharray="301.6" stroke-dashoffset="39.2"/>
+            </svg>
+          </div>
+          <div class="preview-rows">
+            <div class="preview-row"><span>Любимый фильм</span><b>Интерстеллар</b></div>
+            <div class="preview-row"><span>Характер</span><b>Спокойный</b></div>
+            <div class="preview-row"><span>Суперсила</span><b>Убеждать</b></div>
+          </div>
+          <div class="preview-chip chip-1">+15% к харизме</div>
+          <div class="preview-chip chip-2">Друг угадал 7 из 8</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features">
+      <article class="feature-card glass">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M5 8h14M5 16h14"/><circle cx="12" cy="8" r="2.2" fill="currentColor" stroke="none"/><circle cx="12" cy="16" r="2.2" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>Конструктор без кода</h3>
+        <p>Добавляй вопросы и варианты, отмечай правильные ответы. Всё редактируется в пару кликов.</p>
+      </article>
+      <article class="feature-card glass">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </div>
+        <h3>Ссылки вместо сервера</h3>
+        <p>Опрос и результат кодируются прямо в URL. Друг открывает ссылку — и сразу проходит тест.</p>
+      </article>
+      <article class="feature-card glass">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg>
+        </div>
+        <h3>Проценты и разбор</h3>
+        <p>Создатель видит процент совпадения и подробный разбор: кто что выбрал и где ошибся.</p>
+      </article>
+    </div>
+
+    <section class="section" id="myQuizzesSection">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">ТВОИ ОПРОСЫ</div>
+          <h2>Мои опросы</h2>
+        </div>
+        <button class="btn btn-glass" id="homeCreateBtn" type="button">+ Новый опрос</button>
+      </div>
+      <div id="quizzesList"></div>
+    </section>
+  </section>
+
+  <!-- BUILDER -->
+  <section class="view" id="view-builder">
+    <div class="view-head">
+      <button class="btn btn-glass btn-icon" id="builderBackBtn" type="button" aria-label="Назад">←</button>
+      <div>
+        <div class="eyebrow">КОНСТРУКТОР</div>
+        <h2 id="builderTitle">Новый опрос</h2>
+      </div>
+      <button class="btn btn-primary" id="builderSaveTop" type="button">Сохранить</button>
+    </div>
+
+    <div class="builder-card glass">
+      <div>
+        <label class="field-label" for="quizTitleInput">Название опроса</label>
+        <input id="quizTitleInput" class="input" maxlength="80" placeholder="Например: Кто я для тебя?">
+      </div>
+      <div>
+        <label class="field-label" for="quizDescInput">Описание (необязательно)</label>
+        <input id="quizDescInput" class="input" maxlength="160" placeholder="Короткое описание для друзей">
+      </div>
+    </div>
+
+    <div id="questionsList"></div>
+
+    <button class="btn btn-glass add-question-btn" id="addQuestionBtn" type="button">+ Добавить вопрос</button>
+
+    <div class="builder-footer">
+      <button class="btn btn-glass" id="builderCancelBtn" type="button">Отмена</button>
+      <button class="btn btn-primary" id="builderSaveBottom" type="button">Сохранить и получить ссылку</button>
+    </div>
+  </section>
+
+  <!-- QUIZ DETAIL -->
+  <section class="view" id="view-quiz">
+    <div class="view-head">
+      <button class="btn btn-glass btn-icon" id="quizBackBtn" type="button" aria-label="Назад">←</button>
+      <div>
+        <div class="eyebrow">ОПРОС</div>
+        <h2 id="quizViewTitle">...</h2>
+      </div>
+      <button class="btn btn-glass" id="quizEditBtn" type="button">Редактировать</button>
+    </div>
+
+    <div class="quiz-detail-grid">
+      <div class="share-card glass">
+        <div class="eyebrow">ССЫЛКА ДЛЯ ДРУЗЕЙ</div>
+        <div class="link-row">
+          <input id="quizLinkInput" class="input" readonly>
+          <button class="btn btn-primary" id="copyQuizLinkBtn" type="button">Копировать</button>
+        </div>
+        <div class="share-actions">
+          <button class="btn btn-glass" id="shareQuizBtn" type="button">Поделиться</button>
+          <button class="btn btn-glass" id="takeLocalQuizBtn" type="button">Пройти самому</button>
+        </div>
+        <p class="hint">Ссылка содержит весь опрос. Другу не нужен сервер — он сразу увидит вопросы.</p>
+      </div>
+
+      <div class="stats-card glass">
+        <div class="eyebrow">СТАТИСТИКА</div>
+        <div class="stats-row">
+          <div class="stat"><b id="quizResultCount">0</b><span>участников</span></div>
+          <div class="stat"><b id="quizAvgScore">—</b><span>средний балл</span></div>
+          <div class="stat"><b id="quizBestScore">—</b><span>лучший</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-card glass">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">РЕЗУЛЬТАТЫ</div>
+          <h3 style="font-size:22px;font-weight:900">Ответы друзей</h3>
+        </div>
+        <button class="btn btn-glass btn-sm" id="importResultBtn" type="button">Добавить по ссылке</button>
+      </div>
+      <div id="quizResultsList"></div>
+    </div>
+  </section>
+
+  <!-- TAKE -->
+  <section class="view" id="view-take">
+    <div id="takeMain">
+      <div class="take-head">
+        <div class="eyebrow">ПРОХОЖДЕНИЕ</div>
+        <h2 id="takeTitle">...</h2>
+        <p id="takeDesc"></p>
+      </div>
+
+      <div class="take-card glass">
+        <div class="take-progress-row">
+          <span id="takeProgressLabel">Вопрос 1 из 1</span>
+          <span id="takeProgressPct">0%</span>
+        </div>
+        <div class="progress"><div class="progress-fill" id="takeProgressFill"></div></div>
+        <div id="takeQuestionArea"></div>
+      </div>
+
+      <div class="take-actions">
+        <button class="btn btn-glass" id="takeBackBtn" type="button">Назад</button>
+        <button class="btn btn-primary" id="takeNextBtn" type="button">Далее</button>
+      </div>
+    </div>
+    <div id="takeFinish" hidden></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="view" id="view-result">
+    <div class="view-head">
+      <button class="btn btn-glass btn-icon" id="resultBackBtn" type="button" aria-label="Назад">←</button>
+      <div>
+        <div class="eyebrow">РЕЗУЛЬТАТ ДРУГА</div>
+        <h2 id="resultTitle">Результат</h2>
+      </div>
+      <button class="btn btn-glass" id="resultCopyQuizBtn" type="button">Ссылка на опрос</button>
+    </div>
+
+    <div class="result-hero glass">
+      <div class="score-ring" id="resultRing"></div>
+      <div class="result-hero-info">
+        <div class="eyebrow">УЧАСТНИК</div>
+        <h3 id="resultName">Друг</h3>
+        <p id="resultDate" class="muted"></p>
+        <p id="resultScoreText" class="muted"></p>
+      </div>
+    </div>
+
+    <div class="breakdown-card glass">
+      <div class="eyebrow">РАЗБОР ОТВЕТОВ</div>
+      <div id="resultBreakdown"></div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" id="resultSaveQuizBtn" type="button" hidden>Сохранить опрос в мои</button>
+      <button class="btn btn-glass" id="resultOpenQuizBtn" type="button" hidden>Открыть опрос</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-panel glass-strong" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <button class="btn btn-icon btn-glass" type="button" data-modal-close aria-label="Закрыть">×</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ===== CONSTANTS ===== */
+const LS_QUIZ = 'whoami.quizzes.v1';
+const LS_RES = 'whoami.results.v1';
+
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+/* ===== STATE ===== */
+const state = {
+  quizzes: [],
+  results: [],
+  builder: null,
+  currentQuizId: null,
+  take: null,
+  result: null,
+  view: 'home'
+};
+
+/* ===== UTILS ===== */
+function genId(prefix='id'){
+  return prefix + '_' + Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-4);
+}
+function escapeHtml(s){
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function escapeAttr(s){
+  return escapeHtml(s).replace(/\n/g,'&#10;');
+}
+function fmtDate(ts){
+  if(!ts) return '';
+  const d = new Date(ts);
+  if(isNaN(d)) return '';
+  return d.toLocaleString('ru-RU', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+}
+function baseUrl(){
+  return location.href.split('#')[0];
+}
+function toast(msg){
+  const el = $('#toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+/* ===== ENCODE / DECODE ===== */
+function b64urlEncode(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for(let i=0; i<bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function b64urlDecode(str){
+  str = str.replace(/-/g,'+').replace(/_/g,'/');
+  while(str.length % 4) str += '=';
+  const bin = atob(str);
+  const bytes = new Uint8Array(bin.length);
+  for(let i=0; i<bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function encodePayload(obj){
+  return b64urlEncode(JSON.stringify(obj));
+}
+function decodePayload(str){
+  return JSON.parse(b64urlDecode(str));
+}
+
+/* ===== QUIZ COMPACT ===== */
+function compactQuiz(q){
+  return {
+    v: 1,
+    id: q.id,
+    t: q.title || '',
+    d: q.desc || '',
+    q: (q.questions || []).map(x => ({
+      t: x.text || '',
+      o: (x.options || []).slice(),
+      c: Number.isInteger(x.correct) ? x.correct : 0
+    }))
+  };
+}
+function expandQuiz(c){
+  return {
+    id: c.id || genId('q'),
+    title: c.t || 'Без названия',
+    desc: c.d || '',
+    questions: (c.q || []).map(x => ({
+      text: x.t || '',
+      options: (x.o || []).slice(),
+      correct: Number.isInteger(x.c) ? x.c : 0
+    }))
+  };
+}
+function normalizeQuiz(q){
+  const questions = (q.questions || []).map(x => {
+    const opts = Array.isArray(x.options) && x.options.length ? x.options.slice() : ['', ''];
+    let correct = Number.isInteger(x.correct) ? x.correct : 0;
+    if(correct < 0 || correct >= opts.length) correct = 0;
+    return { text: x.text || '', options: opts, correct };
+  });
+  return {
+    id: q.id || genId('q'),
+    title: q.title || '',
+    desc: q.desc || '',
+    questions,
+    createdAt: q.createdAt || Date.now(),
+    updatedAt: q.updatedAt || Date.now()
+  };
+}
+function makeTakeLink(quiz){
+  return baseUrl() + '#t=' + encodePayload(compactQuiz(quiz));
+}
+function makeResultLink(payload){
+  return baseUrl() + '#r=' + encodePayload(payload);
+}
+
+/* ===== STORAGE ===== */
+function loadQuizzes(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(LS_QUIZ));
+    return Array.isArray(raw) ? raw.map(normalizeQuiz) : [];
+  }catch(e){ return []; }
+}
+function saveQuizzes(){
+  try{ localStorage.setItem(LS_QUIZ, JSON.stringify(state.quizzes)); }
+  catch(e){ toast('Не удалось сохранить: хранилище переполнено'); }
+}
+function loadResults(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(LS_RES));
+    return Array.isArray(raw) ? raw.filter(r => r && r.rid && r.quizCompact) : [];
+  }catch(e){ return []; }
+}
+function saveResults(){
+  try{ localStorage.setItem(LS_RES, JSON.stringify(state.results)); }
+  catch(e){ toast('Не удалось сохранить результаты'); }
+}
+function getQuiz(id){
+  return state.quizzes.find(q => q.id === id) || null;
+}
+function saveQuizRecord(quiz){
+  const rec = normalizeQuiz(quiz);
+  rec.updatedAt = Date.now();
+  if(!rec.createdAt) rec.createdAt = rec.updatedAt;
+  const idx = state.quizzes.findIndex(q => q.id === rec.id);
+  if(idx >= 0) state.quizzes[idx] = rec;
+  else state.quizzes.unshift(rec);
+  saveQuizzes();
+  return rec;
+}
+function getResultsForQuiz(quizId){
+  return state.results
+    .filter(r => r.quizId === quizId)
+    .sort((a,b) => (b.ts || 0) - (a.ts || 0));
+}
+function saveResultRecord(rec){
+  if(!rec || !rec.rid) return false;
+  if(state.results.some(r => r.rid === rec.rid)) return false;
+  state.results.unshift(rec);
+  if(state.results.length > 300) state.results.length = 300;
+  saveResults();
+  return true;
+}
+
+/* ===== SCORE ===== */
+function calcCorrect(quiz, answers){
+  let c = 0;
+  quiz.questions.forEach((q,i) => {
+    if(Number(answers[i]) === Number(q.correct)) c++;
+  });
+  return c;
+}
+function calcScore(quiz, answers){
+  const total = quiz.questions.length;
+  if(!total) return 0;
+  return Math.round(calcCorrect(quiz, answers) / total * 100);
+}
+function buildResultRecord(payload){
+  const quiz = expandQuiz(payload.qz);
+  const answers = (payload.a || []).map(n => Number(n) || 0);
+  const score = calcScore(quiz, answers);
+  return {
+    rid: payload.rid || genId('r'),
+    quizId: quiz.id,
+    name: (payload.n || 'Друг').slice(0,40),
+    ts: payload.ts || Date.now(),
+    answers,
+    quizCompact: payload.qz,
+    score
+  };
+}
+
+/* ===== RENDER HELPERS ===== */
+function ringMarkup(){
+  const r = 52;
+  return `<svg viewBox="0 0 120 120">
+    <circle class="ring-bg" cx="60" cy="60" r="${r}"/>
+    <circle class="ring-fill" cx="60" cy="60" r="${r}"/>
+  </svg>`;
+}
+function setupRing(container, percent){
+  if(!container) return;
+  const circle = container.querySelector('.ring-fill');
+  if(!circle) return;
+  const r = Number(circle.getAttribute('r')) || 52;
+  const c = 2 * Math.PI * r;
+  circle.style.strokeDasharray = c;
+  circle.style.strokeDashoffset = c;
+  requestAnimationFrame(() => {
+    circle.style.strokeDashoffset = c * (1 - Math.max(0, Math.min(100, percent)) / 100);
+  });
+}
+function renderBreakdown(quiz, answers){
+  return quiz.questions.map((q,i) => {
+    const user = answers[i];
+    const correct = q.correct;
+    const ok = Number(user) === Number(correct);
+    const userText = q.options[user] ?? '—';
+    const correctText = q.options[correct] ?? '—';
+    return `<div class="breakdown-item ${ok ? 'ok' : 'bad'}">
+      <div class="breakdown-q">
+        <span class="breakdown-num">${i+1}</span>
+        <span>${escapeHtml(q.text)}</span>
+      </div>
+      <div class="breakdown-ans">
+        <div class="ans-line"><span class="ans-label">Ответ:</span><span class="ans-user">${escapeHtml(userText)}</span></div>
+        ${ok ? '' : `<div class="ans-line"><span class="ans-label">Правильно:</span><span class="ans-correct">${escapeHtml(correctText)}</span></div>`}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ===== VIEWS ===== */
+function showView(name){
+  state.view = name;
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  window.scrollTo({top:0, behavior:'auto'});
+}
+function goHome(){
+  state.builder = null;
+  state.take = null;
+  state.result = null;
+  showView('home');
+  renderHome();
+  if(location.hash) history.replaceState(null, '', baseUrl());
+}
+
+/* ===== HOME ===== */
+function renderHome(){
+  const list = $('#quizzesList');
+  if(!list) return;
+  const quizzes = state.quizzes;
+  if(!quizzes.length){
+    list.innerHTML = `<div class="empty glass">
+      <div class="empty-icon">◇</div>
+      <div>У тебя пока нет опросов.<br>Создай первый — и узнай, что о тебе думают друзья.</div>
+      <button class="btn btn-primary" id="emptyCreateBtn" type="button">Создать опрос</button>
+    </div>`;
+    const btn = $('#emptyCreateBtn');
+    if(btn) btn.onclick = () => openBuilder(null);
+    return;
+  }
+  list.innerHTML = quizzes.map(q => {
+    const res = getResultsForQuiz(q.id);
+    const avg = res.length ? Math.round(res.reduce((a,r) => a + r.score, 0) / res.length) + '%' : '—';
+    return `<article class="quiz-item glass" data-id="${escapeAttr(q.id)}">
+      <div class="quiz-item-main">
+        <div class="quiz-item-title">${escapeHtml(q.title || 'Без названия')}</div>
+        <div class="quiz-meta">
+          <span>${q.questions.length} вопр.</span>
+          <span>${res.length} рез.</span>
+          <span>средний ${avg}</span>
+          <span>${fmtDate(q.createdAt)}</span>
+        </div>
+      </div>
+      <div class="quiz-item-actions">
+        <button class="btn btn-glass btn-sm" data-action="open" data-id="${escapeAttr(q.id)}" type="button">Открыть</button>
+        <button class="btn btn-glass btn-sm" data-action="edit" data-id="${escapeAttr(q.id)}" type="button">Редактировать</button>
+        <button class="btn btn-icon btn-ghost-danger" data-action="delete" data-id="${escapeAttr(q.id)}" type="button" title="Удалить">✕</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+/* ===== BUILDER ===== */
+function newBuilder(){
+  return {
+    id: genId('q'),
+    title: '',
+    desc: '',
+    questions: [{ text: '', options: ['', ''], correct: 0 }],
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    isNew: true
+  };
+}
+function openBuilder(id){
+  if(id){
+    const q = getQuiz(id);
+    if(!q){ toast('Опрос не найден'); return; }
+    state.builder = JSON.parse(JSON.stringify(q));
+    state.builder.isNew = false;
+    state.builder.createdAt = q.createdAt || Date.now();
+    state.builder.updatedAt = q.updatedAt || Date.now();
+  }else{
+    state.builder = newBuilder();
+  }
+  state.currentQuizId = state.builder.id;
+  showView('builder');
+  history.replaceState(null, '', baseUrl());
+  renderBuilder();
+}
+function questionCardHtml(q, qi){
+  const letters = 'ABCDEFGH';
+  const opts = q.options && q.options.length ? q.options : ['', ''];
+  return `<div class="question-card glass" data-qi="${qi}">
+    <div class="question-head">
+      <div class="q-badge">${String(qi+1).padStart(2,'0')}</div>
+      <div class="q-title">Вопрос ${qi+1}</div>
+      <button class="btn btn-icon btn-ghost-danger" data-remove-q type="button" title="Удалить вопрос">×</button>
+    </div>
+    <input class="input q-text" data-q-text placeholder="Например: Какой мой любимый фильм?" value="${escapeAttr(q.text || '')}">
+    <div class="q-hint">Отметь правильный вариант — друзья будут угадывать.</div>
+    <div class="options-list">
+      ${opts.map((opt, oi) => `
+        <div class="option-row" data-oi="${oi}">
+          <label class="correct-radio" title="Правильный ответ">
+            <input type="radio" name="correct-${qi}" data-correct ${q.correct === oi ? 'checked' : ''}>
+            <span class="radio-dot"></span>
+          </label>
+          <input class="input option-input" data-o-text placeholder="Вариант ${letters[oi] || (oi+1)}" value="${escapeAttr(opt)}">
+          <button class="btn btn-icon btn-ghost-danger" data-remove-o type="button" title="Удалить вариант" ${opts.length <= 2 ? 'disabled' : ''}>×</button>
+        </div>
+      `).join('')}
+    </div>
+    <button class="btn btn-glass btn-sm add-option" data-add-o type="button">+ Добавить вариант</button>
+  </div>`;
+}
+function renderBuilder(){
+  const b = state.builder;
+  if(!b) return;
+  $('#builderTitle').textContent = b.isNew ? 'Новый опрос' : 'Редактирование';
+  $('#quizTitleInput').value = b.title || '';
+  $('#quizDescInput').value = b.desc || '';
+  if(!b.questions.length) b.questions.push({ text: '', options: ['', ''], correct: 0 });
+  $('#questionsList').innerHTML = b.questions.map((q, qi) => questionCardHtml(q, qi)).join('');
+}
+function builderDirty(){
+  const b = state.builder;
+  if(!b) return false;
+  if((b.title || '').trim() || (b.desc || '').trim()) return true;
+  return b.questions.some(q => (q.text || '').trim() || q.options.some(o => (o || '').trim()));
+}
+function exitBuilder(){
+  if(builderDirty()){
+    confirmAction('Выйти без сохранения?', 'Несохранённые изменения будут потеряны.', () => goHome());
+  }else{
+    goHome();
+  }
+}
+function focusQuestion(i){
+  const card = $(`#questionsList .question-card[data-qi="${i}"]`);
+  if(card){
+    card.scrollIntoView({behavior:'smooth', block:'center'});
+    const inp = card.querySelector('[data-q-text]');
+    if(inp) inp.focus();
+  }
+}
+function focusOption(i, j){
+  const card = $(`#questionsList .question-card[data-qi="${i}"]`);
+  if(card){
+    const row = card.querySelector(`.option-row[data-oi="${j}"]`);
+    if(row){
+      row.scrollIntoView({behavior:'smooth', block:'center'});
+      const inp = row.querySelector('[data-o-text]');
+      if(inp) inp.focus();
+    }
+  }
+}
+function saveBuilder(){
+  const b = state.builder;
+  if(!b) return;
+  b.title = ($('#quizTitleInput').value || '').trim();
+  b.desc = ($('#quizDescInput').value || '').trim();
+
+  if(!b.title){ toast('Введите название опроса'); $('#quizTitleInput').focus(); return; }
+  if(!b.questions.length){ toast('Добавьте хотя бы один вопрос'); return; }
+
+  for(let i=0; i<b.questions.length; i++){
+    const q = b.questions[i];
+    q.text = (q.text || '').trim();
+    if(!q.text){ toast(`Вопрос ${i+1}: введите текст`); focusQuestion(i); return; }
+    if(!Array.isArray(q.options) || q.options.length < 2){ toast(`Вопрос ${i+1}: нужно минимум 2 варианта`); return; }
+    for(let j=0; j<q.options.length; j++){
+      q.options[j] = (q.options[j] || '').trim();
+      if(!q.options[j]){ toast(`Вопрос ${i+1}: заполните вариант ${j+1}`); focusOption(i,j); return; }
+    }
+    if(!Number.isInteger(q.correct) || q.correct < 0 || q.correct >= q.options.length){
+      toast(`Вопрос ${i+1}: отметьте правильный ответ`); return;
+    }
+  }
+
+  const now = Date.now();
+  const rec = {
+    id: b.id || genId('q'),
+    title: b.title,
+    desc: b.desc,
+    questions: b.questions.map(q => ({ text: q.text, options: q.options.slice(), correct: q.correct })),
+    createdAt: b.createdAt || now,
+    updatedAt: now
+  };
+  saveQuizRecord(rec);
+  state.builder = null;
+  state.currentQuizId = rec.id;
+  toast('Опрос сохранён');
+  openQuiz(rec.id);
+}
+
+/* ===== QUIZ DETAIL ===== */
+function openQuiz(id){
+  const q = getQuiz(id);
+  if(!q){ toast('Опрос не найден'); return; }
+  state.currentQuizId = id;
+  state.builder = null;
+  state.take = null;
+  state.result = null;
+  showView('quiz');
+  if(location.hash) history.replaceState(null, '', baseUrl());
+  renderQuizView();
+}
+function resultItemHtml(r){
+  const quiz = expandQuiz(r.quizCompact);
+  const name = escapeHtml(r.name || 'Друг');
+  const score = Number.isFinite(r.score) ? r.score : calcScore(quiz, r.answers || []);
+  return `<div class="result-item" data-rid="${escapeAttr(r.rid)}">
+    <div class="result-summary">
+      <div class="result-avatar">${escapeHtml((r.name || 'Д').slice(0,1).toUpperCase())}</div>
+      <div class="result-info">
+        <b>${name}</b>
+        <span>${fmtDate(r.ts)}</span>
+      </div>
+      <div class="result-score">${score}%</div>
+      <button class="btn btn-icon btn-glass" data-toggle-result type="button" aria-label="Показать ответы">⌄</button>
+    </div>
+    <div class="result-details" hidden>
+      ${renderBreakdown(quiz, r.answers || [])}
+    </div>
+  </div>`;
+}
+function renderQuizView(){
+  const q = getQuiz(state.currentQuizId);
+  if(!q){ goHome(); return; }
+  $('#quizViewTitle').textContent = q.title || 'Без названия';
+  const link = makeTakeLink(q);
+  $('#quizLinkInput').value = link;
+
+  const res = getResultsForQuiz(q.id);
+  $('#quizResultCount').textContent = res.length;
+  $('#quizAvgScore').textContent = res.length ? Math.round(res.reduce((a,r) => a + r.score, 0) / res.length) + '%' : '—';
+  $('#quizBestScore').textContent = res.length ? Math.max(...res.map(r => r.score)) + '%' : '—';
+
+  const list = $('#quizResultsList');
+  if(!res.length){
+    list.innerHTML = `<div class="empty" style="padding:22px;border-radius:16px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.12)">Пока нет результатов. Друзья отправят тебе ссылки — добавляй их сюда.</div>`;
+  }else{
+    list.innerHTML = res.map(resultItemHtml).join('');
+  }
+}
+
+/* ===== TAKE ===== */
+function updateTakeResultPayload(){
+  const t = state.take;
+  if(!t) return;
+  t.resultPayload = {
+    v: 1,
+    rid: t.rid,
+    n: t.name || 'Друг',
+    ts: t.ts,
+    a: t.answers.map(x => Number(x) || 0),
+    qz: compactQuiz(t.quiz)
+  };
+  t.resultLink = makeResultLink(t.resultPayload);
+}
+function openTakeFromCompact(compact){
+  const quiz = expandQuiz(compact);
+  if(!quiz.questions.length){ toast('В опросе нет вопросов'); goHome(); return; }
+  state.take = {
+    quiz,
+    answers: new Array(quiz.questions.length).fill(null),
+    current: 0,
+    finished: false,
+    score: 0,
+    name: '',
+    rid: null,
+    ts: null,
+    resultPayload: null,
+    resultLink: ''
+  };
+  state.result = null;
+  state.builder = null;
+  showView('take');
+  history.replaceState(null, '', baseUrl() + '#t=' + encodePayload(compact));
+  renderTake();
+}
+function renderTake(){
+  const t = state.take;
+  if(!t) return;
+  if(t.finished){
+    $('#takeMain').hidden = true;
+    $('#takeFinish').hidden = false;
+    renderTakeFinish();
+    return;
+  }
+  $('#takeMain').hidden = false;
+  $('#takeFinish').hidden = true;
+
+  const quiz = t.quiz;
+  $('#takeTitle').textContent = quiz.title || 'Опрос';
+  $('#takeDesc').textContent = quiz.desc || '';
+
+  const total = quiz.questions.length;
+  const q = quiz.questions[t.current];
+  const letters = 'ABCDEFGH';
+  $('#takeQuestionArea').innerHTML = `
+    <div class="take-q-text">${escapeHtml(q.text)}</div>
+    <div class="take-options">
+      ${q.options.map((opt, i) => `
+        <button type="button" class="option-btn ${t.answers[t.current] === i ? 'selected' : ''}" data-opt="${i}">
+          <span class="opt-letter">${letters[i] || (i+1)}</span>
+          <span class="opt-text">${escapeHtml(opt)}</span>
+        </button>
+      `).join('')}
+    </div>`;
+  const pct = Math.round((t.current + 1) / total * 100);
+  $('#takeProgressLabel').textContent = `Вопрос ${t.current + 1} из ${total}`;
+  $('#takeProgressPct').textContent = pct + '%';
+  $('#takeProgressFill').style.width = pct + '%';
+  $('#takeBackBtn').disabled = t.current === 0;
+  $('#takeNextBtn').textContent = t.current === total - 1 ? 'Завершить' : 'Далее';
+
+  $$('#takeQuestionArea .option-btn').forEach(btn => {
+    btn.onclick = () => {
+      t.answers[t.current] = Number(btn.dataset.opt);
+      $$('#takeQuestionArea .option-btn').forEach(b => b.classList.toggle('selected', b === btn));
+    };
+  });
+}
+function finishTake(){
+  const t = state.take;
+  if(!t) return;
+  const missing = t.answers.findIndex(a => a === null || a === undefined);
+  if(missing >= 0){
+    t.current = missing;
+    renderTake();
+    toast('Ответь на все вопросы');
+    return;
+  }
+  t.finished = true;
+  t.score = calcScore(t.quiz, t.answers);
+  t.rid = genId('r');
+  t.ts = Date.now();
+  updateTakeResultPayload();
+  renderTake();
+}
+function renderTakeFinish(){
+  const t = state.take;
+  if(!t) return;
+  const quiz = t.quiz;
+  const total = quiz.questions.length;
+  const correct = calcCorrect(quiz, t.answers);
+  const score = t.score;
+
+  const finish = $('#takeFinish');
+  finish.innerHTML = `
+    <div class="finish-card glass">
+      <div class="eyebrow">ТВОЙ РЕЗУЛЬТАТ</div>
+      <h2>${score}%</h2>
+      <div class="score-ring">
+        ${ringMarkup()}
+        <div class="ring-label"><b>${score}%</b><span>результат</span></div>
+      </div>
+      <p class="muted">Ты ответил правильно на ${correct} из ${total} вопросов.</p>
+      <label class="field-label" for="takeNameInput">Твоё имя (необязательно)</label>
+      <input id="takeNameInput" class="input" maxlength="40" placeholder="Как тебя подписать?" value="${escapeAttr(t.name || '')}">
+      <label class="field-label" for="takeResultLink">Ссылка с результатом</label>
+      <div class="link-box">
+        <input id="takeResultLink" class="input" readonly value="${escapeAttr(t.resultLink || '')}">
+        <button class="btn btn-primary" id="copyResultLinkBtn" type="button">Копировать</button>
+      </div>
+      <p class="hint">Отправь эту ссылку создателю опроса — он увидит твои ответы и процент.</p>
+      <div class="finish-actions">
+        <button class="btn btn-glass" id="shareResultBtn" type="button">Поделиться</button>
+        <button class="btn btn-glass" id="openResultBtn" type="button">Открыть результат</button>
+        <button class="btn btn-glass" id="retakeBtn" type="button">Пройти заново</button>
+      </div>
+    </div>`;
+
+  setupRing(finish.querySelector('.score-ring'), score);
+
+  const nameInput = $('#takeNameInput');
+  if(nameInput){
+    nameInput.oninput = () => {
+      t.name = nameInput.value.trim();
+      updateTakeResultPayload();
+      const linkInput = $('#takeResultLink');
+      if(linkInput) linkInput.value = t.resultLink;
+    };
+  }
+  const copyBtn = $('#copyResultLinkBtn');
+  if(copyBtn) copyBtn.onclick = () => copyText(t.resultLink);
+  const shareBtn = $('#shareResultBtn');
+  if(shareBtn) shareBtn.onclick = () => shareLink('Мой результат WHOAMI', t.resultLink);
+  const openBtn = $('#openResultBtn');
+  if(openBtn) openBtn.onclick = () => { location.hash = '#r=' + encodePayload(t.resultPayload); };
+  const retakeBtn = $('#retakeBtn');
+  if(retakeBtn) retakeBtn.onclick = () => {
+    t.answers = new Array(quiz.questions.length).fill(null);
+    t.current = 0;
+    t.finished = false;
+    t.resultPayload = null;
+    t.resultLink = '';
+    history.replaceState(null, '', baseUrl() + '#t=' + encodePayload(compactQuiz(quiz)));
+    renderTake();
+  };
+}
+
+/* ===== RESULT ===== */
+function openResultFromPayload(payload){
+  if(!payload || !payload.qz){ toast('Некорректная ссылка результата'); goHome(); return; }
+  const quiz = expandQuiz(payload.qz);
+  const answers = (payload.a || []).map(n => Number.isFinite(Number(n)) ? Number(n) : 0);
+  const score = calcScore(quiz, answers);
+  const correct = calcCorrect(quiz, answers);
+  const rec = buildResultRecord(payload);
+  const added = saveResultRecord(rec);
+  state.result = { payload, quiz, answers, score, correct, record: rec, added };
+  state.take = null;
+  state.builder = null;
+  showView('result');
+  history.replaceState(null, '', baseUrl() + '#r=' + encodePayload(payload));
+  renderResult();
+  if(added) toast('Результат добавлен в статистику');
+}
+function renderResult(){
+  const r = state.result;
+  if(!r) return;
+  const quiz = r.quiz;
+  $('#resultTitle').textContent = quiz.title || 'Результат';
+  $('#resultName').textContent = r.record.name || 'Друг';
+  $('#resultDate').textContent = fmtDate(r.record.ts);
+  $('#resultScoreText').textContent = `Правильно ${r.correct} из ${quiz.questions.length} · ${r.score}%`;
+
+  const ring = $('#resultRing');
+  ring.innerHTML = ringMarkup() + `<div class="ring-label"><b>${r.score}%</b><span>результат</span></div>`;
+  setupRing(ring, r.score);
+
+  $('#resultBreakdown').innerHTML = renderBreakdown(quiz, r.record.answers);
+
+  const local = getQuiz(quiz.id);
+  const saveBtn = $('#resultSaveQuizBtn');
+  const openBtn = $('#resultOpenQuizBtn');
+  if(local){
+    saveBtn.hidden = true;
+    openBtn.hidden = false;
+    openBtn.onclick = () => openQuiz(local.id);
+  }else{
+    saveBtn.hidden = false;
+    openBtn.hidden = true;
+    saveBtn.onclick = () => {
+      saveQuizRecord({ ...quiz, createdAt: Date.now(), updatedAt: Date.now() });
+      toast('Опрос сохранён в мои');
+      renderHome();
+      renderResult();
+    };
+  }
+  const copyQuizBtn = $('#resultCopyQuizBtn');
+  if(copyQuizBtn) copyQuizBtn.onclick = () => copyText(makeTakeLink(quiz));
+}
+
+/* ===== CLIPBOARD / SHARE ===== */
+async function copyText(text){
+  if(!text) return;
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      toast('Скопировано');
+      return;
+    }
+  }catch(e){}
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{
+    document.execCommand('copy');
+    toast('Скопировано');
+  }catch(e){
+    toast('Не удалось скопировать');
+  }
+  ta.remove();
+}
+async function shareLink(title, url){
+  if(!url) return;
+  if(navigator.share){
+    try{
+      await navigator.share({ title, text: 'WHOAMI — опрос о себе', url });
+      return;
+    }catch(e){
+      if(e.name === 'AbortError') return;
+    }
+  }
+  copyText(url);
+}
+
+/* ===== MODAL ===== */
+function openModal(title, bodyHtml, onMount){
+  $('#modalTitle').textContent = title;
+  $('#modalBody').innerHTML = bodyHtml;
+  $('#modal').classList.add('open');
+  document.body.classList.add('modal-open');
+  if(onMount) onMount();
+}
+function closeModal(){
+  $('#modal').classList.remove('open');
+  document.body.classList.remove('modal-open');
+  $('#modalBody').innerHTML = '';
+}
+function confirmAction(title, text, onConfirm){
+  openModal(title, `
+    <p class="muted">${escapeHtml(text)}</p>
+    <div class="modal-actions">
+      <button class="btn btn-glass" type="button" data-modal-close>Отмена</button>
+      <button class="btn btn-danger" type="button" id="confirmOkBtn">Подтвердить</button>
+    </div>
+  `, () => {
+    const ok = $('#confirmOkBtn');
+    if(ok) ok.onclick = () => { closeModal(); onConfirm(); };
+  });
+}
+
+/* ===== LINK PARSING ===== */
+function decodeAnyLink(text){
+  if(!text) return null;
+  const mT = text.match(/#t=([A-Za-z0-9\-_]+)/);
+  const mR = text.match(/#r=([A-Za-z0-9\-_]+)/);
+  if(mT){
+    try{
+      const obj = decodePayload(mT[1]);
+      if(obj && obj.q) return { type:'t', payload: obj };
+    }catch(e){}
+  }
+  if(mR){
+    try{
+      const obj = decodePayload(mR[1]);
+      if(obj && obj.qz) return { type:'r', payload: obj };
+    }catch(e){}
+  }
+  try{
+    const obj = decodePayload(text.trim());
+    if(obj && obj.q) return { type:'t', payload: obj };
+    if(obj && obj.qz) return { type:'r', payload: obj };
+  }catch(e){}
+  return null;
+}
+function handleIncomingLink(text){
+  const res = decodeAnyLink(text);
+  if(!res){ toast('Не удалось распознать ссылку'); return; }
+  if(res.type === 't') openTakeFromCompact(res.payload);
+  else openResultFromPayload(res.payload);
+}
+function openPasteModal(){
+  openModal('Открыть по ссылке', `
+    <p class="muted">Вставь ссылку на опрос или ссылку с результатом. Можно вставить и просто код после #.</p>
+    <textarea id="pasteInput" class="input textarea" placeholder="https://.../#t=... или #r=..."></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-glass" type="button" data-modal-close>Отмена</button>
+      <button class="btn btn-primary" type="button" id="pasteOpenBtn">Открыть</button>
+    </div>
+  `, () => {
+    const input = $('#pasteInput');
+    setTimeout(() => input.focus(), 50);
+    const btn = $('#pasteOpenBtn');
+    if(btn) btn.onclick = () => {
+      const val = input.value.trim();
+      if(!val){ toast('Вставь ссылку'); return; }
+      handleIncomingLink(val);
+      closeModal();
+    };
+  });
+}
+function openImportResultModal(){
+  openModal('Добавить результат по ссылке', `
+    <p class="muted">Вставь ссылку, которую прислал друг. Она начинается с #r= или содержит код результата.</p>
+    <textarea id="importInput" class="input textarea" placeholder="https://.../#r=..."></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-glass" type="button" data-modal-close>Отмена</button>
+      <button class="btn btn-primary" type="button" id="importOkBtn">Добавить</button>
+    </div>
+  `, () => {
+    const input = $('#importInput');
+    setTimeout(() => input.focus(), 50);
+    const btn = $('#importOkBtn');
+    if(btn) btn.onclick = () => {
+      const val = input.value.trim();
+      if(!val){ toast('Вставь ссылку'); return; }
+      const res = decodeAnyLink(val);
+      if(!res || res.type !== 'r'){ toast('Это не ссылка с результатом'); return; }
+      const rec = buildResultRecord(res.payload);
+      const added = saveResultRecord(rec);
+      if(!added){ toast('Этот результат уже добавлен'); closeModal(); return; }
+      if(rec.quizId !== state.currentQuizId){
+        toast('Результат от другого опроса — сохранён в его статистике');
+      }else{
+        toast('Результат добавлен');
+      }
+      closeModal();
+      renderQuizView();
+      renderHome();
+    };
+  });
+}
+
+/* ===== HASH ROUTING ===== */
+function parseHash(){
+  const h = location.hash || '';
+  if(h.startsWith('#t=')){
+    try{
+      const compact = decodePayload(h.slice(3));
+      if(compact && compact.q){ openTakeFromCompact(compact); return; }
+    }catch(e){}
+    toast('Ссылка на опрос повреждена');
+    goHome();
+  }else if(h.startsWith('#r=')){
+    try{
+      const payload = decodePayload(h.slice(3));
+      if(payload && payload.qz){ openResultFromPayload(payload); return; }
+    }catch(e){}
+    toast('Ссылка на результат повреждена');
+    goHome();
+  }else{
+    if(state.view && state.view !== 'home'){ goHome(); }
+  }
+}
+
+/* ===== INIT EVENTS ===== */
+function init(){
+  state.quizzes = loadQuizzes();
+  state.results = loadResults();
+
+  renderHome();
+
+  // header
+  const brand = $('#brandBtn');
+  if(brand) brand.onclick = () => goHome();
+
+  const navMy = $('#navMy');
+  if(navMy) navMy.onclick = () => {
+    if(state.view !== 'home') goHome();
+    setTimeout(() => {
+      const sec = $('#myQuizzesSection');
+      if(sec) sec.scrollIntoView({ behavior:'smooth', block:'start' });
+    }, 60);
+  };
+
+  const pasteLinkBtn = $('#pasteLinkBtn');
+  if(pasteLinkBtn) pasteLinkBtn.onclick = openPasteModal;
+  const heroPasteBtn = $('#heroPasteBtn');
+  if(heroPasteBtn) heroPasteBtn.onclick = openPasteModal;
+
+  const createBtn = $('#createBtn');
+  if(createBtn) createBtn.onclick = () => openBuilder(null);
+  const heroCreateBtn = $('#heroCreateBtn');
+  if(heroCreateBtn) heroCreateBtn.onclick = () => openBuilder(null);
+  const homeCreateBtn = $('#homeCreateBtn');
+  if(homeCreateBtn) homeCreateBtn.onclick = () => openBuilder(null);
+
+  // quizzes list
+  const qList = $('#quizzesList');
+  if(qList){
+    qList.addEventListener('click', (e) => {
+      const actionBtn = e.target.closest('[data-action]');
+      if(actionBtn){
+        e.stopPropagation();
+        const id = actionBtn.dataset.id;
+        const action = actionBtn.dataset.action;
+        if(action === 'open') openQuiz(id);
+        else if(action === 'edit') openBuilder(id);
+        else if(action === 'delete'){
+          const q = getQuiz(id);
+          confirmAction('Удалить опрос?', `Опрос «${q?.title || 'Без названия'}» и все его результаты будут удалены.`, () => {
+            state.quizzes = state.quizzes.filter(x => x.id !== id);
+            state.results = state.results.filter(r => r.quizId !== id);
+            saveQuizzes();
+            saveResults();
+            renderHome();
+            toast('Опрос удалён');
+          });
+        }
+        return;
+      }
+      const item = e.target.closest('.quiz-item');
+      if(item) openQuiz(item.dataset.id);
+    });
+  }
+
+  // builder static inputs
+  const titleInput = $('#quizTitleInput');
+  if(titleInput) titleInput.oninput = (e) => {
+    if(state.builder) state.builder.title = e.target.value;
+  };
+  const descInput = $('#quizDescInput');
+  if(descInput) descInput.oninput = (e) => {
+    if(state.builder) state.builder.desc = e.target.value;
+  };
+
+  // builder questions delegation
+  const questionsList = $('#questionsList');
+  if(questionsList){
+    questionsList.addEventListener('input', (e) => {
+      if(!state.builder) return;
+      const card = e.target.closest('.question-card');
+      if(!card) return;
+      const qi = Number(card.dataset.qi);
+      const q = state.builder.questions[qi];
+      if(!q) return;
+      if(e.target.matches('[data-q-text]')){
+        q.text = e.target.value;
+      }else if(e.target.matches('[data-o-text]')){
+        const row = e.target.closest('.option-row');
+        if(row){
+          const oi = Number(row.dataset.oi);
+          q.options[oi] = e.target.value;
+        }
+      }
+    });
+    questionsList.addEventListener('change', (e) => {
+      if(!state.builder) return;
+      const card = e.target.closest('.question-card');
+      if(!card) return;
+      if(e.target.matches('[data-correct]')){
+        const qi = Number(card.dataset.qi);
+        const row = e.target.closest('.option-row');
+        if(row && state.builder.questions[qi]){
+          state.builder.questions[qi].correct = Number(row.dataset.oi);
+        }
+      }
+    });
+    questionsList.addEventListener('click', (e) => {
+      if(!state.builder) return;
+      const card = e.target.closest('.question-card');
+      if(!card) return;
+      const qi = Number(card.dataset.qi);
+      const q = state.builder.questions[qi];
+      if(!q) return;
+
+      if(e.target.closest('[data-add-o]')){
+        q.options.push('');
+        renderBuilder();
+        setTimeout(() => {
+          const cards = $$('#questionsList .question-card');
+          const c = cards[qi];
+          if(c){
+            const rows = c.querySelectorAll('.option-row');
+            const last = rows[rows.length - 1];
+            const inp = last && last.querySelector('[data-o-text]');
+            if(inp) inp.focus();
+          }
+        }, 0);
+        return;
+      }
+      if(e.target.closest('[data-remove-o]')){
+        const row = e.target.closest('.option-row');
+        if(!row) return;
+        const oi = Number(row.dataset.oi);
+        if(q.options.length <= 2){ toast('Нужно минимум 2 варианта'); return; }
+        q.options.splice(oi, 1);
+        if(q.correct === oi) q.correct = 0;
+        else if(q.correct > oi) q.correct--;
+        if(q.correct >= q.options.length) q.correct = 0;
+        renderBuilder();
+        return;
+      }
+      if(e.target.closest('[data-remove-q]')){
+        if(state.builder.questions.length <= 1){ toast('Нужен хотя бы один вопрос'); return; }
+        state.builder.questions.splice(qi, 1);
+        renderBuilder();
+        return;
+      }
+    });
+  }
+
+  const addQuestionBtn = $('#addQuestionBtn');
+  if(addQuestionBtn) addQuestionBtn.onclick = () => {
+    if(!state.builder) return;
+    state.builder.questions.push({ text: '', options: ['', ''], correct: 0 });
+    renderBuilder();
+    setTimeout(() => {
+      const cards = $$('#questionsList .question-card');
+      const last = cards[cards.length - 1];
+      if(last){
+        last.scrollIntoView({behavior:'smooth', block:'center'});
+        const inp = last.querySelector('[data-q-text]');
+        if(inp) inp.focus();
+      }
+    }, 50);
+  };
+
+  const builderBack = $('#builderBackBtn');
+  if(builderBack) builderBack.onclick = exitBuilder;
+  const builderCancel = $('#builderCancelBtn');
+  if(builderCancel) builderCancel.onclick = exitBuilder;
+  const builderSaveTop = $('#builderSaveTop');
+  if(builderSaveTop) builderSaveTop.onclick = saveBuilder;
+  const builderSaveBottom = $('#builderSaveBottom');
+  if(builderSaveBottom) builderSaveBottom.onclick = saveBuilder;
+
+  // quiz detail
+  const quizBack = $('#quizBackBtn');
+  if(quizBack) quizBack.onclick = goHome;
+  const quizEdit = $('#quizEditBtn');
+  if(quizEdit) quizEdit.onclick = () => {
+    if(state.currentQuizId) openBuilder(state.currentQuizId);
+  };
+  const copyQuizLink = $('#copyQuizLinkBtn');
+  if(copyQuizLink) copyQuizLink.onclick = () => {
+    const q = getQuiz(state.currentQuizId);
+    if(q) copyText(makeTakeLink(q));
+  };
+  const shareQuiz = $('#shareQuizBtn');
+  if(shareQuiz) shareQuiz.onclick = () => {
+    const q = getQuiz(state.currentQuizId);
+    if(q) shareLink(q.title || 'WHOAMI', makeTakeLink(q));
+  };
+  const takeLocal = $('#takeLocalQuizBtn');
+  if(takeLocal) takeLocal.onclick = () => {
+    const q = getQuiz(state.currentQuizId);
+    if(q) openTakeFromCompact(compactQuiz(q));
+  };
+  const importResult = $('#importResultBtn');
+  if(importResult) importResult.onclick = openImportResultModal;
+
+  const quizResultsList = $('#quizResultsList');
+  if(quizResultsList){
+    quizResultsList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-toggle-result]');
+      const summary = e.target.closest('.result-summary');
+      if(!btn && !summary) return;
+      const item = (btn || summary).closest('.result-item');
+      if(!item) return;
+      const details = item.querySelector('.result-details');
+      if(!details) return;
+      const isHidden = details.hasAttribute('hidden');
+      if(isHidden) details.removeAttribute('hidden');
+      else details.setAttribute('hidden', '');
+      const toggle = item.querySelector('[data-toggle-result]');
+      if(toggle) toggle.textContent = isHidden ? '⌃' : '⌄';
+    });
+  }
+
+  // take
+  const takeBack = $('#takeBackBtn');
+  if(takeBack) takeBack.onclick = () => {
+    const t = state.take;
+    if(!t) return;
+    if(t.current > 0){ t.current--; renderTake(); }
+  };
+  const takeNext = $('#takeNextBtn');
+  if(takeNext) takeNext.onclick = () => {
+    const t = state.take;
+    if(!t) return;
+    if(t.answers[t.current] === null || t.answers[t.current] === undefined){
+      toast('Выбери вариант ответа');
+      return;
+    }
+    if(t.current < t.quiz.questions.length - 1){
+      t.current++;
+      renderTake();
+    }else{
+      finishTake();
+    }
+  };
+
+  // result
+  const resultBack = $('#resultBackBtn');
+  if(resultBack) resultBack.onclick = () => {
+    const id = state.result && state.result.quiz && state.result.quiz.id;
+    if(id && getQuiz(id)) openQuiz(id);
+    else goHome();
+  };
+
+  // modal
+  const modal = $('#modal');
+  if(modal){
+    modal.addEventListener('click', (e) => {
+      if(e.target.closest('[data-modal-close]') || e.target.classList.contains('modal-backdrop')){
+        closeModal();
+      }
+    });
+  }
+
+  // global keys
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape'){
+      if($('#modal').classList.contains('open')) closeModal();
+    }
+  });
+
+  // hash
+  window.addEventListener('hashchange', parseHash);
+  parseHash();
+}
+
+/* ===== START ===== */
+document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+</body>
+</html>
