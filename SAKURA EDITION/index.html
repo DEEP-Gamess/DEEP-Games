@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Casino SAKURA</title>
+<style>
+:root{--bg:#0d111a;--panel:#171e2e;--acc:#ffcc00;--txt:#fff;--sub:#8b9bb4}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,Roboto,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at top,#1a2238,var(--bg));color:var(--txt);touch-action:manipulation}
+body{display:flex;flex-direction:column}
+.snow{position:fixed;top:-15px;color:#fff;opacity:.6;font-size:14px;animation:fall linear infinite;pointer-events:none;z-index:1}
+@keyframes fall{to{transform:translateY(110vh)}}
+header{text-align:center;padding:8px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0;z-index:10}
+header h1{font-size:19px;letter-spacing:2px;color:#d6b4fc;text-shadow:0 0 8px #9b59b6}
+header p{font-size:10px;color:var(--sub)}
+.bal{margin:6px 12px;background:var(--panel);border:1px solid #2e3b55;border-radius:12px;padding:6px;text-align:center;z-index:10;flex-shrink:0}
+.bal span{font-size:10px;color:var(--sub);display:block}
+.bal strong{font-size:22px;color:#d980fa;text-shadow:0 0 10px #9b59b6}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);background:#232f46;border:1px solid var(--acc);color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:bold;opacity:0;pointer-events:none;transition:.25s;z-index:999;box-shadow:0 4px 15px rgba(0,0,0,.6)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+main{flex:1;overflow-y:auto;overflow-x:hidden;z-index:10;padding-bottom:16px;-webkit-overflow-scrolling:touch}
+.dots{display:flex;justify-content:center;gap:6px;margin:4px 0 6px}
+.dot{width:7px;height:7px;border-radius:50%;background:#3a4b6e;transition:.2s}
+.dot.active{background:var(--acc);width:16px;border-radius:4px}
+.carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:6px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carousel::-webkit-scrollbar{display:none}
+.slide{min-width:94%;scroll-snap-align:center;background:var(--panel);border:1px solid #2b3852;border-radius:16px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 15px rgba(0,0,0,.4)}
+.title{text-align:center;font-size:14px;color:#d6b4fc;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;font-weight:bold}
+.reels{display:flex;justify-content:space-between;gap:8px;margin:6px 0}
+.reel{flex:1;background:#0b0f17;border:2px solid #4a2e7a;border-radius:12px;height:64px;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:inset 0 0 10px #000}
+.bet{margin:6px 0}
+.brow{display:flex;gap:8px;align-items:center}
+.bminus,.bplus{background:#232f46;color:#fff;border:1px solid #3d4f70;border-radius:8px;padding:6px 12px;font-weight:bold;font-size:16px}
+.bdisp{flex:1;background:#0b0f17;text-align:center;padding:7px;border-radius:8px;color:var(--acc);font-weight:bold;font-size:17px}
+.qbets{display:flex;gap:5px;margin-top:5px}
+.qbets button{flex:1;background:#1c263b;color:#b0c4de;border:1px solid #334563;border-radius:6px;padding:5px 0;font-size:12px}
+.btn{background:linear-gradient(90deg,#f1c40f,#f39c12);color:#111;border:none;border-radius:12px;padding:11px;font-size:15px;font-weight:800;text-transform:uppercase;box-shadow:0 4px 0 #b9770e;transition:.08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b9770e}
+.status{text-align:center;min-height:20px;font-size:13px;margin-top:4px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.cell{background:#0b0f17;border:1px solid #3a4b6e;border-radius:10px;height:46px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.cell.rev{background:#1e8449;border-color:#2ecc71}
+.cell.mine{background:#922b21;border-color:#e74c3c}
+.wheel{width:110px;height:110px;border-radius:50%;margin:8px auto;background:conic-gradient(#e74c3c 0 90deg,#2ecc71 90deg 180deg,#3498db 180deg 270deg,#f1c40f 270deg 360deg);display:flex;align-items:center;justify-content:center;border:4px solid #fff;font-weight:bold;font-size:20px;color:#fff;text-shadow:0 0 5px #000;transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}
+.acc-sec{padding:0 12px}
+.acc-title{font-size:11px;color:var(--sub);text-align:center;margin-bottom:6px}
+.acc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.acc-item{background:#1e293b;border:1px solid #334155;border-radius:10px;overflow:hidden}
+.acc-head{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;font-size:12px;font-weight:bold;background:#1b2538}
+.acc-head .ic{font-size:18px}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .2s ease;padding:0 10px;font-size:11px;color:var(--sub);background:#141c2c}
+.acc-item.open .acc-body{max-height:200px;padding:8px 10px}
+.acc-body button{margin-top:5px;width:100%;background:var(--acc);border:none;border-radius:6px;padding:5px;font-weight:bold;font-size:11px}
+.nav{display:flex;background:#121826;border-top:1px solid #2b3852;z-index:30;flex-shrink:0}
+.nav-item{flex:1;text-align:center;padding:8px 4px;font-size:11px;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:3px;border-top:2px solid transparent}
+.nav-item.active{color:var(--acc);border-top:2px solid var(--acc);background:#1a2336}
+.nav-item .ic{font-size:18px}
+.drawer{position:fixed;bottom:50px;left:0;right:0;background:#141c2c;border-top:2px solid var(--acc);border-radius:16px 16px 0 0;padding:12px;max-height:58vh;overflow-y:auto;transform:translateY(130%);transition:transform .28s ease;z-index:25;box-shadow:0 -5px 25px rgba(0,0,0,.85);-webkit-overflow-scrolling:touch}
+.drawer.open{transform:translateY(0)}
+.drawer h3{font-size:15px;margin-bottom:8px;color:var(--acc);text-align:center}
+.shop{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.shop-item{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:4px}
+.shop-item h4{font-size:12px}
+.shop-item p{font-size:10px;color:var(--sub)}
+.shop-item button{background:var(--acc);border:none;border-radius:6px;padding:6px;font-weight:bold;font-size:11px;margin-top:4px;color:#111}
+.shop-item.owned button{background:#27ae60;color:#fff}
+.task{background:#1e293b;padding:8px;border-radius:8px;margin-bottom:6px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.task button{background:#3498db;color:#fff;border:none;padding:5px 9px;border-radius:6px;font-size:11px;font-weight:bold;flex-shrink:0}
+.task button:disabled{background:#475569;opacity:.7}
+.pbtn{width:100%;border:none;border-radius:10px;padding:10px;font-weight:800;font-size:13px;margin-top:8px}
+.pbtn:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<div id="toast">Уведомление</div>
+<header><h1>❄ CASINO SAKURA ❄</h1><p>ЗИМНЯЯ СКАЗКА</p></header>
+<div class="bal"><span>ВАШ БАЛАНС</span><strong id="balDisp">1000</strong></div>
+<div class="dots"><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<main>
+<div class="carousel" id="carousel">
+<div class="slide">
+<div class="title">🎰 Барабаны</div>
+<div class="reels"><div class="reel" id="r1">🎰</div><div class="reel" id="r2">💎</div><div class="reel" id="r3">🍀</div></div>
+<div class="status" id="slotSt">Крути и выигрывай!</div>
+<div class="bet"><div class="brow"><button class="bminus" onclick="chBet(-50)">-</button><div class="bdisp" id="betDisp">100</div><button class="bplus" onclick="chBet(50)">+</button></div>
+<div class="qbets"><button onclick="setBet(10)">10</button><button onclick="setBet(50)">50</button><button onclick="setBet(100)">100</button><button onclick="setBet(500)">500</button></div></div>
+<button class="btn" onclick="playSlots()">Крутить 🎰</button>
+</div>
+<div class="slide">
+<div class="title">🔴⚫ Рулетка</div>
+<div style="text-align:center;font-size:44px;margin:10px 0">🎡</div>
+<div class="status" id="rouSt">Выбери цвет (ставка общая)</div>
+<div style="display:flex;gap:6px;margin:8px 0">
+<button class="btn" style="flex:1;background:#e74c3c;color:#fff;font-size:12px" onclick="playRou('red')">Красное x2</button>
+<button class="btn" style="flex:1;background:#2c3e50;color:#fff;font-size:12px" onclick="playRou('black')">Черное x2</button>
+<button class="btn" style="flex:1;background:#27ae60;color:#fff;font-size:12px" onclick="playRou('green')">Зеро x14</button>
+</div>
+</div>
+<div class="slide">
+<div class="title">💣 Минное поле</div>
+<div class="grid" id="minesGrid"></div>
+<div class="status" id="minesSt">Нажми «Начать», затем открывай клетки</div>
+<button class="btn" onclick="startMines()">Начать / Забрать</button>
+</div>
+<div class="slide">
+<div class="title">🎲 Кости (Больше/Меньше)</div>
+<div style="display:flex;justify-content:center;gap:20px;font-size:44px;margin:10px 0"><span id="d1">🎲</span><span id="d2">🎲</span></div>
+<div class="status" id="diceSt">Сумма больше или меньше 7?</div>
+<div style="display:flex;gap:8px">
+<button class="btn" style="flex:1;background:#3498db;color:#fff;font-size:12px" onclick="playDice('high')">Больше 7 (x2)</button>
+<button class="btn" style="flex:1;background:#9b59b6;color:#fff;font-size:12px" onclick="playDice('low')">Меньше 7 (x2)</button>
+</div>
+</div>
+<div class="slide">
+<div class="title">🎡 Колесо Фортуны</div>
+<div class="wheel" id="wheel">?</div>
+<div class="status" id="wheelSt">Испытай удачу!</div>
+<button class="btn" onclick="playWheel()">Вращать колесо</button>
+</div>
+</div>
+<div class="acc-sec">
+<div class="acc-title">НАЖМИ НА ИКОНКУ, ЧТОБЫ РАЗВЕРНУТЬ</div>
+<div class="acc-grid">
+<div class="acc-item"><div class="acc-head" onclick="tAcc(this)"><span class="ic">🎰</span><span>Барабаны</span><span>▼</span></div><div class="acc-body">Собери 3 одинаковых — джекпот x5!<button onclick="goGame(0)">Открыть игру</button></div></div>
+<div class="acc-item"><div class="acc-head" onclick="tAcc(this)"><span class="ic">🎡</span><span>Рулетка</span><span>▼</span></div><div class="acc-body">Красное/Черное x2 или Зеро x14.<button onclick="goGame(1)">Открыть игру</button></div></div>
+<div class="acc-item"><div class="acc-head" onclick="tAcc(this)"><span class="ic">💣</span><span>Мины</span><span>▼</span></div><div class="acc-body">Открывай безопасные клетки и увеличивай множитель.<button onclick="goGame(2)">Открыть игру</button></div></div>
+<div class="acc-item"><div class="acc-head" onclick="tAcc(this)"><span class="ic">🎲</span><span>Кости</span><span>▼</span></div><div class="acc-body">Угадай, будет сумма больше или меньше 7.<button onclick="goGame(3)">Открыть игру</button></div></div>
+<div class="acc-item"><div class="acc-head" onclick="tAcc(this)"><span class="ic">🎡</span><span>Колесо</span><span>▼</span></div><div class="acc-body">Крути колесо и получай множитель до x10!<button onclick="goGame(4)">Открыть игру</button></div></div>
+<div class="acc-item"><div class="acc-head" onclick="tAcc(this)"><span class="ic">❄️</span><span>Бонус</span><span>▼</span></div><div class="acc-body">Выполняй задания и получай монеты!<button onclick="openDrawer('drawerTasks')">К заданиям</button></div></div>
+</div>
+</div>
+</main>
+<div class="drawer" id="drawerProfile"><h3>👤 Профиль</h3><div id="profCont" style="font-size:13px;line-height:1.7"></div></div>
+<div class="drawer" id="drawerTasks"><h3>📋 Ежедневные задания</h3><div id="tasksList"></div></div>
+<div class="drawer" id="drawerShop"><h3>🛍️ Магазин тем (13 тем)</h3><div class="shop" id="shopList"></div></div>
+<div class="nav">
+<div class="nav-item" onclick="tDrawer('drawerProfile',this)"><span class="ic">👤</span><span>Профиль</span></div>
+<div class="nav-item" onclick="tDrawer('drawerTasks',this)"><span class="ic">📋</span><span>Задания</span></div>
+<div class="nav-item" onclick="tDrawer('drawerShop',this)"><span class="ic">🛍️</span><span>Магазин</span></div>
+</div>
+<script>
+var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var S={bal:1000,bet:100,spins:0,wins:0,own:['default'],act:'default',date:new Date().toDateString(),tasks:[],mAct:false,mGrid:[],mMult:1,mOpen:0,bDate:''};
+function save(){st.set('casinoSakura',JSON.stringify(S))}
+function load(){var s=st.get('casinoSakura');if(s){try{S=Object.assign(S,JSON.parse(s))}catch(e){}}chkTasks();applyTheme(S.act);updateUI();renderAll()}
+var tT=null;
+function toast(m){var t=document.getElementById('toast');if(!t)return;t.innerText=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('show')},2000)}
+function updateUI(){document.getElementById('balDisp').innerText=S.bal;document.getElementById('betDisp').innerText=S.bet}
+function chBet(a){S.bet=Math.max(10,S.bet+a);updateUI()}
+function setBet(a){S.bet=a;updateUI()}
+for(var i=0;i<20;i++){var f=document.createElement('div');f.classList.add('snow');f.innerText='❄';f.style.left=Math.random()*100+'vw';f.style.animationDuration=(Math.random()*5+5)+'s';f.style.animationDelay=Math.random()*5+'s';f.style.fontSize=(Math.random()*10+8)+'px';document.body.appendChild(f)}
+var car=document.getElementById('carousel'),dots=document.querySelectorAll('.dot');
+car.addEventListener('scroll',function(){var idx=Math.round(car.scrollLeft/car.clientWidth);dots.forEach(function(d,i){d.classList.toggle('active',i===idx)})});
+function goGame(i){car.scrollTo({left:i*car.clientWidth,behavior:'smooth'})}
+function tAcc(h){h.parentElement.classList.toggle('open')}
+var syms=['🎰','💎','🍀','🔔','⭐','❄️','🍒'];
+function playSlots(){if(S.bal<S.bet)return toast('Недостаточно монет!');S.bal-=S.bet;S.spins++;updateUI();var a=syms[Math.floor(Math.random()*syms.length)],b=syms[Math.floor(Math.random()*syms.length)],c=syms[Math.floor(Math.random()*syms.length)];document.getElementById('r1').innerText=a;document.getElementById('r2').innerText=b;document.getElementById('r3').innerText=c;var w=0;if(a===b&&b===c){w=S.bet*5;document.getElementById('slotSt').innerText='🎉 ДЖЕКПОТ! +'+w;S.wins++}else if(a===b||b===c||a===c){w=Math.floor(S.bet*1.5);document.getElementById('slotSt').innerText='✨ Пара! +'+w;S.wins++}else{document.getElementById('slotSt').innerText='😢 Мимо... -'+S.bet}S.bal+=w;updateUI();save();renderTasks()}
+function playRou(col){if(S.bal<S.bet)return toast('Недостаточно монет!');S.bal-=S.bet;S.spins++;var n=Math.floor(Math.random()*37),rc=n===0?'green':(n%2===0?'black':'red'),w=0;if(col===rc){w=S.bet*(col==='green'?14:2);S.bal+=w;S.wins++;document.getElementById('rouSt').innerText='Выпало '+n+' ('+rc+')! +'+w}else{document.getElementById('rouSt').innerText='Выпало '+n+' ('+rc+'). Проигрыш'}updateUI();save();renderTasks()}
+function initMines(){var g=document.getElementById('minesGrid');g.innerHTML='';for(var i=0;i<9;i++){(function(idx){var c=document.createElement('div');c.classList.add('cell');c.innerText='❄';c.onclick=function(){clickMine(idx)};g.appendChild(c)})(i)}}
+function startMines(){if(S.mAct){var w=Math.floor(S.bet*S.mMult);S.bal+=w;if(w>0)S.wins++;S.mAct=false;document.getElementById('minesSt').innerText='Забрано +'+w+'!';updateUI();save();renderTasks();return}if(S.bal<S.bet)return toast('Недостаточно монет!');S.bal-=S.bet;S.spins++;S.mAct=true;S.mMult=1;S.mOpen=0;S.mGrid=Array(9).fill(false).map(function(){return Math.random()<0.25});initMines();document.getElementById('minesSt').innerText='Игра началась! Множитель x1';updateUI();save();renderTasks()}
+function clickMine(i){if(!S.mAct)return;var g=document.getElementById('minesGrid').children;if(g[i].classList.contains('rev')||g[i].classList.contains('mine'))return;if(S.mGrid[i]){g[i].classList.add('mine');g[i].innerText='💥';S.mAct=false;document.getElementById('minesSt').innerText='💥 Взрыв! Ты проиграл.'}else{g[i].classList.add('rev');g[i].innerText='💎';S.mOpen++;S.mMult=+(S.mMult*1.3).toFixed(1);document.getElementById('minesSt').innerText='Безопасно! x'+S.mMult}save()}
+var diceEmo=['⚀','⚁','⚂','⚃','⚄','⚅'];
+function playDice(ch){if(S.bal<S.bet)return toast('Недостаточно монет!');S.bal-=S.bet;S.spins++;var a=Math.floor(Math.random()*6)+1,b=Math.floor(Math.random()*6)+1,sum=a+b;document.getElementById('d1').innerText=diceEmo[a-1];document.getElementById('d2').innerText=diceEmo[b-1];var w=0;if(ch==='high'&&sum>7)w=S.bet*2;if(ch==='low'&&sum<7)w=S.bet*2;if(w>0){S.bal+=w;S.wins++;document.getElementById('diceSt').innerText='Сумма '+sum+' — ПОБЕДА! +'+w}else{document.getElementById('diceSt').innerText='Сумма '+sum+' — Проигрыш'}updateUI();save();renderTasks()}
+var wAngle=0;
+function playWheel(){if(S.bal<S.bet)return toast('Недостаточно монет!');S.bal-=S.bet;S.spins++;var m=[0,0.5,1,2,5,10],res=m[Math.floor(Math.random()*m.length)];wAngle+=1440+Math.random()*360;document.getElementById('wheel').style.transform='rotate('+wAngle+'deg)';document.getElementById('wheelSt').innerText='Крутится...';setTimeout(function(){var w=Math.floor(S.bet*res);S.bal+=w;if(w>0)S.wins++;document.getElementById('wheelSt').innerText='Выпало x'+res+'! Выигрыш: '+w;updateUI();save();renderTasks()},2000)}
+function chkTasks(){var t=new Date().toDateString();if(S.date!==t){S.date=t;genTasks()}}
+function genTasks(){S.tasks=[{text:'Сделать 10 ставок',target:10,current:0,reward:200,done:false},{text:'Выиграть 3 раза',target:3,current:0,reward:300,done:false},{text:'Сыграть в Мины',target:1,current:0,reward:150,done:false}]}
+function renderTasks(){chkTasks();if(!S.tasks.length)genTasks();S.tasks[0].current=Math.min(S.spins,10);S.tasks[1].current=Math.min(S.wins,3);var h='';S.tasks.forEach(function(t,i){var can=t.current>=t.target&&!t.done;h+='<div class="task"><div><b>'+t.text+'</b><br><small>'+t.current+'/'+t.target+' • Награда: '+t.reward+' монет</small></div><button onclick="claimTask('+i+')" '+(!can?'disabled':'')+'>'+(t.done?'✅':'Забрать')+'</button></div>'});document.getElementById('tasksList').innerHTML=h}
+function claimTask(i){var t=S.tasks[i];if(t.current>=t.target&&!t.done){t.done=true;S.bal+=t.reward;updateUI();save();renderTasks()}}
+var themes=[
+{id:'default',name:'Зимняя сказка',price:0,bg:'#0d111a',panel:'#171e2e',acc:'#ffcc00',desc:'Стандартная тема'},
+{id:'ice',name:'Ледяная тема',price:300,bg:'#0a192f',panel:'#112240',acc:'#64ffda',desc:'Холодный зимний скин'},
+{id:'fire',name:'Огненная тема',price:500,bg:'#1a0b0b',panel:'#2d1414',acc:'#ff5733',desc:'Жаркий неон'},
+{id:'neon',name:'Кибер Неон',price:700,bg:'#090014',panel:'#1a0033',acc:'#ff00ff',desc:'Розовый киберпанк'},
+{id:'matrix',name:'Матрица',price:800,bg:'#000a00',panel:'#001a00',acc:'#00ff41',desc:'Зеленый код'},
+{id:'gold',name:'Золотое Казино',price:1000,bg:'#1a1500',panel:'#2e2600',acc:'#ffd700',desc:'VIP роскошь'},
+{id:'sakura',name:'Сакура',price:1200,bg:'#1a0d14',panel:'#331a28',acc:'#ffb7c5',desc:'Японская весна'},
+{id:'ocean',name:'Глубина океана',price:900,bg:'#00111a',panel:'#002233',acc:'#00bfff',desc:'Морской бриз'},
+{id:'sunset',name:'Закат',price:600,bg:'#1a0f0a',panel:'#331e14',acc:'#ff8c00',desc:'Теплый закат'},
+{id:'royal',name:'Королевский',price:1500,bg:'#0f001a',panel:'#220033',acc:'#9b59b6',desc:'Фиолетовый трон'},
+{id:'toxic',name:'Токсик',price:400,bg:'#0d1a00',panel:'#1a3300',acc:'#adff2f',desc:'Кислотный стиль'},
+{id:'frost',name:'Мороз',price:550,bg:'#0a141d',panel:'#142838',acc:'#87ceeb',desc:'Ледяной кристалл'},
+{id:'blood',name:'Кровавая луна',price:1100,bg:'#140000',panel:'#2b0000',acc:'#ff0000',desc:'Темная сторона'}
+];
+function applyTheme(id){var t=themes.find(function(x){return x.id===id})||themes[0];document.documentElement.style.setProperty('--bg',t.bg);document.documentElement.style.setProperty('--panel',t.panel);document.documentElement.style.setProperty('--acc',t.acc);S.act=id;save()}
+function renderShop(){var h='';themes.forEach(function(t){var own=S.own.indexOf(t.id)>-1,act=S.act===t.id;h+='<div class="shop-item '+(own?'owned':'')+'"><h4>'+t.name+'</h4><p>'+t.desc+'</p><button onclick="buyEquip(\''+t.id+'\','+t.price+')">'+(own?(act?'Активна':'Надеть'):t.price+' монет')+'</button></div>'});document.getElementById('shopList').innerHTML=h}
+function buyEquip(id,price){if(S.own.indexOf(id)>-1){applyTheme(id);renderShop();toast('Тема применена!');return}if(S.bal<price)return toast('Недостаточно монет!');S.bal-=price;S.own.push(id);applyTheme(id);updateUI();save();renderShop();toast('Куплено и применено!')}
+function canBonus(){return S.bDate!==new Date().toDateString()}
+function claimBonus(){if(!canBonus())return toast('Бонус уже получен сегодня!');S.bDate=new Date().toDateString();S.bal+=500;updateUI();save();renderProfile();toast('🎁 Бонус +500 монет!')}
+var rConf=false;
+function resetAcc(){if(!rConf){rConf=true;renderProfile();toast('Нажми ещё раз для сброса (4 сек)!');setTimeout(function(){rConf=false;renderProfile()},4000);return}S={bal:1000,bet:100,spins:0,wins:0,own:['default'],act:'default',date:new Date().toDateString(),tasks:[],mAct:false,mGrid:[],mMult:1,mOpen:0,bDate:''};genTasks();applyTheme('default');save();updateUI();renderAll();rConf=false;toast('🔄 Аккаунт сброшен!')}
+var openId=null;
+function tDrawer(id,el){var d=document.getElementById(id);if(openId===id&&d.classList.contains('open')){d.classList.remove('open');el.classList.remove('active');openId=null;return}document.querySelectorAll('.drawer').forEach(function(x){x.classList.remove('open')});document.querySelectorAll('.nav-item').forEach(function(x){x.classList.remove('active')});d.classList.add('open');el.classList.add('active');openId=id;if(id==='drawerTasks')renderTasks();if(id==='drawerShop')renderShop();if(id==='drawerProfile')renderProfile()}
+function openDrawer(id){var el=document.querySelector('.nav-item[onclick*="'+id+'"]');tDrawer(id,el)}
+function renderProfile(){var b=canBonus();document.getElementById('profCont').innerHTML='<b>Баланс:</b> '+S.bal+' монет<br><b>Ставок:</b> '+S.spins+'<br><b>Побед:</b> '+S.wins+'<br><b>Тема:</b> '+S.act+'<br><b>Куплено тем:</b> '+S.own.length+' / '+themes.length+'<button class="pbtn" style="background:'+(b?'#27ae60':'#475569')+';color:#fff" onclick="claimBonus()" '+(b?'':'disabled')+'>'+(b?'🎁 Забрать ежедневный бонус (+500)':'✅ Бонус получен сегодня')+'</button><button class="pbtn" style="background:'+(rConf?'#e74c3c':'#922b21')+';color:#fff" onclick="resetAcc()">'+(rConf?'⚠️ Нажми ещё раз для сброса!':'🔄 Сбросить аккаунт')+'</button>'}
+function renderAll(){renderShop();renderTasks();renderProfile();updateUI()}
+load();
+</script>
+</body>
+</html>
