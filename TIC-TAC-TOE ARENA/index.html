@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3eddb">
+  <title>TIC-TAC-TOE ARENA — Sketchbook Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <filter id="pencil-rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="8" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+  <div class="paper-noise"></div>
+  <div class="paper-wrap">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-nav="home">
+        <span class="brand-sketch"><i data-lucide="grid-2x2"></i></span>
+        <span class="brand-copy"><b>TIC-TAC-TOE</b><small>ARENA / SKETCHBOOK</small></span>
+      </a>
+      <div class="side-caption">ТВОЯ ТЕТРАДЬ</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-nav="home"><i data-lucide="house"></i><span>Главная</span></button>
+        <button class="nav-item" data-nav="play"><i data-lucide="gamepad-2"></i><span>Играть</span></button>
+        <button class="nav-item" data-nav="tournament"><i data-lucide="trophy"></i><span>Кубок арены</span><em>3 ЭТАПА</em></button>
+        <button class="nav-item" data-nav="leaderboard"><i data-lucide="medal"></i><span>Рейтинг</span></button>
+        <button class="nav-item" data-nav="quests"><i data-lucide="notebook-pen"></i><span>Задания</span></button>
+        <button class="nav-item" data-nav="achievements"><i data-lucide="award"></i><span>Коллекция</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-note"><span class="connection-dot"></span><span id="connection-label">Локальный режим</span></div>
+        <button class="nav-item" data-nav="profile"><i data-lucide="user-round"></i><span>Мой профиль</span></button>
+        <button class="nav-item" data-nav="settings"><i data-lucide="sliders-horizontal"></i><span>Настройки</span></button>
+        <div class="sidebar-scribble">keep thinking<span>✳</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-sketch"><i data-lucide="grid-2x2"></i></span><b>ARENA</b></div>
+        <div class="breadcrumb"><span>SKETCHBOOK</span><i data-lucide="chevron-right"></i><b id="page-title">Главная</b></div>
+        <div class="top-actions">
+          <span class="season-stamp">SEASON 01 <i data-lucide="sparkle"></i></span>
+          <button class="top-profile" data-nav="profile"><span class="avatar-mini" id="top-avatar">P</span><span><b id="top-name">Player</b><small id="top-level">Уровень 1</small></span><i data-lucide="chevron-down"></i></button>
+        </div>
+      </header>
+
+      <section class="screen active" id="screen-home">
+        <div class="home-heading">
+          <div><div class="eyebrow"><span class="drawn-star">✳</span> ТВОЯ ИГРОВАЯ ТЕТРАДЬ</div><h1>Каждый ход —<br><span class="underlined-word">новая история.</span></h1><p class="subline">Придумывай стратегию. Оставляй свой след на арене.</p></div>
+          <div class="paper-date"><span>ДАТА</span><b id="date-label">21 ДЕК 2026</b><small>страница 001</small></div>
+        </div>
+
+        <div class="hero-paper">
+          <div class="hero-sticker">PLAY / THINK / REPEAT</div>
+          <div class="hero-copy">
+            <div class="scribble-label"><span class="red-dot"></span> ТВОЙ ХОД НАЧИНАЕТСЯ ЗДЕСЬ</div>
+            <h2>LET'S<br><span>PLAY!</span></h2>
+            <p>Открой новую партию и проверь, насколько далеко заведёт тебя твоя стратегия.</p>
+            <button class="btn btn-ink" data-nav="play">Открыть арену <i data-lucide="arrow-up-right"></i></button>
+          </div>
+          <div class="hero-doodle" aria-hidden="true">
+            <div class="doodle-note">one move<br>at a time</div>
+            <div class="doodle-board"><span class="d-x">×</span><span></span><span class="d-o">○</span><span class="d-o">○</span><span class="d-x">×</span><span></span><span></span><span class="d-x">×</span><span class="d-o">○</span></div>
+            <div class="doodle-arrow">↙</div><div class="doodle-flower">✳</div>
+          </div>
+          <div class="tape tape-left"></div><div class="tape tape-right"></div>
+        </div>
+
+        <div class="section-head"><div><div class="eyebrow">ВЫБЕРИ СТРАНИЦУ</div><h2>Игровые режимы</h2></div><button class="text-link" data-nav="play">все режимы <i data-lucide="arrow-right"></i></button></div>
+        <div class="mode-grid">
+          <button class="mode-card mode-bot" data-action="bot"><span class="mode-doodle"><i data-lucide="brain"></i></span><small>01 / ПРОТИВ ИИ</small><b>Битва с ботом</b><span>Три уровня сложности</span><i class="mode-corner" data-lucide="arrow-up-right"></i></button>
+          <button class="mode-card mode-local" data-action="local"><span class="mode-doodle"><i data-lucide="users"></i></span><small>02 / ДУЭЛЬ</small><b>Два игрока</b><span>Один экран, два соперника</span><i class="mode-corner" data-lucide="arrow-up-right"></i></button>
+          <button class="mode-card mode-online" data-nav="play"><span class="mode-doodle"><i data-lucide="radio-tower"></i></span><small>03 / MULTIPLAYER</small><b>Онлайн-матч</b><span>Комната или быстрый поиск</span><i class="mode-corner" data-lucide="arrow-up-right"></i></button>
+        </div>
+
+        <div class="home-lower">
+          <div class="paper-panel stats-paper">
+            <div class="panel-title"><div><div class="eyebrow">ТВОИ ЗАПИСИ</div><h3>Короткая статистика</h3></div><span class="tiny-doodle">✎</span></div>
+            <div class="stats-grid">
+              <div><b id="home-wins">0</b><small>ПОБЕДЫ</small></div><div><b id="home-losses">0</b><small>ПОРАЖЕНИЯ</small></div><div><b id="home-draws">0</b><small>НИЧЬИ</small></div><div><b id="home-rate">0%</b><small>ВИНРЕЙТ</small></div>
+            </div>
+          </div>
+          <div class="paper-panel daily-paper">
+            <div class="daily-pin">TODAY</div><div class="eyebrow">НЕБОЛЬШАЯ ЦЕЛЬ</div><h3>План на сегодня</h3><p id="home-quest-text">Сыграй два матча и забери бонусный опыт.</p><div class="hand-progress"><span id="home-quest-progress"></span></div><small id="home-quest-count">0 / 2 матча</small><button class="text-link" data-nav="quests">к заданиям <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+        <div class="footer-note">MADE OF PAPER, PLANNED WITH BRAIN <span>✳</span></div>
+      </section>
+
+      <section class="screen" id="screen-play">
+        <div class="page-heading"><div class="eyebrow">ВЫБЕРИ ФОРМАТ</div><h1>Как будем <span class="underlined-word">играть?</span></h1><p class="subline">Выбери поле, режим и выходи на арену.</p></div>
+        <div class="size-selector paper-panel"><div><b>Размер игрового поля</b><small>В классическом режиме 3×3 нужно собрать три символа подряд.</small></div><div class="segmented" id="size-selector"><button class="selected" data-size="3">3 × 3</button><button data-size="4">4 × 4</button><button data-size="5">5 × 5</button></div></div>
+        <div class="play-columns">
+          <div class="play-stack">
+            <button class="play-row" data-action="bot"><span class="row-icon"><i data-lucide="bot"></i></span><span><b>Сразиться с ботом</b><small>Новичок, Тактик или Мастер</small></span><i data-lucide="arrow-up-right"></i></button>
+            <button class="play-row" data-action="local"><span class="row-icon"><i data-lucide="users-round"></i></span><span><b>Игра вдвоём</b><small>Передавай устройство по очереди</small></span><i data-lucide="arrow-up-right"></i></button>
+            <button class="play-row" data-nav="tournament"><span class="row-icon"><i data-lucide="trophy"></i></span><span><b>Кубок арены</b><small>Три соперника. Один чемпион.</small></span><i data-lucide="arrow-up-right"></i></button>
+          </div>
+          <div class="paper-panel online-paper">
+            <div class="online-stamp"><i data-lucide="radio-tower"></i> ONLINE</div><div class="eyebrow">ИГРАЙ С ДРУГИМИ</div><h2>Арена <span>ждёт.</span></h2><p>Создай приватную комнату для друга или найди случайного соперника.</p>
+            <button class="btn btn-ink full-btn" id="create-room">Создать комнату <i data-lucide="plus"></i></button>
+            <button class="btn btn-outline full-btn" id="quick-match">Быстрый поиск <i data-lucide="zap"></i></button>
+            <div class="join-code"><input id="room-code" maxlength="6" placeholder="КОД ИЗ 6 СИМВОЛОВ" autocomplete="off"><button class="btn btn-small btn-ink" id="join-room">Войти</button></div>
+            <small class="online-foot" id="online-message">Подключение к Supabase проверяется при запуске.</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-game">
+        <div class="game-topbar"><button class="back-link" id="back-menu"><i data-lucide="arrow-left"></i> в тетрадь</button><span class="match-stamp"><i class="stamp-dot"></i><span id="match-mode">BOT MATCH</span></span><span class="match-code" id="match-id">LOCAL GAME</span></div>
+        <div class="game-columns">
+          <div class="paper-panel game-paper">
+            <div class="game-header"><div><div class="eyebrow">ТЕКУЩАЯ ПАРТИЯ</div><h2 id="game-title">Твой ход!</h2></div><span class="round-number">ЛИСТ <b>01</b></span></div>
+            <div class="players">
+              <div class="player-tag is-active" id="player-x"><span class="player-mark mark-x">×</span><span><b id="player-x-name">Ты</b><small>ИГРОК X</small></span><i data-lucide="crown"></i></div>
+              <span class="versus">VS</span>
+              <div class="player-tag" id="player-o"><span class="player-mark mark-o">○</span><span><b id="player-o-name">Бот</b><small>ИГРОК O</small></span><i data-lucide="crown"></i></div>
+            </div>
+            <div class="board-area"><div id="board" class="board" aria-label="Игровое поле"></div></div>
+            <div class="game-bottom"><span class="turn-label"><i data-lucide="pencil"></i><span id="turn-hint">Ход крестиков</span></span><button class="btn btn-outline btn-small" id="restart-game"><i data-lucide="refresh-cw"></i> Новая партия</button></div>
+          </div>
+          <aside class="game-notes">
+            <div class="paper-panel score-paper"><div class="eyebrow">СЧЁТ НА ПОЛЯХ</div><h3>Партия</h3><div class="score-numbers"><div><b id="score-x">0</b><small>КРЕСТИКИ</small></div><span>:</span><div><b id="score-o">0</b><small>НУЛИКИ</small></div></div><div class="dashed-rule"></div><div class="note-line"><span>Поле</span><b id="info-size">3 × 3</b></div><div class="note-line"><span>Соперник</span><b id="info-level">Тактик</b></div><div class="note-line"><span>Режим</span><b id="info-mode">Бот</b></div></div>
+            <div class="paper-panel tip-paper"><span class="tip-bulb"><i data-lucide="lightbulb"></i></span><div class="eyebrow">ЗАМЕТКА НА ПОЛЯХ</div><p id="tip-text">Центр поля часто открывает больше возможностей для атаки.</p><span class="tip-sign">— ARENA NOTE</span></div>
+            <div class="paper-panel online-wait" id="online-wait" hidden><div class="eyebrow">ПОИСК ИГРОКА</div><h3>Ждём соперника…</h3><p id="wait-detail">Отправь код комнаты другу.</p><button class="btn btn-outline btn-small" id="copy-room-code"><i data-lucide="copy"></i> Скопировать код</button><button class="text-link" id="cancel-queue">Отменить поиск</button></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-tournament">
+        <div class="page-heading"><div class="eyebrow">ARENA CUP / SINGLE PLAYER</div><h1>Кубок <span class="underlined-word">арены.</span></h1><p class="subline">Три матча подряд. Победи всех трёх соперников и забери титул.</p></div>
+        <div class="cup-sheet paper-panel">
+          <div class="cup-doodle">♜</div><div class="cup-title"><span class="round-stamp">SPECIAL<br>EVENT</span><div><div class="eyebrow">МИНИ-ТУРНИР</div><h2>THE PAPER CUP</h2><p>Одна сетка. Три противника. Твой путь к финалу.</p></div></div>
+          <div class="cup-bracket" id="cup-bracket"></div>
+          <button class="btn btn-ink" id="start-cup">Начать турнир <i data-lucide="arrow-up-right"></i></button>
+          <small class="cup-foot">Турнир локальный: соперники управляются ИИ. Результаты сохраняются в твоём прогрессе.</small>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-profile">
+        <div class="page-heading"><div class="eyebrow">PLAYER NOTEBOOK</div><h1>Моя <span class="underlined-word">страница.</span></h1><p class="subline">Твой ник, уровень и всё, чего ты добился на арене.</p></div>
+        <div class="profile-columns">
+          <div class="paper-panel profile-sheet"><div class="profile-avatar" id="profile-avatar">P</div><span class="level-stamp" id="profile-level">LEVEL 1</span><h2 id="profile-name">Player</h2><p class="profile-sub">PLAYER / ARENA MEMBER</p><div class="xp-caption"><span>ОПЫТ</span><b id="xp-label">0 / 100 XP</b></div><div class="hand-progress"><span id="xp-progress"></span></div><button class="btn btn-outline full-btn" id="rename-player"><i data-lucide="pencil"></i> Изменить ник</button><div class="avatar-picker"><small>АВАТАР</small><div id="avatar-options"></div></div></div>
+          <div class="paper-panel career-sheet"><div class="eyebrow">CAREER OVERVIEW</div><h3>Твои результаты</h3><div class="career-grid"><div><b id="p-wins">0</b><small>ПОБЕДЫ</small></div><div><b id="p-losses">0</b><small>ПОРАЖЕНИЯ</small></div><div><b id="p-draws">0</b><small>НИЧЬИ</small></div><div><b id="p-games">0</b><small>МАТЧИ</small></div></div><div class="dashed-rule"></div><div class="eyebrow">ПОСЛЕДНИЕ ЗАПИСИ</div><div id="history-list" class="history-list"><p class="empty-note">Сыграй первую партию — и она появится здесь.</p></div><div class="global-stats" id="global-stats">Онлайн-статистика появится после подключения.</div></div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-leaderboard">
+        <div class="page-heading"><div class="eyebrow">ARENA HALL OF FAME</div><h1>Таблица <span class="underlined-word">почёта.</span></h1><p class="subline">Игроки с наибольшим количеством онлайн-побед.</p></div>
+        <div class="paper-panel leaderboard-sheet"><div class="leader-header"><span>ИГРОК</span><span>ПОБЕДЫ</span><span>УРОВЕНЬ</span></div><div id="leaderboard-list"><div class="empty-note">Загружаем таблицу игроков…</div></div><small class="leader-foot">В рейтинг попадают результаты онлайн-матчей, подтверждённые базой.</small></div>
+      </section>
+
+      <section class="screen" id="screen-quests">
+        <div class="page-heading"><div class="eyebrow">DAILY PAGE</div><h1>Задания <span class="underlined-word">на сегодня.</span></h1><p class="subline">Небольшие цели, которые добавляют опыта.</p></div>
+        <div class="quest-grid" id="quest-grid"></div>
+      </section>
+
+      <section class="screen" id="screen-achievements">
+        <div class="page-heading"><div class="eyebrow">YOUR COLLECTION</div><h1>Коллекция <span class="underlined-word">значков.</span></h1><p class="subline">Открывай награды за матчи и достижения.</p></div>
+        <div class="achievement-grid" id="achievement-grid"></div>
+      </section>
+
+      <section class="screen" id="screen-settings">
+        <div class="page-heading"><div class="eyebrow">CUSTOMIZE YOUR PAPER</div><h1>Настройки <span class="underlined-word">тетради.</span></h1><p class="subline">Выбери лист, звуки и движение интерфейса.</p></div>
+        <div class="paper-panel settings-sheet">
+          <div class="setting-row"><span><b>Звуки игры</b><small>Лёгкий звук при каждом ходе</small></span><label class="switch"><input type="checkbox" id="setting-sound"><span></span></label></div>
+          <div class="setting-row"><span><b>Анимации</b><small>Появление символов и переходы</small></span><label class="switch"><input type="checkbox" id="setting-motion"><span></span></label></div>
+          <div class="setting-row"><span><b>Текстура бумаги</b><small>Выбери вид листа</small></span><div class="paper-themes"><button data-theme="cream" class="theme-swatch selected">Кремовая</button><button data-theme="grid" class="theme-swatch">Клетка</button><button data-theme="blue" class="theme-swatch">Голубая</button></div></div>
+          <div class="setting-row"><span><b>Сбросить локальный прогресс</b><small>Удалит статистику и настройки на этом устройстве. Supabase-аккаунт не удаляется.</small></span><button class="btn btn-danger btn-small" id="reset-data">Сбросить</button></div>
+        </div>
+      </section>
+
+      <nav class="mobile-nav">
+        <button class="active" data-nav="home"><i data-lucide="house"></i><small>Главная</small></button>
+        <button data-nav="play"><i data-lucide="gamepad-2"></i><small>Играть</small></button>
+        <button data-nav="tournament"><i data-lucide="trophy"></i><small>Кубок</small></button>
+        <button data-nav="profile"><i data-lucide="user-round"></i><small>Профиль</small></button>
+      </nav>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"><i data-lucide="check-circle-2"></i><span></span></div>
+  <div class="modal-backdrop" id="modal"><div class="modal-paper"><button class="modal-close" id="modal-close"><i data-lucide="x"></i></button><div id="modal-content"></div></div></div>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</body>
+</html>
