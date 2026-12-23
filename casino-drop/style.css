@@ -296,6 +296,36 @@ code{background:#14161d;border:1px solid var(--line-soft);border-radius:5px;padd
   background:linear-gradient(180deg,#0e1016,#090b0f);
   border:1px solid var(--line-soft);box-shadow:var(--shadow);
 }
+/* ---------- островок выигрыша в окне игры ---------- */
+.si-bar{position:sticky;top:8px;z-index:40;display:flex;justify-content:center;height:34px;margin:-4px 0 12px;pointer-events:none}
+.si-pill{
+  position:relative;height:34px;width:112px;border-radius:999px;overflow:hidden;pointer-events:auto;
+  background:#000;border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 10px 24px -12px #000, inset 0 1px 0 rgba(255,255,255,.07);
+  transition:width .5s cubic-bezier(.3,.75,.05,1), height .5s cubic-bezier(.3,.75,.05,1), background .3s, border-color .3s, box-shadow .35s;
+}
+.si-bar.win .si-pill{
+  width:min(330px,100%);height:64px;border-color:rgba(242,193,78,.6);
+  background:linear-gradient(160deg,#2c2110,#0e0b06 75%);
+  box-shadow:0 20px 44px -16px #000, 0 0 0 1px rgba(242,193,78,.14), 0 0 36px rgba(242,193,78,.3);
+}
+.si-idle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:9.5px;font-weight:800;letter-spacing:.22em;color:rgba(255,255,255,.55);transition:opacity .2s .05s, transform .3s cubic-bezier(.3,.75,.05,1)}
+.si-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(242,193,78,.9);animation:siPulse 2s ease-in-out infinite}
+@keyframes siPulse{50%{opacity:.35}}
+.si-bar.win .si-idle{opacity:0;transform:scale(.7);transition:opacity .1s, transform .2s}
+.si-win{position:absolute;inset:0;display:flex;align-items:center;gap:11px;padding:0 14px;opacity:0;transform:translateY(-18px) scale(.94);pointer-events:none;transition:opacity .14s, transform .18s}
+.si-bar.win .si-win{opacity:1;transform:none;pointer-events:auto;transition:opacity .3s .15s, transform .45s cubic-bezier(.2,.9,.25,1.15) .15s}
+.si-ico{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(255,226,160,.3),rgba(242,193,78,.08));border:1px solid rgba(242,193,78,.5);box-shadow:0 0 18px rgba(242,193,78,.35)}
+.si-ico svg,.si-ico img,.si-ico .sym{width:25px;height:25px;object-fit:contain}
+.si-txt{display:flex;flex-direction:column;min-width:0;gap:1px}
+.si-tier{font-size:9.5px;font-weight:800;letter-spacing:.18em;color:var(--gold-2);text-transform:uppercase;white-space:nowrap}
+.si-money{font-size:22px;font-weight:800;line-height:1.1;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si-bar.win .si-money{animation:siMoney .6s cubic-bezier(.2,.9,.3,1.2) .25s both}
+@keyframes siMoney{0%{opacity:0;transform:translateY(10px) scale(.9)}100%{opacity:1;transform:none}}
+.si-shine{position:absolute;top:0;bottom:0;left:-45%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,226,160,.35),transparent);transform:skewX(-18deg);opacity:0;pointer-events:none}
+.si-bar.win .si-shine{animation:siShine 1s ease-out .3s}
+@keyframes siShine{0%{left:-45%;opacity:0}20%{opacity:1}100%{left:110%;opacity:0}}
+
 .gslide{display:none}
 .gslide.active{display:block}
 .table-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
@@ -802,6 +832,14 @@ code{background:#14161d;border:1px solid var(--line-soft);border-radius:5px;padd
   .stage-title{font-size:18px}
   .stage-chip{display:none}
   .stage-window{padding:11px;border-radius:14px}
+  .si-bar{top:6px;height:32px;margin:0 0 9px}
+  .si-pill{width:100px;height:32px}
+  .si-bar.win .si-pill{height:56px}
+  .si-win{gap:9px;padding:0 11px}
+  .si-ico{width:34px;height:34px}
+  .si-ico svg,.si-ico img,.si-ico .sym{width:21px;height:21px}
+  .si-tier{font-size:9px;letter-spacing:.14em}
+  .si-money{font-size:18px}
   .table-top{gap:10px;margin-bottom:10px}
   .slot-ico{width:36px;height:36px;border-radius:9px;font-size:17px}
   .slot-ico svg,.slot-ico img{width:21px;height:21px}
