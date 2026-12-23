@@ -268,13 +268,18 @@ function addXp(n){
   while(s.xp>=xpNeed()){s.xp-=xpNeed();s.level++;const rw=s.level*6000;s.balance+=rw;toast('Уровень '+s.level+' · +'+fmt(rw));vibrate([10,30,10])}
 }
 const maxStreak=()=>{s.maxWinStreak=Math.max(s.maxWinStreak||0,s.winStreak||0)};
-let islandT;
+let islandT, siT;
+function stageWin(kind,amount,symId){
+  const w=$('stageIsland'); if(!w) return;
+  $('siTier').textContent=tierText(kind);
+  $('siMoney').innerHTML='+'+fmt(amount)+COIN;
+  $('siIco').innerHTML=(SYM[symId]||SYM.coin).svg;
+  w.classList.remove('win'); void w.offsetWidth;
+  w.classList.add('win');
+  clearTimeout(siT); siT=setTimeout(()=>w.classList.remove('win'),3000);
+}
 function showIsland(kind,amount,symId){
-  $('islandTitle').textContent=tierText(kind);
-  $('islandMoney').innerHTML='+'+fmt(amount)+COIN;
-  $('islandSym').innerHTML=(SYM[symId]||SYM.coin).svg;
-  $('island').classList.add('show');
-  clearTimeout(islandT); islandT=setTimeout(()=>$('island').classList.remove('show'),3600);
+  stageWin(kind,amount,symId);
   play(kind==='JACKPOT'?'jackpot':kind==='MEGA WIN'?'mega':'big');
   vibrate([20,30,20]);
 }
@@ -350,9 +355,10 @@ function finishSpin(r,bet){
     s.history.unshift({time:nowTime(),text:tierText(r.kind),amount:total}); s.history=s.history.slice(0,30);
     pushTop(total,r.arr,r.kind); pushBalance();
     $('status').innerHTML=tierText(r.kind)+' · +'+fmt(total)+COIN;
-    if(['BIG WIN','MEGA WIN','EPIC WIN','JACKPOT'].includes(r.kind)){
-      if(s.settings.notifications) showIsland(r.kind,total,r.arr[0]);
-    } else play('win');
+    const tierBig=['BIG WIN','MEGA WIN','EPIC WIN','JACKPOT'].includes(r.kind);
+    if(s.settings.notifications) stageWin(r.kind,total,r.arr[0]);
+    if(tierBig){ play(r.kind==='JACKPOT'?'jackpot':r.kind==='MEGA WIN'?'mega':'big'); vibrate([20,30,20]); }
+    else { play('win'); vibrate(12); }
     if(s.mode==='sakura'){
       s.sakuraSpins++; s.sakuraWins++;
       if(r.arr.every(x=>x==='sakura')) s.sakuraTriple++;
@@ -524,6 +530,7 @@ function rouletteSpin(){
       s.history.unshift({time:nowTime(),text:'Рулетка ('+n+')',amount:p});
       $('rlStatus').innerHTML='Выпало '+n+' · +'+fmt(p)+COIN;
       play('win');
+      if(s.settings.notifications) stageWin('ROULETTE WIN',p,'diamond');
     } else {
       s.winStreak=0; s.history.unshift({time:nowTime(),text:'Рулетка ('+n+')',amount:-bet});
       $('rlStatus').textContent='Выпало '+n+' · мимо'; play('lose');
@@ -585,6 +592,7 @@ function mnCashout(){
   $('mnStatus').innerHTML='Забрано '+fmt(p)+COIN+' · ×'+m.toFixed(2);
   document.querySelectorAll('.mine').forEach((c,j)=>{if(mnGrid[j]){c.classList.add('opened','bomb');c.textContent='✕'}else if(!c.textContent)c.classList.add('opened')});
   mnOpen=0; mnLabel();
+  if(s.settings.notifications) stageWin('MINES WIN',p,'diamond');
   play('win'); save(); render();
 }
 
@@ -637,7 +645,9 @@ function cashCrash(){
   pushBalance(); save();
   $('crashStatus').textContent='Забрано '+fmt(p)+' · '+r.mult.toFixed(2)+'×';
   $('crashMult').textContent=r.mult.toFixed(2)+'×'; $('crashWin').innerHTML=fmt(p)+COIN;
-  play(p>=r.bet*5?'big':'win'); vibrate(15); renderCrash(); render();
+  play(p>=r.bet*5?'big':'win'); vibrate(15);
+  if(s.settings.notifications) stageWin('CRASH WIN',p,'bolt');
+  renderCrash(); render();
 }
 
 /* ================= DICE ================= */
@@ -670,6 +680,7 @@ function rollDice(){
         s.history.unshift({time:nowTime(),text:'Кости ('+a+'+'+b+'='+sum+')',amount:p});
         $('diceStatus').innerHTML='Выпало '+a+'+'+b+'='+sum+' · +'+fmt(p)+COIN;
         play('win');
+        if(s.settings.notifications) stageWin('DICE WIN',p,'star');
       } else {
         s.winStreak=0; s.history.unshift({time:nowTime(),text:'Кости ('+a+'+'+b+'='+sum+')',amount:-bet});
         $('diceStatus').textContent='Выпало '+a+'+'+b+'='+sum+' · мимо'; play('lose');
