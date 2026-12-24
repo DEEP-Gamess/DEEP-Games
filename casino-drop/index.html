@@ -3,100 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#05080f">
-<title>DEEP — Казино Дроп × Сакура</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0e1115">
+<title>казино дроп × сакура</title>
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
 
+<!-- ЛЕВАЯ ПАНЕЛЬ (КОМПЬЮТЕР) -->
+<aside class="rail" aria-label="быстрое меню">
+  <button class="rail-btn rail-burger" id="railMenu" type="button" aria-label="меню">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <div class="rail-group">
+    <a class="rail-btn" href="#home" data-page="home" aria-label="главная" title="главная"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.1 21.2 11l-1.3 1.6-1.4-1.2V20h-4.7v-5.5h-3.6V20H5.5v-8.6l-1.4 1.2L2.8 11z"/></svg></a>
+    <a class="rail-btn" href="#games" data-page="games" aria-label="игры" title="игры"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="2.6" width="20" height="2.8" rx="1.4"/><rect x="3.4" y="7.2" width="4.8" height="12.2" rx="1.5"/><rect x="9.6" y="7.2" width="4.8" height="12.2" rx="1.5"/><rect x="15.8" y="7.2" width="4.8" height="12.2" rx="1.5"/></svg></a>
+    <a class="rail-btn" href="#rewards" data-page="rewards" aria-label="награды" title="награды"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="7.2" width="18" height="4.4" rx="1.2"/><rect x="4.6" y="13" width="14.8" height="8.4" rx="1.4"/><rect x="10.9" y="7.2" width="2.2" height="14.2"/><path d="M11 7.2C9.3 3.8 5 3.9 5 6c0 1.6 3.2 1.2 6 1.2zm2 0c1.7-3.4 6-3.3 6-1.2 0 1.6-3.2 1.2-6 1.2z"/></svg></a>
+  </div>
+  <div class="rail-group rail-cats" id="railCats">
+    <button class="rail-btn rail-chev" id="railChev" type="button" aria-label="свернуть категории"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+    <button class="rail-btn side-cat active" type="button" data-cat="all" aria-label="популярное" title="популярное"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.7 6.4 6.9.6-5.2 4.6 1.6 6.8L12 17.3 6 21l1.6-6.8L2.4 9.6l6.9-.6z"/></svg></button>
+    <button class="rail-btn side-cat" type="button" data-cat="slots" aria-label="слоты" title="слоты"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2.6" y="4" width="18.8" height="16" rx="2.4"/><rect x="5.6" y="8" width="3.4" height="8" rx="1" fill="#1b2026"/><rect x="10.3" y="8" width="3.4" height="8" rx="1" fill="#1b2026"/><rect x="15" y="8" width="3.4" height="8" rx="1" fill="#1b2026"/></svg></button>
+    <button class="rail-btn side-cat" type="button" data-cat="live" aria-label="live-казино" title="live-казино"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/><circle cx="12" cy="12" r="4.4" fill="#1b2026"/></svg></button>
+    <button class="rail-btn side-cat" type="button" data-cat="crash" aria-label="краш-игры" title="краш-игры"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.8 18.6 9 11.4l4 4 6.5-6.5H15V7h7v7h-2.2V9.9l-6.8 6.9-4-4-4.9 4.9z"/></svg></button>
+    <button class="rail-btn side-cat" type="button" data-cat="instant" aria-label="мины и кости" title="мины и кости"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="10.4" cy="14.4" r="7"/><path d="M15.6 9.2 18.3 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="19.6" cy="5.2" r="1.7"/></svg></button>
+  </div>
+  <div class="rail-group rail-bottom">
+    <a class="rail-btn" href="#leaderboard" data-page="leaderboard" aria-label="топ игроков" title="топ игроков"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 18.4h18.8V21H2.6z"/><path d="M3 16.2 4.5 6.3l5 4.1L12 4l2.5 6.4 5-4.1L21 16.2z"/></svg></a>
+    <a class="rail-btn" href="#stats" data-page="stats" aria-label="статистика" title="статистика"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12.4" width="4.8" height="8.6" rx="1.3"/><rect x="9.6" y="4" width="4.8" height="17" rx="1.3"/><rect x="16.2" y="8.6" width="4.8" height="12.4" rx="1.3"/></svg></a>
+    <a class="rail-btn" href="#wrapped" data-page="wrapped" aria-label="итоги года" title="итоги года"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2.6l2.1 6.6 6.6 2.1-6.6 2.1L10 20l-2.1-6.6L1.3 11.3l6.6-2.1z"/><path d="M18.4 2.4l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1z"/></svg></a>
+    <a class="rail-btn" href="#docs" data-page="docs" aria-label="документы" title="документы"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 2.8h8.4L19 8.4V21.2H5zM8.2 11v1.7h7V11zm0 3.8v1.7h7v-1.7z"/></svg></a>
+  </div>
+</aside>
+
+<!-- ШАПКА -->
 <header class="app-header">
   <div class="header-row">
-    <a class="brand" href="#home" data-page="home" aria-label="DEEP — на главную">
-      <span class="brand-mark" aria-hidden="true">D</span>
-      <span class="brand-text"><b>DEEP</b><small>КАЗИНО ДРОП × САКУРА</small></span>
+    <a class="brand" href="#home" data-page="home" aria-label="казино дроп — на главную">
+      <img class="brand-tree" src="tree-3d.png" alt="" width="40" height="40" decoding="async">
+      <span class="brand-text">казино дроп</span>
     </a>
-    <nav class="top-nav" aria-label="Разделы">
-      <a href="#games" data-page="games" title="Игры"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="2.6" width="20" height="2.8" rx="1.4"/><rect x="3.4" y="7.2" width="4.8" height="12.2" rx="1.5"/><rect x="9.6" y="7.2" width="4.8" height="12.2" rx="1.5"/><rect x="15.8" y="7.2" width="4.8" height="12.2" rx="1.5"/></svg><span>Игры</span></a>
-      <a href="#leaderboard" data-page="leaderboard" title="Топ игроков"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 18.4h18.8V21H2.6z"/><path d="M3 16.2 4.5 6.3l5 4.1L12 4l2.5 6.4 5-4.1L21 16.2z"/></svg><span>Топ</span></a>
-      <a href="#rewards" data-page="rewards" title="Награды"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="7.2" width="18" height="4.4" rx="1.2"/><rect x="4.6" y="13" width="14.8" height="8.4" rx="1.4"/><rect x="10.9" y="7.2" width="2.2" height="14.2"/><path d="M11 7.2C9.3 3.8 5 3.9 5 6c0 1.6 3.2 1.2 6 1.2zm2 0c1.7-3.4 6-3.3 6-1.2 0 1.6-3.2 1.2-6 1.2z"/></svg><span>Награды</span></a>
-      <a href="#wrapped" data-page="wrapped" title="Итоги года"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2.6l2.1 6.6 6.6 2.1-6.6 2.1L10 20l-2.1-6.6L1.3 11.3l6.6-2.1z"/><path d="M18.4 2.4l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1z"/></svg><span>Итоги</span></a>
-      <a href="#stats" data-page="stats" title="Статистика"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12.4" width="4.8" height="8.6" rx="1.3"/><rect x="9.6" y="4" width="4.8" height="17" rx="1.3"/><rect x="16.2" y="8.6" width="4.8" height="12.4" rx="1.3"/></svg><span>Статистика</span></a>
-      <a href="#profile" data-page="profile" title="Профиль"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.6" r="4.4"/><path d="M3.4 21c0-4.8 3.6-7.4 8.6-7.4s8.6 2.6 8.6 7.4z"/></svg><span>Профиль</span></a>
-      <a href="#docs" data-page="docs" title="Документы"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 2.8h8.4L19 8.4V21.2H5zM8.2 11v1.7h7V11zm0 3.8v1.7h7v-1.7z"/></svg><span>Документы</span></a>
-    </nav>
-    <div class="header-tools">
-      <button class="bal-chip" id="topBalBtn" type="button" title="Баланс"><i class="coin" aria-hidden="true"></i><span id="topBal">0</span></button>
-      <button class="ava-btn" id="miniProfile" type="button" aria-label="Профиль"><span id="miniAva"></span></button>
-      <a class="btn-gold hdr-cta" href="#games" data-page="games"><span>Играть</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 4l8 8-8 8v-5H3v-6h10z"/></svg></a>
+    <div class="hdr-bal">
+      <button class="bal-pill" id="topBalBtn" type="button" title="баланс">
+        <i class="coin" aria-hidden="true"></i><span id="topBal">0</span>
+        <svg class="bal-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <button class="wallet-btn" id="walletBtn" type="button" aria-label="кошелёк">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6.4A2.4 2.4 0 0 1 6.4 4h11.2A2.4 2.4 0 0 1 20 6.4V8h-8.6A2.4 2.4 0 0 0 9 10.4v3.2A2.4 2.4 0 0 0 11.4 16H20v1.6A2.4 2.4 0 0 1 17.6 20H6.4A2.4 2.4 0 0 1 4 17.6z"/><path d="M11.4 9.6H21v5.2h-9.6a1 1 0 0 1-1-1v-3.2a1 1 0 0 1 1-1z" fill="#2f7ff7"/><circle cx="17.4" cy="12.2" r="1.2" fill="#fff"/></svg>
+      </button>
+    </div>
+    <div class="hdr-icons">
+      <button class="icon-btn hdr-search" id="hdrSearch" type="button" aria-label="поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.4 4.4"/></svg></button>
+      <a class="icon-btn hdr-bell" id="hdrBell" href="#rewards" data-page="rewards" aria-label="награды"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6a6 6 0 0 0-6 6v3.6l-1.7 3.1a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 11.2V8.6a6 6 0 0 0-6-6z"/><path d="M9.6 19.2a2.6 2.6 0 0 0 4.8 0z"/></svg></a>
+      <button class="icon-btn ava-btn" id="miniProfile" type="button" aria-label="профиль"><span id="miniAva"></span></button>
+      <button class="icon-btn hdr-menu" id="hdrMenu" type="button" aria-label="меню"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.4 4.6h15.2A1.8 1.8 0 0 1 21.4 6.4v11.2a1.8 1.8 0 0 1-1.8 1.8H4.4a1.8 1.8 0 0 1-1.8-1.8V6.4a1.8 1.8 0 0 1 1.8-1.8zm11.4 1.8v11.2h3.8V6.4z"/></svg></button>
     </div>
   </div>
 </header>
+
+<!-- ВЫДВИЖНОЕ МЕНЮ -->
+<div class="drawer-veil" id="drawerVeil" aria-hidden="true"></div>
+<aside class="side-nav" id="sideDrawer" aria-label="все разделы">
+  <div class="drawer-head">
+    <span class="drawer-title">меню</span>
+    <button class="icon-btn" id="drawerClose" type="button" aria-label="закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="side-group">
+    <span class="side-title">казино</span>
+    <a class="side-link" href="#home" data-page="home"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.1 21.2 11l-1.3 1.6-1.4-1.2V20h-4.7v-5.5h-3.6V20H5.5v-8.6l-1.4 1.2L2.8 11z"/></svg><span>главная</span></a>
+    <a class="side-link" href="#games" data-page="games"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="2.6" width="20" height="2.8" rx="1.4"/><rect x="3.4" y="7.2" width="4.8" height="12.2" rx="1.5"/><rect x="9.6" y="7.2" width="4.8" height="12.2" rx="1.5"/><rect x="15.8" y="7.2" width="4.8" height="12.2" rx="1.5"/></svg><span>все игры</span></a>
+  </div>
+  <div class="side-group">
+    <span class="side-title">категории</span>
+    <button class="side-link side-cat active" type="button" data-cat="all"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.7 6.4 6.9.6-5.2 4.6 1.6 6.8L12 17.3 6 21l1.6-6.8L2.4 9.6l6.9-.6z"/></svg><span>популярное</span></button>
+    <button class="side-link side-cat" type="button" data-cat="slots"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2.6" y="4" width="18.8" height="16" rx="2.4"/><rect x="5.6" y="8" width="3.4" height="8" rx="1" fill="#1b2026"/><rect x="10.3" y="8" width="3.4" height="8" rx="1" fill="#1b2026"/><rect x="15" y="8" width="3.4" height="8" rx="1" fill="#1b2026"/></svg><span>слоты</span></button>
+    <button class="side-link side-cat" type="button" data-cat="live"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/><circle cx="12" cy="12" r="4.4" fill="#1b2026"/></svg><span>live-казино</span></button>
+    <button class="side-link side-cat" type="button" data-cat="crash"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.8 18.6 9 11.4l4 4 6.5-6.5H15V7h7v7h-2.2V9.9l-6.8 6.9-4-4-4.9 4.9z"/></svg><span>краш-игры</span></button>
+    <button class="side-link side-cat" type="button" data-cat="instant"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="10.4" cy="14.4" r="7"/><path d="M15.6 9.2 18.3 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="19.6" cy="5.2" r="1.7"/></svg><span>мины и кости</span></button>
+  </div>
+  <div class="side-group">
+    <span class="side-title">аккаунт</span>
+    <a class="side-link" href="#rewards" data-page="rewards"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="7.2" width="18" height="4.4" rx="1.2"/><rect x="4.6" y="13" width="14.8" height="8.4" rx="1.4"/><rect x="10.9" y="7.2" width="2.2" height="14.2"/></svg><span>награды</span></a>
+    <a class="side-link" href="#leaderboard" data-page="leaderboard"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 18.4h18.8V21H2.6z"/><path d="M3 16.2 4.5 6.3l5 4.1L12 4l2.5 6.4 5-4.1L21 16.2z"/></svg><span>топ игроков</span></a>
+    <a class="side-link" href="#wrapped" data-page="wrapped"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2.6l2.1 6.6 6.6 2.1-6.6 2.1L10 20l-2.1-6.6L1.3 11.3l6.6-2.1z"/><path d="M18.4 2.4l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1z"/></svg><span>итоги года</span></a>
+    <a class="side-link" href="#stats" data-page="stats"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12.4" width="4.8" height="8.6" rx="1.3"/><rect x="9.6" y="4" width="4.8" height="17" rx="1.3"/><rect x="16.2" y="8.6" width="4.8" height="12.4" rx="1.3"/></svg><span>статистика</span></a>
+    <a class="side-link" href="#profile" data-page="profile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.6" r="4.4"/><path d="M3.4 21c0-4.8 3.6-7.4 8.6-7.4s8.6 2.6 8.6 7.4z"/></svg><span>профиль</span></a>
+    <a class="side-link" href="#docs" data-page="docs"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 2.8h8.4L19 8.4V21.2H5zM8.2 11v1.7h7V11zm0 3.8v1.7h7v-1.7z"/></svg><span>документы</span></a>
+  </div>
+</aside>
 
 <main class="shell">
 
   <!-- ГЛАВНАЯ -->
   <div class="page active" data-page="home" id="top">
 
-    <!-- БАННЕР -->
-    <section class="hero">
-      <div class="hero-bg" aria-hidden="true"><img src="winter-hero.jpg" alt=""></div>
-      <div class="garland" aria-hidden="true">
-        <svg class="garland-wire" viewBox="0 0 1200 56" preserveAspectRatio="none"><path d="M0 6 Q100 44 200 6 Q300 44 400 6 Q500 44 600 6 Q700 44 800 6 Q900 44 1000 6 Q1100 44 1200 6" fill="none" stroke="#2f7a4a" stroke-width="3"/></svg>
-        <i style="left:4.17%;top:36%;--c:#ff5d5d"></i><i style="left:8.33%;top:45%;--c:#ffd24a"></i><i style="left:12.5%;top:36%;--c:#6fe3ff"></i>
-        <i style="left:20.83%;top:36%;--c:#7bff8a"></i><i style="left:25%;top:45%;--c:#ff7ad9"></i><i style="left:29.17%;top:36%;--c:#b98cff"></i>
-        <i style="left:37.5%;top:36%;--c:#ff5d5d"></i><i style="left:41.67%;top:45%;--c:#ffd24a"></i><i style="left:45.83%;top:36%;--c:#6fe3ff"></i>
-        <i style="left:54.17%;top:36%;--c:#7bff8a"></i><i style="left:58.33%;top:45%;--c:#ff7ad9"></i><i style="left:62.5%;top:36%;--c:#b98cff"></i>
-        <i style="left:70.83%;top:36%;--c:#ff5d5d"></i><i style="left:75%;top:45%;--c:#ffd24a"></i><i style="left:79.17%;top:36%;--c:#6fe3ff"></i>
-        <i style="left:87.5%;top:36%;--c:#7bff8a"></i><i style="left:91.67%;top:45%;--c:#ff7ad9"></i><i style="left:95.83%;top:36%;--c:#b98cff"></i>
-      </div>
-      <div class="hero-body">
-        <span class="eyebrow">НОВОГОДНИЙ СЕЗОН</span>
-        <h1 class="hero-title">Новогодний<br><em>марафон DEEP</em></h1>
-        <p class="hero-sub">Подарок каждый день и большой джекпот в финале</p>
-        <div class="hero-actions">
-          <button class="btn-gold hero-btn" id="homeContinue" type="button">ИГРАТЬ</button>
-          <button class="btn-ghost hero-btn" id="homeAllGames" type="button">ВСЕ ИГРЫ</button>
+    <!-- АКЦИИ -->
+    <section class="promo-row" aria-label="акции">
+      <article class="promo-card pc-hero">
+        <div class="pc-art"><img src="winter-hero.jpg" alt=""></div>
+        <div class="pc-body">
+          <span class="pc-badge">только на дроп</span>
+          <h2 class="pc-title">новогодний марафон</h2>
+          <p class="pc-sub">подарок каждый день и большой джекпот в финале</p>
+          <div class="pc-foot">
+            <button class="btn-gold sm" id="homeContinue" type="button">играть</button>
+            <button class="btn-ghost sm" id="homeAllGames" type="button">все игры</button>
+            <span class="jp-inline"><i class="jp-dot"></i>джекпот <b id="heroJackpot">0</b></span>
+          </div>
         </div>
-      </div>
-      <div class="hero-foot">
-        <div class="jp-plate"><i class="jp-dot" aria-hidden="true"></i><span class="jp-label">ДЖЕКПОТ DEEP</span><b id="heroJackpot">0<i class="coin"></i></b></div>
-      </div>
-    </section>
-
-    <!-- ПРОМО -->
-    <section class="promo-grid">
-      <article class="promo-card bonus">
-        <div class="promo-info">
-          <span class="eyebrow">ЕЖЕДНЕВНЫЙ БОНУС</span>
-          <h3 class="promo-name">Подарок дня</h3>
-          <div class="promo-amount" id="homeBonusVal">0</div>
-          <div class="promo-note" id="homeBonusTimer">—</div>
-          <button class="btn-gold sm" id="homeClaimBonus" type="button">ЗАБРАТЬ</button>
-        </div>
-        <img class="promo-art" src="promo-gift.jpg" alt="" width="512" height="512" loading="lazy" decoding="async">
       </article>
-      <article class="promo-card top">
-        <div class="promo-info">
-          <span class="eyebrow">ТОП ИГРОКОВ</span>
-          <h3 class="promo-name">Ледяной пьедестал</h3>
-          <div class="promo-note">Поднимайся в топ и забирай призы</div>
-          <button class="btn-gold sm mint" id="homeTopBtn" type="button">ЗАНЯТЬ ТОП</button>
+      <article class="promo-card pc-bonus">
+        <div class="pc-body">
+          <span class="pc-badge">бонус дня</span>
+          <h2 class="pc-title">подарок дня</h2>
+          <div class="pc-num" id="homeBonusVal">0</div>
+          <p class="pc-sub" id="homeBonusTimer">—</p>
+          <div class="pc-foot"><button class="btn-gold sm" id="homeClaimBonus" type="button">забрать</button></div>
         </div>
-        <span class="promo-icon" aria-hidden="true">🏆</span>
+        <span class="pc-emoji" aria-hidden="true">🎁</span>
+      </article>
+      <article class="promo-card pc-top">
+        <div class="pc-body">
+          <span class="pc-badge">рейтинг</span>
+          <h2 class="pc-title">ледяной пьедестал</h2>
+          <p class="pc-sub">поднимайся в топ и забирай призы</p>
+          <div class="pc-foot"><button class="btn-gold sm" id="homeTopBtn" type="button">занять топ</button></div>
+        </div>
+        <span class="pc-emoji" aria-hidden="true">🏆</span>
       </article>
     </section>
 
-    <!-- ЛОББИ -->
-    <section class="lobby">
-      <div class="section-head">
-        <div><span class="eyebrow">ЛОББИ</span><h2 class="section-title">Популярные игры</h2></div>
-        <a class="link-more" href="#games" data-page="games">Все игры →</a>
+    <!-- ПОИСК -->
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.4 4.4"/></svg>
+      <input id="searchInput" class="search-input" type="text" placeholder="искать в казино дроп" autocomplete="off" spellcheck="false" aria-label="поиск игр">
+      <span class="search-hint">ctrl + k</span>
+    </div>
+
+    <!-- ВКЛАДКИ-ПИЛЮЛИ -->
+    <div class="tabs-row" role="tablist" aria-label="категории игр">
+      <button class="cat-chip active" data-cat="all" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.1 21.2 11l-1.3 1.6-1.4-1.2V20h-4.7v-5.5h-3.6V20H5.5v-8.6l-1.4 1.2L2.8 11z"/></svg><span>казино главная</span></button>
+      <button class="cat-chip" data-cat="slots" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2.6" y="4" width="18.8" height="16" rx="2.4"/><rect x="5.6" y="8" width="3.4" height="8" rx="1" fill="#1b2026"/><rect x="10.3" y="8" width="3.4" height="8" rx="1" fill="#1b2026"/><rect x="15" y="8" width="3.4" height="8" rx="1" fill="#1b2026"/></svg><span>слоты</span></button>
+      <button class="cat-chip" data-cat="live" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/><circle cx="12" cy="12" r="4.4" fill="#1b2026"/></svg><span>live-казино</span></button>
+      <button class="cat-chip" data-cat="crash" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.8 18.6 9 11.4l4 4 6.5-6.5H15V7h7v7h-2.2V9.9l-6.8 6.9-4-4-4.9 4.9z"/></svg><span>краш-игры</span></button>
+      <button class="cat-chip" data-cat="instant" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="10.4" cy="14.4" r="7"/><path d="M15.6 9.2 18.3 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="19.6" cy="5.2" r="1.7"/></svg><span>мины и кости</span></button>
+      <a class="cat-chip cat-link" href="#rewards" data-page="rewards"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="7.2" width="18" height="4.4" rx="1.2"/><rect x="4.6" y="13" width="14.8" height="8.4" rx="1.4"/><rect x="10.9" y="7.2" width="2.2" height="14.2"/></svg><span>награды</span></a>
+    </div>
+
+    <!-- ИГРЫ -->
+    <section class="shelf">
+      <div class="sect-head">
+        <h2 class="sect-title"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c2.6 2.8 4.6 5 4.6 8a4.6 4.6 0 0 1-9.2 0c0-1.6.6-2.9 1.6-4.3.3 1.3 1 2 1.9 2.4-.2-2.2.4-4.3 1.1-6.1z"/><path d="M5.6 18.6h12.8a1 1 0 0 1 0 2H5.6a1 1 0 0 1 0-2z"/></svg><span>игры дроп</span><i class="sect-chev" aria-hidden="true">›</i></h2>
+        <div class="sect-arrows">
+          <button class="round-btn" id="homePrev" type="button" aria-label="назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+          <button class="round-btn" id="homeNext" type="button" aria-label="вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+        </div>
       </div>
       <div class="games-grid home-grid" id="homeGamesGrid"></div>
+    </section>
+
+    <!-- ЛЕНТА ВЫИГРЫШЕЙ -->
+    <section class="shelf">
+      <div class="sect-head">
+        <h2 class="sect-title"><i class="live-dot" aria-hidden="true"></i><span>последние выигрыши</span></h2>
+      </div>
+      <div class="ticker" aria-hidden="true">
+        <span class="ticker-label"><i class="tk-dot"></i>live</span>
+        <div class="ticker-view">
+          <div class="ticker-track">
+            <span class="tk-item"><b>сакура_88</b><span>барабаны</span><em>+12 400</em></span>
+            <span class="tk-item"><b>ночной_драйв</b><span>рулетка</span><em>+38 000</em></span>
+            <span class="tk-item"><b>вишня_777</b><span>барабаны</span><em>+74 500</em></span>
+            <span class="tk-item"><b>ледяной_джек</b><span>обвал</span><em>+21 300</em></span>
+            <span class="tk-item"><b>монетка</b><span>блэкджек</span><em>+9 600</em></span>
+            <span class="tk-item"><b>снежный_барс</b><span>мины</span><em>+16 800</em></span>
+            <span class="tk-item"><b>player_212</b><span>кости</span><em>+5 000</em></span>
+            <span class="tk-item"><b>мисс_удача</b><span>барабаны</span><em>+120 000</em></span>
+            <span class="tk-item"><b>сакура_88</b><span>барабаны</span><em>+12 400</em></span>
+            <span class="tk-item"><b>ночной_драйв</b><span>рулетка</span><em>+38 000</em></span>
+            <span class="tk-item"><b>вишня_777</b><span>барабаны</span><em>+74 500</em></span>
+            <span class="tk-item"><b>ледяной_джек</b><span>обвал</span><em>+21 300</em></span>
+            <span class="tk-item"><b>монетка</b><span>блэкджек</span><em>+9 600</em></span>
+            <span class="tk-item"><b>снежный_барс</b><span>мины</span><em>+16 800</em></span>
+            <span class="tk-item"><b>player_212</b><span>кости</span><em>+5 000</em></span>
+            <span class="tk-item"><b>мисс_удача</b><span>барабаны</span><em>+120 000</em></span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- КОШЕЛЁК + ЛЕНТА -->
@@ -104,22 +200,22 @@
       <div class="panel wallet">
         <div class="wallet-top">
           <div>
-            <span class="label">БАЛАНС</span>
+            <span class="label">баланс</span>
             <div class="huge" id="mainBal">0<i class="coin"></i></div>
           </div>
           <div class="wallet-meta">
-            <div><span class="label">УРОВЕНЬ</span><b class="mid" id="homeLevel">1</b></div>
-            <div><span class="label">ТИТУЛ</span><b class="mid" id="homeTitle">НОВИЧОК</b></div>
-            <div><span class="label">ИГР</span><b class="mid" id="homeGames">0</b></div>
+            <div><span class="label">уровень</span><b class="mid" id="homeLevel">1</b></div>
+            <div><span class="label">титул</span><b class="mid" id="homeTitle">новичок</b></div>
+            <div><span class="label">игр</span><b class="mid" id="homeGames">0</b></div>
           </div>
         </div>
         <div class="bar"><i id="homeXpFill"></i></div>
-        <div class="bar-row"><span class="label">ОПЫТ</span><span class="label" id="homeXpText">0/100</span></div>
+        <div class="bar-row"><span class="label">опыт</span><span class="label" id="homeXpText">0/100</span></div>
       </div>
       <div class="panel feed">
         <div class="feed-head">
-          <span class="eyebrow">ПОСЛЕДНИЕ СОБЫТИЯ</span>
-          <a class="link-more" href="#stats" data-page="stats">Статистика →</a>
+          <span class="eyebrow">последние события</span>
+          <a class="link-more" href="#stats" data-page="stats">статистика →</a>
         </div>
         <div class="feed-list" id="homeFeed"></div>
       </div>
@@ -127,12 +223,12 @@
 
     <!-- ЦИФРЫ -->
     <section class="stat-row">
-      <div class="cell"><span class="label">ПОБЕД</span><div class="v" id="homeWins">0</div></div>
-      <div class="cell"><span class="label">ВИНРЕЙТ</span><div class="v" id="homeWinrate">0%</div></div>
-      <div class="cell"><span class="label">ЛУЧШИЙ</span><div class="v" id="homeBest">0</div></div>
-      <div class="cell"><span class="label">СТРИК</span><div class="v" id="homeStreak">×0</div></div>
-      <div class="cell"><span class="label">ДЖЕКПОТ</span><div class="v" id="jackpotVal">0</div></div>
-      <div class="cell"><span class="label">ИТОГИ ГОДА</span><div class="v" id="homeWrappedSpins">0</div><button class="cell-link" id="homeWrappedBtn" type="button">СМОТРЕТЬ</button></div>
+      <div class="cell"><span class="label">побед</span><div class="v" id="homeWins">0</div></div>
+      <div class="cell"><span class="label">винрейт</span><div class="v" id="homeWinrate">0%</div></div>
+      <div class="cell"><span class="label">лучший</span><div class="v" id="homeBest">0</div></div>
+      <div class="cell"><span class="label">стрик</span><div class="v" id="homeStreak">×0</div></div>
+      <div class="cell"><span class="label">джекпот</span><div class="v" id="jackpotVal">0</div></div>
+      <div class="cell"><span class="label">итоги года</span><div class="v" id="homeWrappedSpins">0</div><button class="cell-link" id="homeWrappedBtn" type="button">смотреть</button></div>
     </section>
 
   </div>
@@ -141,29 +237,36 @@
   <div class="page" data-page="games" id="games">
 
     <section class="section" id="gamesList">
-      <div class="section-head">
-        <div><span class="eyebrow">ЗАЛ ИГР</span><h2 class="section-title">Все игры</h2></div>
-        <span class="section-hint">выбери стол — он откроется отдельно</span>
+      <div class="sect-head">
+        <h2 class="sect-title big"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c2.6 2.8 4.6 5 4.6 8a4.6 4.6 0 0 1-9.2 0c0-1.6.6-2.9 1.6-4.3.3 1.3 1 2 1.9 2.4-.2-2.2.4-4.3 1.1-6.1z"/><path d="M5.6 18.6h12.8a1 1 0 0 1 0 2H5.6a1 1 0 0 1 0-2z"/></svg><span>все игры</span></h2>
+        <span class="section-hint">выбери игру — она откроется отдельно</span>
+      </div>
+      <div class="tabs-row" role="tablist" aria-label="категории игр">
+        <button class="cat-chip active" data-cat="all" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.1 21.2 11l-1.3 1.6-1.4-1.2V20h-4.7v-5.5h-3.6V20H5.5v-8.6l-1.4 1.2L2.8 11z"/></svg><span>все</span></button>
+        <button class="cat-chip" data-cat="slots" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2.6" y="4" width="18.8" height="16" rx="2.4"/><rect x="5.6" y="8" width="3.4" height="8" rx="1" fill="#1b2026"/><rect x="10.3" y="8" width="3.4" height="8" rx="1" fill="#1b2026"/><rect x="15" y="8" width="3.4" height="8" rx="1" fill="#1b2026"/></svg><span>слоты</span></button>
+        <button class="cat-chip" data-cat="live" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/><circle cx="12" cy="12" r="4.4" fill="#1b2026"/></svg><span>live-казино</span></button>
+        <button class="cat-chip" data-cat="crash" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.8 18.6 9 11.4l4 4 6.5-6.5H15V7h7v7h-2.2V9.9l-6.8 6.9-4-4-4.9 4.9z"/></svg><span>краш-игры</span></button>
+        <button class="cat-chip" data-cat="instant" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="10.4" cy="14.4" r="7"/><path d="M15.6 9.2 18.3 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="19.6" cy="5.2" r="1.7"/></svg><span>мины и кости</span></button>
       </div>
       <div class="games-grid" id="gamesGrid"></div>
     </section>
 
     <section class="section game-stage" id="gameStage">
       <div class="stage-head">
-        <button class="btn-ghost sm" id="closeGameBtn" type="button">← К ИГРАМ</button>
-        <h2 class="stage-title" id="gameTitle">БАРАБАНЫ</h2>
-        <span class="stage-chip">LIVE</span>
+        <button class="btn-ghost sm" id="closeGameBtn" type="button">← к играм</button>
+        <h2 class="stage-title" id="gameTitle">барабаны</h2>
+        <span class="stage-chip">live</span>
       </div>
 
       <div class="stage-window">
 
-        <!-- ОСТРОВОК ВЫИГРЫША (как на iPhone) -->
+        <!-- ОСТРОВОК ВЫИГРЫША -->
         <div class="si-bar" id="stageIsland" aria-live="polite">
           <div class="si-pill">
-            <span class="si-idle"><i class="si-dot"></i><span>DEEP</span></span>
+            <span class="si-idle"><i class="si-dot"></i><span>казино дроп</span></span>
             <span class="si-win">
               <span class="si-ico" id="siIco"></span>
-              <span class="si-txt"><span class="si-tier" id="siTier">ВЫИГРЫШ</span><span class="si-money" id="siMoney">+0</span></span>
+              <span class="si-txt"><span class="si-tier" id="siTier">выигрыш</span><span class="si-money" id="siMoney">+0</span></span>
             </span>
             <i class="si-shine" aria-hidden="true"></i>
           </div>
@@ -172,8 +275,8 @@
         <!-- SLOT -->
         <div class="gslide" data-game="slot">
           <div class="table-top">
-            <div class="game-id"><span class="slot-ico" id="slotIco"></span><div><div class="game-name" id="slotTitle">Барабаны</div><div class="game-sub" id="slotSub"></div></div></div>
-            <div class="streak-box"><span class="label">СТРИК</span><b class="mid" id="streakVal">×0</b></div>
+            <div class="game-id"><span class="slot-ico" id="slotIco"></span><div><div class="game-name" id="slotTitle">барабаны</div><div class="game-sub" id="slotSub"></div></div></div>
+            <div class="streak-box"><span class="label">стрик</span><b class="mid" id="streakVal">×0</b></div>
           </div>
           <div class="submodes" id="subModes"></div>
           <div class="slot-machine">
@@ -185,54 +288,54 @@
                 <div class="reel" id="r2"><span class="reel-icon"></span></div>
               </div>
             </div>
-            <button class="lever" id="lever" type="button" aria-label="Рычаг"><i class="lever-arm"></i><i class="lever-knob"></i></button>
+            <button class="lever" id="lever" type="button" aria-label="рычаг"><i class="lever-arm"></i><i class="lever-knob"></i></button>
           </div>
           <div class="bet-bar">
-            <label class="bet-pill"><span>СТАВКА</span><input id="bet" class="bet-input" type="number" min="100" step="100" value="1000" inputmode="numeric" aria-label="Ставка"></label>
+            <label class="bet-pill"><span>ставка</span><input id="bet" class="bet-input" type="number" min="100" step="100" value="1000" inputmode="numeric" aria-label="ставка"></label>
             <button class="btn-ghost sm" id="halfBet" type="button">÷2</button>
             <button class="btn-ghost sm" id="doubleBet" type="button">×2</button>
-            <button class="btn-ghost sm" id="maxBet" type="button">MAX</button>
+            <button class="btn-ghost sm" id="maxBet" type="button">max</button>
           </div>
-          <button class="btn-gold spin-btn" id="spinBtn" type="button">КРУТИТЬ</button>
-          <div class="status" id="status">Сделай ставку и крути</div>
+          <button class="btn-gold spin-btn" id="spinBtn" type="button">крутить</button>
+          <div class="status" id="status">сделай ставку и крути</div>
           <div class="result-strip">
-            <div><span class="label">ПОСЛЕДНИЙ ВЫИГРЫШ</span><b id="lastWin">—</b></div>
-            <div class="right"><span class="label">РЕЗУЛЬТАТ</span><b id="lastTier">—</b></div>
+            <div><span class="label">последний выигрыш</span><b id="lastWin">—</b></div>
+            <div class="right"><span class="label">результат</span><b id="lastTier">—</b></div>
           </div>
         </div>
 
         <!-- BLACKJACK -->
         <div class="gslide" data-game="blackjack">
           <div class="table-top">
-            <div class="game-id"><span class="slot-ico"></span><div><div class="game-name">БЛЭКДЖЕК 21</div><div class="game-sub">ЦЕЛЬ 21 · ДИЛЕР ДО 17</div></div></div>
+            <div class="game-id"><span class="slot-ico"></span><div><div class="game-name">блэкджек 21</div><div class="game-sub">цель 21 · дилер до 17</div></div></div>
             <div class="score-pill" id="bjScore">0 / 0</div>
           </div>
           <div class="bj-table">
             <div class="bj-side">
-              <div class="bj-label"><span>ДИЛЕР</span><b id="bjDealerVal">0</b></div>
+              <div class="bj-label"><span>дилер</span><b id="bjDealerVal">0</b></div>
               <div class="bj-cards" id="bjDealerCards"></div>
             </div>
             <div class="bj-side">
-              <div class="bj-label"><span>ИГРОК</span><b id="bjPlayerVal">0</b></div>
+              <div class="bj-label"><span>игрок</span><b id="bjPlayerVal">0</b></div>
               <div class="bj-cards" id="bjPlayerCards"></div>
             </div>
           </div>
           <div class="bet-bar">
-            <label class="bet-pill"><span>СТАВКА</span><input id="bjBet" class="bet-input" type="number" min="100" step="100" value="1000" inputmode="numeric" aria-label="Ставка"></label>
-            <button class="btn-gold" id="bjDeal" type="button">РАЗДАТЬ</button>
+            <label class="bet-pill"><span>ставка</span><input id="bjBet" class="bet-input" type="number" min="100" step="100" value="1000" inputmode="numeric" aria-label="ставка"></label>
+            <button class="btn-gold" id="bjDeal" type="button">раздать</button>
           </div>
           <div class="bj-actions" id="bjActions" style="display:none">
-            <button class="btn-ghost" id="bjHit" type="button">ЕЩЁ</button>
-            <button class="btn-ghost" id="bjStand" type="button">ХВАТИТ</button>
+            <button class="btn-ghost" id="bjHit" type="button">ещё</button>
+            <button class="btn-ghost" id="bjStand" type="button">хватит</button>
             <button class="btn-ghost" id="bjDouble" type="button">×2</button>
           </div>
-          <div class="status" id="bjStatus">Сделай ставку и нажми «Раздать»</div>
+          <div class="status" id="bjStatus">сделай ставку и нажми «раздать»</div>
         </div>
 
         <!-- ROULETTE -->
         <div class="gslide" data-game="roulette">
           <div class="table-top">
-            <div class="game-id"><span class="slot-ico"></span><div><div class="game-name">РУЛЕТКА</div><div class="game-sub">37 СЕКТОРОВ · ЗЕРО ×14</div></div></div>
+            <div class="game-id"><span class="slot-ico"></span><div><div class="game-name">рулетка</div><div class="game-sub">37 секторов · зеро ×14</div></div></div>
           </div>
           <div class="rl-stage">
             <div class="rl-wrap">
@@ -244,73 +347,73 @@
           </div>
           <div class="rl-history" id="rlHistory"></div>
           <div class="rl-bets" id="rlBets">
-            <button class="rl-bet active" type="button" data-bet="red"><i class="dot w"></i>КРАСН</button>
-            <button class="rl-bet" type="button" data-bet="black"><i class="dot k"></i>ЧЁРН</button>
-            <button class="rl-bet" type="button" data-bet="zero"><i class="dot z"></i>ЗЕРО</button>
-            <button class="rl-bet" type="button" data-bet="even">ЧЁТ</button>
-            <button class="rl-bet" type="button" data-bet="odd">НЕЧЁТ</button>
+            <button class="rl-bet active" type="button" data-bet="red"><i class="dot w"></i>красн</button>
+            <button class="rl-bet" type="button" data-bet="black"><i class="dot k"></i>чёрн</button>
+            <button class="rl-bet" type="button" data-bet="zero"><i class="dot z"></i>зеро</button>
+            <button class="rl-bet" type="button" data-bet="even">чёт</button>
+            <button class="rl-bet" type="button" data-bet="odd">нечёт</button>
             <button class="rl-bet" type="button" data-bet="low">1–18</button>
             <button class="rl-bet" type="button" data-bet="high">19–36</button>
           </div>
           <div class="bet-bar">
-            <label class="bet-pill"><span>СТАВКА</span><input id="rlBet" class="bet-input" type="number" min="100" step="100" value="1000" inputmode="numeric" aria-label="Ставка"></label>
-            <button class="btn-gold" id="rlSpin" type="button">КРУТИТЬ</button>
+            <label class="bet-pill"><span>ставка</span><input id="rlBet" class="bet-input" type="number" min="100" step="100" value="1000" inputmode="numeric" aria-label="ставка"></label>
+            <button class="btn-gold" id="rlSpin" type="button">крутить</button>
           </div>
-          <div class="status" id="rlStatus">Выбери сектор и крути колесо</div>
+          <div class="status" id="rlStatus">выбери сектор и крути колесо</div>
         </div>
 
         <!-- MINES -->
         <div class="gslide" data-game="mines">
           <div class="table-top">
-            <div class="game-id"><span class="slot-ico"></span><div><div class="game-name">МИНЫ 5×5</div><div class="game-sub" id="mnMult">МНОЖИТЕЛЬ ×1.00</div></div></div>
-            <button class="btn-ghost sm" id="mnMinesBtn" type="button">МИН: 3</button>
+            <div class="game-id"><span class="slot-ico"></span><div><div class="game-name">мины 5×5</div><div class="game-sub" id="mnMult">множитель ×1.00</div></div></div>
+            <button class="btn-ghost sm" id="mnMinesBtn" type="button">мин: 3</button>
           </div>
           <div class="mines" id="mnGrid"></div>
           <div class="bet-bar mines-bar">
-            <label class="bet-pill"><span>СТАВКА</span><input id="mnBet" class="bet-input" type="number" min="100" step="100" value="1000" inputmode="numeric" aria-label="Ставка"></label>
-            <button class="btn-gold" id="mnStart" type="button">СТАРТ</button>
-            <button class="btn-ghost" id="mnCash" type="button" disabled>ЗАБРАТЬ</button>
+            <label class="bet-pill"><span>ставка</span><input id="mnBet" class="bet-input" type="number" min="100" step="100" value="1000" inputmode="numeric" aria-label="ставка"></label>
+            <button class="btn-gold" id="mnStart" type="button">старт</button>
+            <button class="btn-ghost" id="mnCash" type="button" disabled>забрать</button>
           </div>
-          <div class="status" id="mnStatus">Нажми «Старт» и открывай клетки</div>
+          <div class="status" id="mnStatus">нажми «старт» и открывай клетки</div>
         </div>
 
         <!-- CRASH -->
         <div class="gslide" data-game="crash">
           <div class="table-top">
-            <div class="game-id"><span class="slot-ico"></span><div><div class="game-name">ОБВАЛ</div><div class="game-sub">ЗАБЕРИ ДО ВЗРЫВА</div></div></div>
+            <div class="game-id"><span class="slot-ico"></span><div><div class="game-name">обвал</div><div class="game-sub">забери до взрыва</div></div></div>
           </div>
           <div class="crash-hero">
             <div class="crash-mult" id="crashMult">1.00×</div>
-            <div class="crash-sub" id="crashStatus">Сделай ставку и запускай раунд</div>
+            <div class="crash-sub" id="crashStatus">сделай ставку и запускай раунд</div>
           </div>
           <div class="bet-bar">
-            <label class="bet-pill"><span>СТАВКА</span><input id="crashBet" class="bet-input" type="number" min="100" step="100" value="1000" inputmode="numeric" aria-label="Ставка"></label>
-            <button class="btn-gold" id="crashStart" type="button">ЗАПУСК</button>
+            <label class="bet-pill"><span>ставка</span><input id="crashBet" class="bet-input" type="number" min="100" step="100" value="1000" inputmode="numeric" aria-label="ставка"></label>
+            <button class="btn-gold" id="crashStart" type="button">запуск</button>
           </div>
-          <button class="btn-gold wide cashout" id="crashCashout" type="button" disabled>ЗАБРАТЬ 0</button>
+          <button class="btn-gold wide cashout" id="crashCashout" type="button" disabled>забрать 0</button>
           <div class="result-strip">
-            <div><span class="label">ТЕКУЩИЙ ВЫИГРЫШ</span><b id="crashWin">0</b></div>
-            <div class="right"><span class="label">БАЛАНС</span><b id="crashBal">0</b></div>
+            <div><span class="label">текущий выигрыш</span><b id="crashWin">0</b></div>
+            <div class="right"><span class="label">баланс</span><b id="crashBal">0</b></div>
           </div>
         </div>
 
         <!-- DICE -->
         <div class="gslide" data-game="dice">
           <div class="table-top">
-            <div class="game-id"><span class="slot-ico"></span><div><div class="game-name">КОСТИ</div><div class="game-sub">&gt;7 ×2 · РОВНО 7 ×5</div></div></div>
+            <div class="game-id"><span class="slot-ico"></span><div><div class="game-name">кости</div><div class="game-sub">&gt;7 ×2 · ровно 7 ×5</div></div></div>
           </div>
           <div class="dice-stage"><div class="die" id="die1">6</div><div class="die" id="die2">6</div></div>
           <div class="dice-bets" id="diceBets">
             <button class="rl-bet active" type="button" data-dbet="high">&gt; 7</button>
             <button class="rl-bet" type="button" data-dbet="low">&lt; 7</button>
             <button class="rl-bet" type="button" data-dbet="seven">= 7</button>
-            <button class="rl-bet" type="button" data-dbet="even">ЧЁТ</button>
+            <button class="rl-bet" type="button" data-dbet="even">чёт</button>
           </div>
           <div class="bet-bar">
-            <label class="bet-pill"><span>СТАВКА</span><input id="diceBet" class="bet-input" type="number" min="100" step="100" value="1000" inputmode="numeric" aria-label="Ставка"></label>
-            <button class="btn-gold" id="diceRoll" type="button">БРОСИТЬ</button>
+            <label class="bet-pill"><span>ставка</span><input id="diceBet" class="bet-input" type="number" min="100" step="100" value="1000" inputmode="numeric" aria-label="ставка"></label>
+            <button class="btn-gold" id="diceRoll" type="button">бросить</button>
           </div>
-          <div class="status" id="diceStatus">Выбери исход и бросай кости</div>
+          <div class="status" id="diceStatus">выбери исход и бросай кости</div>
         </div>
 
       </div>
@@ -319,192 +422,188 @@
 
   <!-- СТАТИСТИКА -->
   <section class="page" data-page="stats" id="stats">
-    <div class="section-head">
-      <div><span class="eyebrow">ЛИЧНЫЕ ДАННЫЕ</span><h2 class="section-title">Статистика</h2></div>
+    <div class="sect-head">
+      <h2 class="sect-title big"><span>статистика</span></h2>
     </div>
     <div class="stat-grid">
-      <div class="stat-card"><span class="label">ИГР</span><div class="s-val" id="stSpins">0</div></div>
-      <div class="stat-card"><span class="label">ПОБЕД</span><div class="s-val" id="stWins">0</div></div>
-      <div class="stat-card"><span class="label">СТРИК</span><div class="s-val" id="stStreak">×0</div></div>
-      <div class="stat-card"><span class="label">ЛУЧШИЙ</span><div class="s-val" id="stBest">0</div></div>
-      <div class="stat-card"><span class="label">ПОСТАВЛЕНО</span><div class="s-val" id="stBet">0</div></div>
-      <div class="stat-card"><span class="label">ВЫИГРАНО</span><div class="s-val" id="stWon">0</div></div>
-      <div class="stat-card"><span class="label">ПРОФИТ</span><div class="s-val" id="stProfit">0</div></div>
-      <div class="stat-card"><span class="label">УРОВЕНЬ</span><div class="s-val" id="stLevel">1</div></div>
+      <div class="stat-card"><span class="label">игр</span><div class="s-val" id="stSpins">0</div></div>
+      <div class="stat-card"><span class="label">побед</span><div class="s-val" id="stWins">0</div></div>
+      <div class="stat-card"><span class="label">стрик</span><div class="s-val" id="stStreak">×0</div></div>
+      <div class="stat-card"><span class="label">лучший</span><div class="s-val" id="stBest">0</div></div>
+      <div class="stat-card"><span class="label">поставлено</span><div class="s-val" id="stBet">0</div></div>
+      <div class="stat-card"><span class="label">выиграно</span><div class="s-val" id="stWon">0</div></div>
+      <div class="stat-card"><span class="label">профит</span><div class="s-val" id="stProfit">0</div></div>
+      <div class="stat-card"><span class="label">уровень</span><div class="s-val" id="stLevel">1</div></div>
     </div>
     <div class="stats-cols">
       <div class="chart-card">
-        <h4>ПОБЕДЫ / ПОРАЖЕНИЯ</h4>
+        <h4>победы / поражения</h4>
         <div class="chart-row">
           <canvas id="pieChart" width="112" height="112"></canvas>
           <div class="chart-side">
-            <span class="note">Последние игры</span>
+            <span class="note">последние игры</span>
             <div class="bar"><i id="xpFill"></i></div>
-            <span class="note">XP: <span id="xpText">0/100</span></span>
+            <span class="note">xp: <span id="xpText">0/100</span></span>
           </div>
         </div>
       </div>
       <div class="chart-card">
-        <h4>БАЛАНС ЗА СЕССИЮ</h4>
+        <h4>баланс за сессию</h4>
         <canvas id="lineChart" width="360" height="110"></canvas>
       </div>
     </div>
     <div class="chart-card">
-      <h4>ИСТОРИЯ</h4>
+      <h4>история</h4>
       <div class="list" id="historyList"></div>
     </div>
   </section>
 
   <!-- ТОП ИГРОКОВ -->
   <section class="page" data-page="leaderboard" id="leaderboard">
-    <div class="section-head">
-      <div><span class="eyebrow">РЕЙТИНГ</span><h2 class="section-title">Топ игроков</h2></div>
-      <button class="btn-ghost sm" id="lbRefresh" type="button">ОБНОВИТЬ</button>
+    <div class="sect-head">
+      <h2 class="sect-title big"><span>топ игроков</span></h2>
+      <button class="btn-ghost sm" id="lbRefresh" type="button">обновить</button>
     </div>
-    <div class="top-status"><i class="live-dot" aria-hidden="true"></i><span id="lbStatus">ЗАГРУЗКА…</span></div>
+    <div class="top-status"><i class="live-dot" aria-hidden="true"></i><span id="lbStatus">загрузка…</span></div>
     <div class="podium" id="podium"></div>
     <div class="lb-list" id="lbList"></div>
-    <p class="note lb-note">Рейтинг кэшируется на 60 секунд. Твой результат отправляется после паузы или выхода.</p>
+    <p class="note lb-note">рейтинг кэшируется на 60 секунд. твой результат отправляется после паузы или выхода.</p>
   </section>
 
   <!-- НАГРАДЫ -->
   <section class="page" data-page="rewards" id="rewards">
-    <div class="section-head">
-      <div><span class="eyebrow">БОНУСЫ</span><h2 class="section-title">Награды</h2></div>
+    <div class="sect-head">
+      <h2 class="sect-title big"><span>награды</span></h2>
     </div>
     <div class="panel bonus-panel">
       <div class="bonus-row">
-        <div><span class="label">ЕЖЕДНЕВНЫЙ БОНУС</span><div class="mid">Серия <span id="bonusStreakLabel">0</span></div></div>
+        <div><span class="label">ежедневный бонус</span><div class="mid">серия <span id="bonusStreakLabel">0</span></div></div>
         <div class="bonus-sum" id="bonusReward">0</div>
       </div>
       <div class="note bonus-timer" id="bonusTimer">—</div>
-      <button class="btn-gold wide" id="claimBonus" type="button">ЗАБРАТЬ БОНУС</button>
+      <button class="btn-gold wide" id="claimBonus" type="button">забрать бонус</button>
     </div>
     <div class="task-block">
-      <div class="block-title">Задания Сакуры</div>
+      <div class="block-title">задания сакуры</div>
       <div id="sakuraTasksWrap"></div>
     </div>
     <div class="task-block">
-      <div class="block-title">Бесконечные задания</div>
+      <div class="block-title">бесконечные задания</div>
       <div id="tasksWrap"></div>
     </div>
   </section>
 
   <!-- ИТОГИ ГОДА -->
   <section class="page" data-page="wrapped" id="wrapped">
-    <div class="section-head">
-      <div><span class="eyebrow">ИТОГИ</span><h2 class="section-title">Итоги года</h2></div>
+    <div class="sect-head">
+      <h2 class="sect-title big"><span>итоги года</span></h2>
     </div>
     <div id="wrappedContent"></div>
-    <button class="btn-gold wide wrap-share" id="wrShare" type="button">ПОДЕЛИТЬСЯ ИТОГАМИ</button>
+    <button class="btn-gold wide wrap-share" id="wrShare" type="button">поделиться итогами</button>
   </section>
 
   <!-- ПРОФИЛЬ -->
   <section class="page" data-page="profile" id="profile">
-    <div class="section-head">
-      <div><span class="eyebrow">АККАУНТ</span><h2 class="section-title">Профиль</h2></div>
+    <div class="sect-head">
+      <h2 class="sect-title big"><span>профиль</span></h2>
     </div>
     <div class="panel profile-card">
       <div class="ava big" id="bigAva"></div>
       <div class="prof-info">
-        <div class="prof-name" id="profName">Player</div>
-        <div class="label" id="profTitle">НОВИЧОК</div>
-        <div class="note">УР. <span id="profLevel">1</span> · XP <span id="profXp">0/100</span></div>
+        <div class="prof-name" id="profName">player</div>
+        <div class="label" id="profTitle">новичок</div>
+        <div class="note">ур. <span id="profLevel">1</span> · xp <span id="profXp">0/100</span></div>
       </div>
     </div>
     <div class="bar prof-bar"><i id="profXpFill"></i></div>
 
-    <div class="block-title">Профиль</div>
+    <div class="block-title">профиль</div>
     <div class="panel form-panel">
       <div class="field">
-        <label class="field-label" for="nickInput">НИКНЕЙМ</label>
+        <label class="field-label" for="nickInput">никнейм</label>
         <div class="input-row">
-          <input id="nickInput" class="text-input" maxlength="18" placeholder="Твой ник" autocomplete="off">
-          <button class="btn-gold sm" id="saveNick" type="button">ОК</button>
+          <input id="nickInput" class="text-input" maxlength="18" placeholder="твой ник" autocomplete="off">
+          <button class="btn-gold sm" id="saveNick" type="button">ок</button>
         </div>
       </div>
       <div class="field">
         <div class="row-between">
-          <span class="field-label">АВАТАР</span>
-          <label class="btn-ghost sm" for="avaFile">ЗАГРУЗИТЬ</label>
+          <span class="field-label">аватар</span>
+          <label class="btn-ghost sm" for="avaFile">загрузить</label>
           <input id="avaFile" type="file" accept="image/*" hidden>
         </div>
         <div class="ava-grid" id="avaGrid"></div>
       </div>
     </div>
 
-    <div class="block-title">Настройки</div>
+    <div class="block-title">настройки</div>
     <div class="panel settings-panel">
-      <div class="set-row"><span>ЗВУКИ</span><label class="switch"><input id="swSound" type="checkbox" checked aria-label="Звуки"><span class="slider-sw"></span></label></div>
-      <div class="set-row"><span>УВЕДОМЛЕНИЯ</span><label class="switch"><input id="swNotify" type="checkbox" checked aria-label="Уведомления"><span class="slider-sw"></span></label></div>
+      <div class="set-row"><span>звуки</span><label class="switch"><input id="swSound" type="checkbox" checked aria-label="звуки"><span class="slider-sw"></span></label></div>
+      <div class="set-row"><span>уведомления</span><label class="switch"><input id="swNotify" type="checkbox" checked aria-label="уведомления"><span class="slider-sw"></span></label></div>
       <div class="set-col">
-        <div class="row-between"><span>ГРОМКОСТЬ</span><span class="r-val" id="volLabel">70%</span></div>
-        <input id="volSlider" class="range" type="range" min="0" max="100" value="70" aria-label="Громкость">
+        <div class="row-between"><span>громкость</span><span class="r-val" id="volLabel">70%</span></div>
+        <input id="volSlider" class="range" type="range" min="0" max="100" value="70" aria-label="громкость">
       </div>
     </div>
 
-    <div class="block-title">Ещё</div>
+    <div class="block-title">ещё</div>
     <div class="panel menu-panel">
-      <a class="menu-link" href="#stats" data-page="stats"><span>Статистика</span><span aria-hidden="true">→</span></a>
-      <a class="menu-link" href="#wrapped" data-page="wrapped"><span>Итоги года</span><span aria-hidden="true">→</span></a>
-      <a class="menu-link" href="#leaderboard" data-page="leaderboard"><span>Топ игроков</span><span aria-hidden="true">→</span></a>
-      <a class="menu-link" href="#docs" data-page="docs"><span>Документы</span><span aria-hidden="true">→</span></a>
+      <a class="menu-link" href="#stats" data-page="stats"><span>статистика</span><span aria-hidden="true">→</span></a>
+      <a class="menu-link" href="#wrapped" data-page="wrapped"><span>итоги года</span><span aria-hidden="true">→</span></a>
+      <a class="menu-link" href="#leaderboard" data-page="leaderboard"><span>топ игроков</span><span aria-hidden="true">→</span></a>
+      <a class="menu-link" href="#docs" data-page="docs"><span>документы</span><span aria-hidden="true">→</span></a>
     </div>
 
-    <div class="panel danger-panel"><button id="resetBtn" class="btn-danger" type="button">СБРОСИТЬ ПРОГРЕСС</button></div>
+    <div class="panel danger-panel"><button id="resetBtn" class="btn-danger" type="button">сбросить прогресс</button></div>
   </section>
 
   <!-- ДОКУМЕНТЫ -->
   <section class="page" data-page="docs" id="docs">
-    <div class="section-head">
-      <div><span class="eyebrow">ПРАВИЛА</span><h2 class="section-title">Документы</h2></div>
+    <div class="sect-head">
+      <h2 class="sect-title big"><span>документы</span></h2>
     </div>
     <div class="panel doc-panel">
-      <h3>Политика конфиденциальности и Cookie</h3>
+      <h3>политика конфиденциальности и cookie</h3>
       <div class="doc-list">
-        <p><b>1.</b> Игра «DEEP · КАЗИНО ДРОП × САКУРА» работает в браузере и использует только технические данные для сохранения прогресса.</p>
-        <p><b>2.</b> В localStorage и cookie хранятся: баланс, режим, ставка, статистика, история, настройки, аватар, ник, device_id и согласие. Ключи: <code>DEEP_V2</code>, <code>KAZINO_COOKIE_CONSENT</code>.</p>
-        <p><b>3.</b> Для рейтинга в Supabase отправляются: ник, предустановленный аватар, баланс, уровень, лучший выигрыш и число игр. Секретные ключи в клиент не встраиваются.</p>
-        <p><b>4.</b> Сброс данных — кнопкой в профиле или очисткой хранилища браузера.</p>
+        <p><b>1.</b> игра «казино дроп × сакура» работает в браузере и использует только технические данные для сохранения прогресса.</p>
+        <p><b>2.</b> в localStorage и cookie хранятся: баланс, режим, ставка, статистика, история, настройки, аватар, ник, device_id и согласие. ключи: <code>kazino_drop_v2</code>, <code>kazino_cookie_consent</code>.</p>
+        <p><b>3.</b> для рейтинга в supabase отправляются: ник, предустановленный аватар, баланс, уровень, лучший выигрыш и число игр. секретные ключи в клиент не встраиваются.</p>
+        <p><b>4.</b> сброс данных — кнопкой в профиле или очисткой хранилища браузера.</p>
       </div>
     </div>
   </section>
 
 </main>
 
-<!-- НИЖНЕЕ МЕНЮ (ТЕЛЕФОН) -->
-<nav class="dock" aria-label="Главное меню">
-  <div class="dock-group">
-    <a class="dock-btn" href="#home" data-page="home" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.1 21.2 11l-1.3 1.6-1.4-1.2V20h-4.7v-5.5h-3.6V20H5.5v-8.6l-1.4 1.2L2.8 11z"/></svg></a>
-    <a class="dock-btn" href="#profile" data-page="profile" aria-label="Профиль" title="Профиль"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.6" r="4.4"/><path d="M3.4 21c0-4.8 3.6-7.4 8.6-7.4s8.6 2.6 8.6 7.4z"/></svg></a>
+<!-- НИЖНЯЯ ПАНЕЛЬ (ТЕЛЕФОН) -->
+<nav class="dock" aria-label="главное меню">
+  <div class="dock-pill">
+    <a class="dock-btn" href="#home" data-page="home" aria-label="главная"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.1 21.2 11l-1.3 1.6-1.4-1.2V20h-4.7v-5.5h-3.6V20H5.5v-8.6l-1.4 1.2L2.8 11z"/></svg></a>
+    <a class="dock-btn" href="#games" data-page="games" aria-label="игры"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="2.6" width="20" height="2.8" rx="1.4"/><rect x="3.4" y="7.2" width="4.8" height="12.2" rx="1.5"/><rect x="9.6" y="7.2" width="4.8" height="12.2" rx="1.5"/><rect x="15.8" y="7.2" width="4.8" height="12.2" rx="1.5"/></svg></a>
+    <a class="dock-btn" href="#rewards" data-page="rewards" aria-label="награды"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="7.2" width="18" height="4.4" rx="1.2"/><rect x="4.6" y="13" width="14.8" height="8.4" rx="1.4"/><rect x="10.9" y="7.2" width="2.2" height="14.2"/><path d="M11 7.2C9.3 3.8 5 3.9 5 6c0 1.6 3.2 1.2 6 1.2zm2 0c1.7-3.4 6-3.3 6-1.2 0 1.6-3.2 1.2-6 1.2z"/></svg></a>
   </div>
-  <button class="dock-btn dock-more" id="dockMore" type="button" aria-label="Ещё разделы" aria-expanded="false" aria-controls="dockMenu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="7.4" height="7.4" rx="2"/><rect x="13.1" y="3.5" width="7.4" height="7.4" rx="2"/><rect x="3.5" y="13.1" width="7.4" height="7.4" rx="2"/><rect x="13.1" y="13.1" width="7.4" height="7.4" rx="2"/></svg></button>
-</nav>
-
-<!-- МЕНЮ РАЗДЕЛОВ -->
-<nav class="dock-menu" id="dockMenu" aria-label="Все разделы">
-  <a href="#games" data-page="games"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="2.6" width="20" height="2.8" rx="1.4"/><rect x="3.4" y="7.2" width="4.8" height="12.2" rx="1.5"/><rect x="9.6" y="7.2" width="4.8" height="12.2" rx="1.5"/><rect x="15.8" y="7.2" width="4.8" height="12.2" rx="1.5"/></svg><span>Игры</span></a>
-  <a href="#rewards" data-page="rewards"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="7.2" width="18" height="4.4" rx="1.2"/><rect x="4.6" y="13" width="14.8" height="8.4" rx="1.4"/><rect x="10.9" y="7.2" width="2.2" height="14.2"/><path d="M11 7.2C9.3 3.8 5 3.9 5 6c0 1.6 3.2 1.2 6 1.2zm2 0c1.7-3.4 6-3.3 6-1.2 0 1.6-3.2 1.2-6 1.2z"/></svg><span>Награды</span></a>
-  <a href="#leaderboard" data-page="leaderboard"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 18.4h18.8V21H2.6z"/><path d="M3 16.2 4.5 6.3l5 4.1L12 4l2.5 6.4 5-4.1L21 16.2z"/></svg><span>Топ</span></a>
-  <a href="#stats" data-page="stats"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12.4" width="4.8" height="8.6" rx="1.3"/><rect x="9.6" y="4" width="4.8" height="17" rx="1.3"/><rect x="16.2" y="8.6" width="4.8" height="12.4" rx="1.3"/></svg><span>Статистика</span></a>
-  <a href="#wrapped" data-page="wrapped"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2.6l2.1 6.6 6.6 2.1-6.6 2.1L10 20l-2.1-6.6L1.3 11.3l6.6-2.1z"/><path d="M18.4 2.4l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1z"/></svg><span>Итоги</span></a>
-  <a href="#docs" data-page="docs"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 2.8h8.4L19 8.4V21.2H5zM8.2 11v1.7h7V11zm0 3.8v1.7h7v-1.7z"/></svg><span>Документы</span></a>
+  <div class="dock-pill">
+    <a class="dock-btn" href="#leaderboard" data-page="leaderboard" aria-label="топ игроков"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 18.4h18.8V21H2.6z"/><path d="M3 16.2 4.5 6.3l5 4.1L12 4l2.5 6.4 5-4.1L21 16.2z"/></svg></a>
+    <a class="dock-btn" href="#wrapped" data-page="wrapped" aria-label="итоги года"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2.6l2.1 6.6 6.6 2.1-6.6 2.1L10 20l-2.1-6.6L1.3 11.3l6.6-2.1z"/><path d="M18.4 2.4l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1z"/></svg></a>
+    <button class="dock-btn" id="dockSearch" type="button" aria-label="поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.4 4.4"/></svg></button>
+    <button class="dock-btn" id="dockMore" type="button" aria-label="меню" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
 </nav>
 
 <div class="island" id="island">
   <span class="island-ico" id="islandSym"></span>
-  <div><div class="island-title" id="islandTitle">ВЫИГРЫШ</div><div class="island-money" id="islandMoney">+0</div></div>
-  <button class="island-close" id="islandClose" type="button" aria-label="Закрыть">×</button>
+  <div><div class="island-title" id="islandTitle">выигрыш</div><div class="island-money" id="islandMoney">+0</div></div>
+  <button class="island-close" id="islandClose" type="button" aria-label="закрыть">×</button>
 </div>
 
 <div class="cookie" id="cookie">
-  <p><b>Cookie:</b> сохраняем баланс и настройки в браузере.</p>
-  <button class="cp-btn" id="cookiePolicy" type="button">Политика</button>
-  <button class="cp-btn ok" id="cookieOk" type="button">ОК</button>
+  <p><b>cookie:</b> сохраняем баланс и настройки в браузере.</p>
+  <button class="cp-btn" id="cookiePolicy" type="button">политика</button>
+  <button class="cp-btn ok" id="cookieOk" type="button">ок</button>
 </div>
 
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="script.js"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 
-const KEY='DEEP_V2', COOKIE_KEY='KAZINO_COOKIE_CONSENT';
+const KEY='KAZINO_DROP_V2', OLD_KEY='DEEP_V2', COOKIE_KEY='KAZINO_COOKIE_CONSENT';
 const JACKPOT_SEED=250000, MAX_BET=1e9;
 const _els=new Map();
 const $=id=>{let e=_els.get(id);if(e===undefined){e=document.getElementById(id);if(e)_els.set(id,e)}return e||null};
@@ -189,7 +189,9 @@ const defaultState={
 };
 function load(){
   try{
-    const raw=JSON.parse(localStorage.getItem(KEY)||'{}')||{};
+    let saved=localStorage.getItem(KEY);
+    if(!saved){ try{ const old=localStorage.getItem(OLD_KEY); if(old){ saved=old; localStorage.setItem(KEY,old); localStorage.removeItem(OLD_KEY); } }catch(e){} }
+    const raw=JSON.parse(saved||'{}')||{};
     const st={...defaultState,...raw,
       settings:{...defaultState.settings,...(raw.settings||{})},
       taskProgress:{...defaultState.taskProgress,...(raw.taskProgress||{})},
@@ -484,14 +486,14 @@ function sector(cx,cy,r1,r2,a0,a1){
 function buildWheel(){
   const el=$('rlWheel'); if(!el) return;
   const step=360/37, rO=110, rI=62, c=120;
-  let svg=`<svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="117" fill="#0c0e13" stroke="#f2c14e" stroke-width="3"/>`;
+  let svg=`<svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="117" fill="#0e1115" stroke="#2f7ff7" stroke-width="3"/>`;
   WHEEL.forEach((n,i)=>{
     const a0=i*step, a1=(i+1)*step, mid=(a0+a1)/2;
     const fill=n===0?'#1f9d5f':(RED.has(n)?'#c92a3c':'#181a20');
-    svg+=`<path d="${sector(c,c,rI,rO,a0,a1)}" fill="${fill}" stroke="#050a14" stroke-width="1.2"/>`;
+    svg+=`<path d="${sector(c,c,rI,rO,a0,a1)}" fill="${fill}" stroke="#0a0e13" stroke-width="1.2"/>`;
     svg+=`<text x="${c}" y="${c-rO+16}" transform="rotate(${mid} ${c} ${c})" text-anchor="middle" font-size="10" font-weight="700" fill="#fff4d6" font-family="Manrope,sans-serif">${n}</text>`;
   });
-  svg+=`<circle cx="120" cy="120" r="64" fill="#0c0e13" stroke="#f2c14e" stroke-width="3"/></svg>`;
+  svg+=`<circle cx="120" cy="120" r="64" fill="#0e1115" stroke="#2f7ff7" stroke-width="3"/></svg>`;
   el.innerHTML=svg;
   el.style.transform=`rotate(${rlAngle}deg)`;
 }
@@ -743,7 +745,7 @@ function renderWrapped(){
   const topHtml=top.length?top.map((x,i)=>`<div class="strip" style="margin-top:8px"><div style="display:flex;align-items:center;gap:8px"><span class="h-dot h-w">${i+1}</span>${x.arr.map(id=>`<span class="reel-icon" style="width:22px;height:22px">${(SYM[id]||SYM.coin).svg}</span>`).join('')}</div><b>+${fmt(x.amount)}</b></div>`).join(''):'<div class="note" style="padding:6px 0">Лучшие спины появятся после выигрышей.</div>';
   $('wrappedContent').innerHTML=`
   <div class="wr-hero"><span class="wr-badge">ИТОГИ ГОДА</span><div class="wr-big">${fmt(tg)}</div><div style="font-family:var(--fm);font-size:14px">СПИНОВ И РАУНДОВ ЗА ВСЁ ВРЕМЯ</div><div class="note" style="margin-top:8px">ДНЕЙ В ИГРЕ: ${fmt(days)} · УРОВЕНЬ ${s.level} · ${playerTitle()}</div></div>
-  <div class="wr-card wide" style="margin-bottom:12px"><div class="wr-lbl">ВИНРЕЙТ И АРХЕТИП</div><div class="wr-ring-wrap"><svg class="wr-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="#262a33" stroke-width="11"/><circle cx="60" cy="60" r="46" fill="none" stroke="#f2c14e" stroke-width="11" stroke-linecap="round" stroke-dasharray="${Math.round(289*wr/100)} 290" transform="rotate(-90 60 60)"/><text x="60" y="67" text-anchor="middle" font-size="22" font-weight="800" fill="#ffffff" font-family="Manrope,sans-serif">${wr}%</text></svg><div style="flex:1;min-width:0"><div class="wr-lbl">ТВОЙ АРХЕТИП</div><div class="wr-val">${arch}</div><div class="note" style="font-size:15px;margin-top:4px">${archDesc}</div><div class="note" style="font-size:14px;margin-top:4px">ПОБЕД: ${fmt(wins)} · ПОРАЖЕНИЙ: ${fmt(losses)}</div></div></div></div>
+  <div class="wr-card wide" style="margin-bottom:12px"><div class="wr-lbl">ВИНРЕЙТ И АРХЕТИП</div><div class="wr-ring-wrap"><svg class="wr-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="#262d37" stroke-width="11"/><circle cx="60" cy="60" r="46" fill="none" stroke="#2f7ff7" stroke-width="11" stroke-linecap="round" stroke-dasharray="${Math.round(289*wr/100)} 290" transform="rotate(-90 60 60)"/><text x="60" y="67" text-anchor="middle" font-size="22" font-weight="800" fill="#ffffff" font-family="Manrope,sans-serif">${wr}%</text></svg><div style="flex:1;min-width:0"><div class="wr-lbl">ТВОЙ АРХЕТИП</div><div class="wr-val">${arch}</div><div class="note" style="font-size:15px;margin-top:4px">${archDesc}</div><div class="note" style="font-size:14px;margin-top:4px">ПОБЕД: ${fmt(wins)} · ПОРАЖЕНИЙ: ${fmt(losses)}</div></div></div></div>
   <div class="wr-grid">
     <div class="wr-card"><div class="wr-lbl">ПРОФИТ</div><div class="wr-val">${profit>=0?'+':''}${fmt(profit)}${COIN}</div><div class="wr-sub">ROI: ${roi>=0?'+':''}${roi}%</div></div>
     <div class="wr-card"><div class="wr-lbl">ЛУЧШИЙ ВЫИГРЫШ</div><div class="wr-val">${fmt(s.best)}${COIN}</div><div class="wr-sub">${s.lastTier?tierText(s.lastTier):'—'}</div></div>
@@ -813,15 +815,15 @@ function drawCharts(){
     s.history.forEach(x=>{if(x.amount>0)wins++;else if(x.amount<0)losses++});
     const total=wins+losses, cx=w/2, cy=h/2;
     if(!total){
-      c.beginPath();c.arc(cx,cy,r,0,6.283);c.strokeStyle='#262a33';c.lineWidth=6;c.stroke();
-      c.fillStyle='#98917f';c.font='700 11px Manrope,sans-serif';c.textAlign='center';c.fillText('НЕТ ДАННЫХ',cx,cy+4);
+      c.beginPath();c.arc(cx,cy,r,0,6.283);c.strokeStyle='#262d37';c.lineWidth=6;c.stroke();
+      c.fillStyle='#7d8894';c.font='700 11px Manrope,sans-serif';c.textAlign='center';c.fillText('нет данных',cx,cy+4);
     } else {
       const wa=wins/total*6.283;
       c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+wa);c.closePath();c.fillStyle='#2fbf8a';c.fill();
       c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,r,-Math.PI/2+wa,-Math.PI/2+6.283);c.closePath();c.fillStyle='#ff5f6d';c.fill();
-      c.beginPath();c.arc(cx,cy,r*.55,0,6.283);c.fillStyle='#0e1016';c.fill();
+      c.beginPath();c.arc(cx,cy,r*.55,0,6.283);c.fillStyle='#181d24';c.fill();
       c.fillStyle='#ffffff';c.font='800 20px Manrope,sans-serif';c.textAlign='center';c.fillText(Math.round(wins/total*100)+'%',cx,cy+2);
-      c.fillStyle='#98917f';c.font='700 10px Manrope,sans-serif';c.fillText('ПОБЕД',cx,cy+16);
+      c.fillStyle='#7d8894';c.font='700 10px Manrope,sans-serif';c.fillText('побед',cx,cy+16);
     }
   }
   if(line){
@@ -830,14 +832,14 @@ function drawCharts(){
     const c=line.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,w,h);
     const arr=s.balanceHistory||[];
     if(arr.length<2){
-      c.fillStyle='#98917f';c.font='700 12px Manrope,sans-serif';c.textAlign='center';c.fillText('СДЕЛАЙ ПАРУ СТАВОК',w/2,h/2+4);
+      c.fillStyle='#7d8894';c.font='700 12px Manrope,sans-serif';c.textAlign='center';c.fillText('сделай пару ставок',w/2,h/2+4);
     } else {
       const min=Math.min(...arr), max=Math.max(...arr), range=Math.max(1,max-min), pad=8;
       c.beginPath();
       arr.forEach((v,i)=>{const x=pad+(w-pad*2)*(i/(arr.length-1)), y=h-pad-(v-min)/range*(h-pad*2);i?c.lineTo(x,y):c.moveTo(x,y)});
-      c.strokeStyle='#f2c14e'; c.lineWidth=2.5; c.lineJoin='round'; c.lineCap='round'; c.stroke();
+      c.strokeStyle='#2f7ff7'; c.lineWidth=2.5; c.lineJoin='round'; c.lineCap='round'; c.stroke();
       const lx=w-pad, ly=h-pad-(arr[arr.length-1]-min)/range*(h-pad*2);
-      c.beginPath(); c.arc(lx,ly,4,0,6.283); c.fillStyle='#ffe2a0'; c.fill();
+      c.beginPath(); c.arc(lx,ly,4,0,6.283); c.fillStyle='#8ab6ff'; c.fill();
     }
   }
 }
@@ -885,14 +887,38 @@ function renderTop(){
 }
 
 /* ================= GAMES GRID & STAGE ================= */
+const GAME_TAG={slot:'TOP',blackjack:'LIVE',roulette:'LIVE',mines:'×100',crash:'HOT',dice:'NEW'};
+const GAME_CAT={slot:'slots',blackjack:'live',roulette:'live',mines:'instant',crash:'crash',dice:'instant'};
+const GAME_ONLINE={slot:429,blackjack:312,roulette:198,mines:516,crash:642,dice:287};
+let activeCat='all', searchQ='';
+function setCat(cat){
+  activeCat=cat||'all';
+  document.querySelectorAll('.cat-chip,.side-cat').forEach(c=>c.classList.toggle('active',(c.dataset.cat||'all')===activeCat));
+  buildGamesGrid();
+}
 function buildGamesGrid(){
-  const html=GAMES.map(g=>`<button class="game-card${s.activeGame===g.id?' active':''}" data-game="${g.id}">
-    <span class="gc-ico">${g.icon}</span>
-    <b>${g.name}</b>
-    <span>${g.desc}</span>
-  </button>`).join('');
+  const q=searchQ; let shown=0;
+  const html=GAMES.map(g=>{
+    const hide=(activeCat!=='all'&&GAME_CAT[g.id]!==activeCat)||(q&&!((g.name+' '+g.desc+' '+GAME_NAMES[g.id]).toLowerCase().includes(q)));
+    if(!hide) shown++;
+    return `<button class="game-card g-${g.id}${s.activeGame===g.id?' active':''}${hide?' cat-hide':''}" data-game="${g.id}" data-cat="${GAME_CAT[g.id]}" aria-label="${g.name}">
+    <span class="gc-art"><span class="gc-badge">${GAME_TAG[g.id]||'NEW'}</span><span class="gc-ico">${g.icon}</span><span class="gc-name">${g.name}</span><span class="gc-orig">казино дроп originals</span><span class="gc-play">играть ▶</span></span>
+    <span class="gc-meta"><i class="gc-dot"></i><b>${fmt(GAME_ONLINE[g.id]||0)}</b> в игре</span>
+  </button>`}).join('')+(shown?'':'<div class="games-empty">ничего не найдено — попробуй другое название</div>');
   const grid=$('gamesGrid'); if(grid) grid.innerHTML=html;
   const hg=$('homeGamesGrid'); if(hg) hg.innerHTML=html;
+}
+function applySearch(raw){
+  const q=String(raw||'').trim().toLowerCase();
+  searchQ=q;
+  if(q){ if(currentPage!=='games') showPage('games'); showGamesList(); }
+  buildGamesGrid();
+}
+function focusSearch(){
+  const si=$('searchInput'); if(!si) return;
+  if(currentPage!=='home'&&currentPage!=='games') showPage('home');
+  window.scrollTo({top:0,left:0,behavior:'auto'});
+  setTimeout(()=>{ try{ si.focus({preventScroll:true}); si.select(); }catch(e){ si.focus(); } },40);
 }
 function buildSubModes(){
   const w=$('subModes'); if(!w) return;
@@ -934,18 +960,52 @@ function showGamesList(){
 /* ================= PAGES (ВКЛАДКИ) ================= */
 const PAGES=['home','games','stats','leaderboard','rewards','wrapped','profile','docs'];
 let currentPage='';
-function closeDockMenu(){
-  const m=$('dockMenu'), b=$('dockMore');
-  if(m) m.classList.remove('open');
+function openDrawer(){
+  const d=$('sideDrawer'), v=$('drawerVeil'), b=$('dockMore');
+  if(!d) return;
+  d.classList.add('open'); if(v) v.classList.add('open');
+  if(b){ b.classList.add('open'); b.setAttribute('aria-expanded','true'); }
+}
+function closeDrawer(){
+  const d=$('sideDrawer'), v=$('drawerVeil'), b=$('dockMore');
+  if(d) d.classList.remove('open'); if(v) v.classList.remove('open');
   if(b){ b.classList.remove('open'); b.setAttribute('aria-expanded','false'); }
+}
+function toggleDrawer(){
+  const d=$('sideDrawer'); if(!d) return;
+  if(d.classList.contains('open')) closeDrawer(); else openDrawer();
+}
+/* плавный индикатор активной вкладки в шапке + анимация иконок */
+let popT;
+function moveNavInd(){
+  const nav=document.querySelector('.top-nav'); if(!nav) return;
+  const ind=nav.querySelector('.nav-ind'); if(!ind) return;
+  const a=nav.querySelector('a.active');
+  if(!a||!a.offsetParent){ ind.classList.remove('on'); return; }
+  const nr=nav.getBoundingClientRect(), ar=a.getBoundingClientRect();
+  if(!nr.width||!ar.width) return;
+  const w=Math.max(14,Math.round(ar.width-20));
+  ind.style.width=w+'px';
+  ind.style.transform='translateX('+Math.round(ar.left-nr.left+(ar.width-w)/2)+'px)';
+  ind.classList.add('on');
+}
+function popNav(page){
+  document.querySelectorAll('.rail-btn[data-page],.dock-btn,.side-link[data-page]').forEach(el=>{
+    el.classList.remove('pop');
+    const hit=el.dataset.page===page||(el.id==='dockMore'&&!['home','games','rewards','leaderboard','wrapped'].includes(page));
+    if(hit){ void el.offsetWidth; el.classList.add('pop'); }
+  });
+  clearTimeout(popT);
+  popT=setTimeout(()=>{ document.querySelectorAll('.pop').forEach(el=>el.classList.remove('pop')); },700);
 }
 function showPage(id, opts={}){
   if(!PAGES.includes(id)) id='home';
   currentPage=id;
-  closeDockMenu();
-  if($('dockMore')) $('dockMore').classList.toggle('more-active', id!=='home' && id!=='profile');
+  closeDrawer();
+  if($('dockMore')) $('dockMore').classList.toggle('more-active', !['home','games','rewards','leaderboard','wrapped'].includes(id));
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.dataset.page===id));
   document.querySelectorAll('a[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===id));
+  popNav(id); moveNavInd();
   if(opts.push!==false){
     const h='#'+id;
     if(location.hash!==h) history.pushState({page:id},'','#'+id);
@@ -1026,6 +1086,13 @@ function init(){
     if(page==='games') showGamesList();
   });
   window.addEventListener('popstate',()=>{ showPage((location.hash||'#home').slice(1),{push:false}); });
+  document.addEventListener('click',e=>{
+    const chip=e.target.closest('.cat-chip');
+    if(chip){ setCat(chip.dataset.cat); return; }
+    const sc=e.target.closest('.side-cat'); if(!sc) return;
+    setCat(sc.dataset.cat);
+    showPage('games'); showGamesList(); closeDrawer();
+  });
 
   if($('miniProfile')) $('miniProfile').onclick=()=>showPage('profile');
   if($('topBalBtn')) $('topBalBtn').onclick=()=>showPage('profile');
@@ -1034,12 +1101,12 @@ function init(){
   if($('homeClaimBonus')) $('homeClaimBonus').onclick=claimBonus;
   if($('homeTopBtn')) $('homeTopBtn').onclick=()=>showPage('leaderboard');
   if($('homeWrappedBtn')) $('homeWrappedBtn').onclick=()=>showPage('wrapped');
-  const dm=$('dockMore'), dmn=$('dockMenu');
-  if(dm&&dmn){
-    dm.onclick=e=>{ e.stopPropagation(); const open=dmn.classList.toggle('open'); dm.classList.toggle('open',open); dm.setAttribute('aria-expanded',open?'true':'false'); };
-    document.addEventListener('click',e=>{ if(!e.target.closest('#dockMenu') && !e.target.closest('#dockMore')) closeDockMenu(); });
-    document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDockMenu(); });
-  }
+  const dm=$('dockMore');
+  if(dm) dm.onclick=e=>{ e.stopPropagation(); toggleDrawer(); };
+  ['railMenu','hdrMenu'].forEach(id=>{ const b=$(id); if(b) b.onclick=e=>{ e.stopPropagation(); toggleDrawer(); }; });
+  if($('drawerClose')) $('drawerClose').onclick=closeDrawer;
+  if($('drawerVeil')) $('drawerVeil').onclick=closeDrawer;
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); });
 
   $('gamesGrid').onclick=e=>{
     const card=e.target.closest('.game-card'); if(!card) return;
@@ -1048,6 +1115,21 @@ function init(){
   const hg=$('homeGamesGrid');
   if(hg) hg.onclick=e=>{ const card=e.target.closest('.game-card'); if(!card) return; showPage('games'); openGame(card.dataset.game, true); };
   $('closeGameBtn').onclick=()=>{ showGamesList(); };
+
+  /* поиск по играм */
+  if($('hdrSearch')) $('hdrSearch').onclick=focusSearch;
+  if($('dockSearch')) $('dockSearch').onclick=focusSearch;
+  if($('walletBtn')) $('walletBtn').onclick=()=>showPage('rewards');
+  const siEl=$('searchInput');
+  if(siEl){
+    let sT;
+    siEl.addEventListener('input',()=>{ clearTimeout(sT); sT=setTimeout(()=>applySearch(siEl.value),110); });
+    siEl.addEventListener('keydown',e=>{ if(e.key==='Escape'){ siEl.value=''; applySearch(''); siEl.blur(); } });
+  }
+  document.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&['k','K','л','Л'].includes(e.key)){ e.preventDefault(); focusSearch(); } });
+  /* стрелки карусели игр + сворачивание категорий на панели */
+  if($('railChev')) $('railChev').onclick=()=>{ const rc=$('railCats'); if(rc) rc.classList.toggle('collapsed'); };
+  if(hg){ const step=()=>Math.max(210,hg.clientWidth*.6); if($('homePrev')) $('homePrev').onclick=()=>hg.scrollBy({left:-step(),behavior:'smooth'}); if($('homeNext')) $('homeNext').onclick=()=>hg.scrollBy({left:step(),behavior:'smooth'}); }
 
   if($('spinBtn')) $('spinBtn').onclick=spin; if($('lever')) $('lever').onclick=spin;
   $('maxBet').onclick=()=>{const v=Math.max(100,Math.floor(s.balance/100)*100);$('bet').value=v;toast('Ставка: '+fmt(v))};
@@ -1100,14 +1182,29 @@ function init(){
   if($('resetBtn')) $('resetBtn').onclick=()=>{if(confirm('Сбросить весь прогресс?')){try{localStorage.removeItem(KEY)}catch(e){};location.reload()}};
   $('wrShare').onclick=()=>{
     const tg=totalGames(), profit=s.totalWon-s.totalBet;
-    const txt=`Мои итоги в DEEP: ${fmt(tg)} игр, профит ${profit>=0?'+':''}${fmt(profit)}, лучший выигрыш ${fmt(s.best)}!`;
+    const txt=`Мои итоги в Казино Дроп: ${fmt(tg)} игр, профит ${profit>=0?'+':''}${fmt(profit)}, лучший выигрыш ${fmt(s.best)}!`;
     if(navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(()=>toast('Итоги скопированы')).catch(()=>toast('Готово'));
     else toast('Готово');
   };
   $('islandClose').onclick=()=>$('island').classList.remove('show');
   $('lbRefresh').onclick=()=>fetchTop(true);
   let rsz=0;
-  window.addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{ if(near('stats')) drawCharts(); },150)},{passive:true});
+  window.addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{ if(near('stats')) drawCharts(); moveNavInd(); },150)},{passive:true});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(moveNavInd).catch(()=>{});
+  /* волна нажатия (как в Material) */
+  document.addEventListener('pointerdown',e=>{
+    const t=e.target.closest('.btn-gold,.btn-ghost,.px-btn,.btn-danger,.rl-bet,.submode,.game-card,.cp-btn,.cell-link,.menu-link,.link-more,.rail-btn,.icon-btn,.cat-chip,.round-btn');
+    if(!t||t.disabled) return;
+    const r=t.getBoundingClientRect(); if(!r.width||!r.height) return;
+    const d=Math.max(r.width,r.height)*2.2;
+    const sp=document.createElement('span'); sp.className='ripple';
+    sp.style.width=sp.style.height=d+'px';
+    sp.style.left=((e.clientX>0?e.clientX:r.left+r.width/2)-r.left)+'px';
+    sp.style.top=((e.clientY>0?e.clientY:r.top+r.height/2)-r.top)+'px';
+    t.appendChild(sp);
+    sp.addEventListener('animationend',()=>sp.remove(),{once:true});
+    setTimeout(()=>{ if(sp.parentNode) sp.remove(); },800);
+  },{passive:true});
   const nick=$('nickInput');
   if(nick) nick.addEventListener('keydown',e=>{ if(e.key==='Enter'&&$('saveNick')) $('saveNick').click(); });
 }
@@ -1144,7 +1241,7 @@ function initSnow(){
       f.y+=f.s*dt; f.d+=dt*.8; f.x+=Math.sin(f.d)*8*dt;
       if(f.y>H+6){ f.y=-6; f.x=Math.random()*W; }
       if(f.x<-6) f.x=W+6; else if(f.x>W+6) f.x=-6;
-      ctx.globalAlpha=f.o; ctx.fillRect(f.x-f.r,f.y-f.r,f.r*2,f.r*2);
+      ctx.globalAlpha=f.o; ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.2832); ctx.fill();
     }
     ctx.globalAlpha=1;
   }
