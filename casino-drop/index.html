@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e1115">
-<title>казино дроп × сакура</title>
+<title>казино дроп</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=28">
 </head>
 <body>
 
@@ -57,12 +57,18 @@
     </div>
     <div class="hdr-icons">
       <button class="icon-btn hdr-search" id="hdrSearch" type="button" aria-label="поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.4 4.4"/></svg></button>
-      <a class="icon-btn hdr-bell" id="hdrBell" href="#rewards" data-page="rewards" aria-label="награды"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6a6 6 0 0 0-6 6v3.6l-1.7 3.1a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 11.2V8.6a6 6 0 0 0-6-6z"/><path d="M9.6 19.2a2.6 2.6 0 0 0 4.8 0z"/></svg></a>
+      <button class="icon-btn hdr-bell" id="hdrBell" type="button" aria-label="уведомления" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6a6 6 0 0 0-6 6v3.6l-1.7 3.1a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 11.2V8.6a6 6 0 0 0-6-6z"/><path d="M9.6 19.2a2.6 2.6 0 0 0 4.8 0z"/></svg><span class="notif-badge" id="hdrBellBadge">0</span></button>
       <button class="icon-btn ava-btn" id="miniProfile" type="button" aria-label="профиль"><span id="miniAva"></span></button>
       <button class="icon-btn hdr-menu" id="hdrMenu" type="button" aria-label="меню"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.4 4.6h15.2A1.8 1.8 0 0 1 21.4 6.4v11.2a1.8 1.8 0 0 1-1.8 1.8H4.4a1.8 1.8 0 0 1-1.8-1.8V6.4a1.8 1.8 0 0 1 1.8-1.8zm11.4 1.8v11.2h3.8V6.4z"/></svg></button>
     </div>
   </div>
 </header>
+
+<!-- УВЕДОМЛЕНИЯ -->
+<div class="notif-panel" id="notifPanel" role="dialog" aria-label="уведомления">
+  <div class="notif-head"><span class="drawer-title">уведомления</span><button class="notif-clear" id="notifRead" type="button">очистить</button></div>
+  <div class="notif-list" id="notifList"></div>
+</div>
 
 <!-- ВЫДВИЖНОЕ МЕНЮ -->
 <div class="drawer-veil" id="drawerVeil" aria-hidden="true"></div>
@@ -174,7 +180,7 @@
         <span class="ticker-label"><i class="tk-dot"></i>live</span>
         <div class="ticker-view">
           <div class="ticker-track">
-            <span class="tk-item"><b>сакура_88</b><span>барабаны</span><em>+12 400</em></span>
+            <span class="tk-item"><b>снегирь_88</b><span>барабаны</span><em>+12 400</em></span>
             <span class="tk-item"><b>ночной_драйв</b><span>рулетка</span><em>+38 000</em></span>
             <span class="tk-item"><b>вишня_777</b><span>барабаны</span><em>+74 500</em></span>
             <span class="tk-item"><b>ледяной_джек</b><span>обвал</span><em>+21 300</em></span>
@@ -182,7 +188,7 @@
             <span class="tk-item"><b>снежный_барс</b><span>мины</span><em>+16 800</em></span>
             <span class="tk-item"><b>player_212</b><span>кости</span><em>+5 000</em></span>
             <span class="tk-item"><b>мисс_удача</b><span>барабаны</span><em>+120 000</em></span>
-            <span class="tk-item"><b>сакура_88</b><span>барабаны</span><em>+12 400</em></span>
+            <span class="tk-item"><b>снегирь_88</b><span>барабаны</span><em>+12 400</em></span>
             <span class="tk-item"><b>ночной_драйв</b><span>рулетка</span><em>+38 000</em></span>
             <span class="tk-item"><b>вишня_777</b><span>барабаны</span><em>+74 500</em></span>
             <span class="tk-item"><b>ледяной_джек</b><span>обвал</span><em>+21 300</em></span>
@@ -237,6 +243,7 @@
   <div class="page" data-page="games" id="games">
 
     <section class="section" id="gamesList">
+      <div class="page-banner"><img src="banner-games.jpg" alt="" width="1100" height="472" loading="lazy" decoding="async"><div class="pb-body"><span class="pb-title">все игры</span><span class="pb-sub">6 игр дроп · слоты, live, краш и мгновенные</span></div></div>
       <div class="sect-head">
         <h2 class="sect-title big"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c2.6 2.8 4.6 5 4.6 8a4.6 4.6 0 0 1-9.2 0c0-1.6.6-2.9 1.6-4.3.3 1.3 1 2 1.9 2.4-.2-2.2.4-4.3 1.1-6.1z"/><path d="M5.6 18.6h12.8a1 1 0 0 1 0 2H5.6a1 1 0 0 1 0-2z"/></svg><span>все игры</span></h2>
         <span class="section-hint">выбери игру — она откроется отдельно</span>
@@ -422,6 +429,7 @@
 
   <!-- СТАТИСТИКА -->
   <section class="page" data-page="stats" id="stats">
+    <div class="page-banner"><img src="banner-stats.jpg" alt="" width="1100" height="472" loading="lazy" decoding="async"><div class="pb-body"><span class="pb-title">статистика</span><span class="pb-sub">победы, профит и баланс за сессию</span></div></div>
     <div class="sect-head">
       <h2 class="sect-title big"><span>статистика</span></h2>
     </div>
@@ -460,6 +468,7 @@
 
   <!-- ТОП ИГРОКОВ -->
   <section class="page" data-page="leaderboard" id="leaderboard">
+    <div class="page-banner"><img src="banner-top.jpg" alt="" width="1100" height="472" loading="lazy" decoding="async"><div class="pb-body"><span class="pb-title">топ игроков</span><span class="pb-sub">ледяной пьедестал · лучшие балансы</span></div></div>
     <div class="sect-head">
       <h2 class="sect-title big"><span>топ игроков</span></h2>
       <button class="btn-ghost sm" id="lbRefresh" type="button">обновить</button>
@@ -472,6 +481,7 @@
 
   <!-- НАГРАДЫ -->
   <section class="page" data-page="rewards" id="rewards">
+    <div class="page-banner"><img src="banner-rewards.jpg" alt="" width="1100" height="472" loading="lazy" decoding="async"><div class="pb-body"><span class="pb-title">награды</span><span class="pb-sub">бонус дня и зимние задания</span></div></div>
     <div class="sect-head">
       <h2 class="sect-title big"><span>награды</span></h2>
     </div>
@@ -484,8 +494,8 @@
       <button class="btn-gold wide" id="claimBonus" type="button">забрать бонус</button>
     </div>
     <div class="task-block">
-      <div class="block-title">задания сакуры</div>
-      <div id="sakuraTasksWrap"></div>
+      <div class="block-title">зимние задания</div>
+      <div id="winterTasksWrap"></div>
     </div>
     <div class="task-block">
       <div class="block-title">бесконечные задания</div>
@@ -495,6 +505,7 @@
 
   <!-- ИТОГИ ГОДА -->
   <section class="page" data-page="wrapped" id="wrapped">
+    <div class="page-banner"><img src="banner-wrapped.jpg" alt="" width="1100" height="472" loading="lazy" decoding="async"><div class="pb-body"><span class="pb-title">итоги года</span><span class="pb-sub">твой личный отчёт за всё время</span></div></div>
     <div class="sect-head">
       <h2 class="sect-title big"><span>итоги года</span></h2>
     </div>
@@ -504,6 +515,7 @@
 
   <!-- ПРОФИЛЬ -->
   <section class="page" data-page="profile" id="profile">
+    <div class="page-banner"><img src="banner-profile.jpg" alt="" width="1100" height="472" loading="lazy" decoding="async"><div class="pb-body"><span class="pb-title">профиль</span><span class="pb-sub">ник, аватар и настройки</span></div></div>
     <div class="sect-head">
       <h2 class="sect-title big"><span>профиль</span></h2>
     </div>
@@ -559,13 +571,14 @@
 
   <!-- ДОКУМЕНТЫ -->
   <section class="page" data-page="docs" id="docs">
+    <div class="page-banner"><img src="banner-docs.jpg" alt="" width="1100" height="472" loading="lazy" decoding="async"><div class="pb-body"><span class="pb-title">документы</span><span class="pb-sub">политика конфиденциальности и cookie</span></div></div>
     <div class="sect-head">
       <h2 class="sect-title big"><span>документы</span></h2>
     </div>
     <div class="panel doc-panel">
       <h3>политика конфиденциальности и cookie</h3>
       <div class="doc-list">
-        <p><b>1.</b> игра «казино дроп × сакура» работает в браузере и использует только технические данные для сохранения прогресса.</p>
+        <p><b>1.</b> игра «казино дроп» работает в браузере и использует только технические данные для сохранения прогресса.</p>
         <p><b>2.</b> в localStorage и cookie хранятся: баланс, режим, ставка, статистика, история, настройки, аватар, ник, device_id и согласие. ключи: <code>kazino_drop_v2</code>, <code>kazino_cookie_consent</code>.</p>
         <p><b>3.</b> для рейтинга в supabase отправляются: ник, предустановленный аватар, баланс, уровень, лучший выигрыш и число игр. секретные ключи в клиент не встраиваются.</p>
         <p><b>4.</b> сброс данных — кнопкой в профиле или очисткой хранилища браузера.</p>

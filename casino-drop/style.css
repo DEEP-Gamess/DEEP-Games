@@ -121,6 +121,19 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
 .rail-bottom{margin-top:auto}
 .rail-btn.pop svg{animation:iconPop .5s var(--ease-pop)}
 
+/* ---------- баннеры страниц ---------- */
+.page-banner{position:relative;height:clamp(120px,17vw,190px);margin-bottom:16px;border-radius:18px;overflow:hidden;border:1px solid var(--line-2);background:#141920}
+.page-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.page-banner::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,17,21,.92) 0%,rgba(14,17,21,.58) 48%,rgba(14,17,21,.08) 100%)}
+.pb-body{position:absolute;left:22px;right:22px;bottom:16px;z-index:1;display:flex;flex-direction:column;gap:3px}
+.pb-title{font-size:clamp(20px,3vw,30px);font-weight:800;letter-spacing:-.01em;line-height:1.1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.pb-sub{font-size:12.5px;font-weight:700;color:var(--soft)}
+@media (max-width:600px){
+  .page-banner{height:116px;border-radius:14px;margin-bottom:12px}
+  .pb-body{left:14px;right:14px;bottom:11px}
+  .pb-sub{font-size:11px}
+}
+
 /* ---------- шапка ---------- */
 .app-header{margin-left:var(--rail);padding:calc(16px + env(safe-area-inset-top)) 28px 0}
 .header-row{
@@ -158,6 +171,28 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
 .icon-btn:hover{background:var(--surface);color:#fff}
 .icon-btn svg{width:22px;height:22px}
 .icon-btn.active{color:#fff;background:var(--surface-3)}
+.notif-badge{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-weight:800;line-height:1;display:none;place-items:center;pointer-events:none}
+.notif-badge.show{display:grid}
+/* ---------- панель уведомлений ---------- */
+.notif-panel{
+  position:fixed;top:calc(82px + env(safe-area-inset-top));right:28px;z-index:90;
+  width:min(340px,calc(100vw - 24px));max-height:min(460px,70vh);
+  display:flex;flex-direction:column;background:#141920;border:1px solid var(--line-2);border-radius:18px;
+  box-shadow:0 24px 60px -20px #000;transform:translateY(-8px) scale(.98);opacity:0;visibility:hidden;
+  transition:opacity .18s,transform .22s var(--ease-out),visibility .22s;
+}
+.notif-panel.open{opacity:1;visibility:visible;transform:none}
+.notif-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.notif-clear{border:0;background:none;color:var(--blue-2);font:inherit;font-size:12px;font-weight:800;cursor:pointer;padding:5px 8px;border-radius:8px;transition:background .15s}
+.notif-clear:hover{background:var(--surface-3)}
+.notif-list{overflow-y:auto;overscroll-behavior:contain;padding:8px;display:flex;flex-direction:column;gap:6px}
+.notif-row{display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:12px;background:var(--surface)}
+.notif-row.unread{background:var(--blue-soft)}
+.notif-ico{width:30px;height:30px;flex:none;border-radius:10px;background:var(--surface-3);display:grid;place-items:center;font-size:15px}
+.notif-ico .coin{width:14px;height:14px;margin:0}
+.notif-text{min-width:0;font-size:13px;font-weight:600;line-height:1.35;color:#e9eef5;word-break:break-word}
+.notif-text small{display:block;margin-top:2px;font-size:11px;font-weight:600;color:var(--muted)}
+.notif-empty{padding:26px 12px;text-align:center;font-size:13px;color:var(--muted)}
 .ava-btn span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--surface-3)}
 .ava-btn svg{width:18px;height:18px;color:var(--soft)}
 .ava-btn img{width:100%;height:100%;object-fit:cover}
@@ -889,6 +924,12 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
   .wallet-btn{width:36px;height:36px}
   .icon-btn{width:32px;height:32px}
   .hdr-icons .hdr-bell{display:none}
+}
+@media (max-width:1024px){
+  .notif-panel{right:16px;top:calc(74px + env(safe-area-inset-top))}
+}
+@media (max-width:480px){
+  .notif-panel{right:10px;left:10px;width:auto;top:calc(68px + env(safe-area-inset-top))}
 }
 @media (max-height:760px) and (min-width:1025px){
   .rail{gap:6px;padding-top:12px;padding-bottom:12px}

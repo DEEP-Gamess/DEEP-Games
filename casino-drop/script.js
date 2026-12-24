@@ -2,7 +2,7 @@
 'use strict';
 
 const KEY='KAZINO_DROP_V2', OLD_KEY='DEEP_V2', COOKIE_KEY='KAZINO_COOKIE_CONSENT';
-const JACKPOT_SEED=250000, MAX_BET=1e9;
+const JACKPOT_SEED=250000, MAX_BET=500000, MAX_WIN=5000000, JACKPOT_MAX=5000000;
 const _els=new Map();
 const $=id=>{let e=_els.get(id);if(e===undefined){e=document.getElementById(id);if(e)_els.set(id,e)}return e||null};
 const near=()=>true;
@@ -124,35 +124,22 @@ const SYM={
   bolt:{name:'Молния',svg:EM('26a1','⚡')},
   star:{name:'Звезда',svg:EM('2b50','⭐')},
   heart:{name:'Сердце',svg:EM('2764','❤️')},
-  flame:{name:'Пламя',svg:EM('1f525','🔥')},
-  sakura:{name:'Сакура',svg:EM('1f338','🌸')},
-  petal:{name:'Лепесток',svg:EM('1f33a','🌺')},
-  torii:{name:'Тории',svg:EM('26e9','⛩')},
-  lantern:{name:'Фонарь',svg:EM('1f3ee','🏮')}
-};
-const TASK_SVG={
-  tg:I(`<path fill-rule="evenodd" d="M21.6 2.4 2.2 10.8l6.1 2.3L10.6 19l3.2-4.1 5.4 3.2zM10 12.4l8.4-6.6-6.7 7.2z"/>`),
-  max:I(`<path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-4.6 3.6V17H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>`),
-  sakura:SYM.sakura.svg,
-  trophy:I(`<path d="M6.4 3h11.2v6.4a5.6 5.6 0 0 1-11.2 0z"/><path d="M6.4 4.6H3.2v2.2a3.6 3.6 0 0 0 3.6 3.6zM17.6 4.6h3.2v2.2a3.6 3.6 0 0 1-3.6 3.6z"/><rect x="10.8" y="14.4" width="2.4" height="3.4"/><rect x="7.2" y="18" width="9.6" height="2.6" rx="1"/>`),
-  diamond:SYM.diamond.svg
+  flame:{name:'Пламя',svg:EM('1f525','🔥')}
 };
 const AVATARS={
   user:I(`<circle cx="12" cy="7.6" r="4.4"/><path d="M3.4 21c0-4.8 3.6-7.4 8.6-7.4s8.6 2.6 8.6 7.4z"/>`),
   crown:SYM.crown.svg, diamond:SYM.diamond.svg, clover:SYM.clover.svg, coin:SYM.coin.svg,
   seven:SYM.seven.svg, bell:SYM.bell.svg, cherry:SYM.cherry.svg, lemon:SYM.lemon.svg,
-  bolt:SYM.bolt.svg, star:SYM.star.svg, heart:SYM.heart.svg, flame:SYM.flame.svg,
-  sakura:SYM.sakura.svg, petal:SYM.petal.svg, torii:SYM.torii.svg, lantern:SYM.lantern.svg
+  bolt:SYM.bolt.svg, star:SYM.star.svg, heart:SYM.heart.svg, flame:SYM.flame.svg
 };
 const MODES={
-  classic:{name:'Classic',sub:'CLASSIC',icon:SYM.crown.svg,pair:1.6,speed:600,symbols:[['cherry',24,5500],['lemon',22,16000],['bell',20,45000],['clover',18,110000],['diamond',14,550000],['seven',10,2750000],['crown',6,27500000],['coin',4,275000000]]},
-  turbo:{name:'Turbo',sub:'TURBO',icon:SYM.bolt.svg,pair:1.6,speed:280,symbols:[['bolt',30,12000],['bell',26,45000],['diamond',22,550000],['seven',16,2750000],['coin',10,275000000]]},
-  mega:{name:'Mega',sub:'MEGA',icon:SYM.star.svg,pair:1.6,speed:560,symbols:[['diamond',32,550000],['star',26,90000],['seven',20,2750000],['crown',14,27500000],['coin',8,275000000]]},
-  lucky:{name:'Lucky',sub:'LUCKY',icon:SYM.clover.svg,pair:1.8,speed:560,symbols:[['clover',34,110000],['heart',26,140000],['star',20,90000],['cherry',14,5500],['coin',10,275000000]]},
-  jackpot:{name:'Jackpot',sub:'JACKPOT',icon:SYM.flame.svg,pair:1.5,speed:560,symbols:[['flame',34,8000000],['seven',26,2750000],['diamond',20,550000],['crown',13,27500000],['coin',7,275000000]]},
-  sakura:{name:'Сакура',sub:'SAKURA',icon:SYM.sakura.svg,pair:1.8,speed:560,symbols:[['sakura',34,50000000],['petal',26,10000000],['torii',20,5000000],['lantern',13,1000000],['coin',7,275000000]]}
+  classic:{name:'Classic',sub:'CLASSIC',icon:SYM.crown.svg,pair:1.6,speed:600,symbols:[['cherry',24,3],['lemon',22,5],['bell',20,8],['clover',18,12],['diamond',14,20],['seven',10,50],['crown',6,300],['coin',4,1000]]},
+  turbo:{name:'Turbo',sub:'TURBO',icon:SYM.bolt.svg,pair:1.6,speed:280,symbols:[['bolt',30,5],['bell',26,8],['diamond',22,20],['seven',16,50],['coin',10,1000]]},
+  mega:{name:'Mega',sub:'MEGA',icon:SYM.star.svg,pair:1.6,speed:560,symbols:[['diamond',32,20],['star',26,10],['seven',20,50],['crown',14,300],['coin',8,1000]]},
+  lucky:{name:'Lucky',sub:'LUCKY',icon:SYM.clover.svg,pair:1.8,speed:560,symbols:[['clover',34,12],['heart',26,15],['star',20,10],['cherry',14,3],['coin',10,1000]]},
+  jackpot:{name:'Jackpot',sub:'JACKPOT',icon:SYM.flame.svg,pair:1.5,speed:560,symbols:[['flame',34,80],['seven',26,50],['diamond',20,20],['crown',13,300],['coin',7,1000]]}
 };
-const MODE_ORDER=['classic','turbo','mega','lucky','jackpot','sakura'];
+const MODE_ORDER=['classic','turbo','mega','lucky','jackpot'];
 const GAMES=[
   {id:'slot',name:'БАРАБАНЫ',desc:'Вишни, колокола, семёрки и джекпот',icon:I(`<rect x="2" y="2.6" width="20" height="2.8" rx="1.4"/><rect x="3.4" y="7.2" width="4.8" height="12.2" rx="1.5"/><rect x="9.6" y="7.2" width="4.8" height="12.2" rx="1.5"/><rect x="15.8" y="7.2" width="4.8" height="12.2" rx="1.5"/>`)},
   {id:'blackjack',name:'БЛЭКДЖЕК',desc:'Набери 21 и обыграй дилера',icon:I(`<path d="M12 2.3c3.7 4.6 7.9 7.4 7.9 11.2 0 2.6-1.9 4.4-4.2 4.4-1.4 0-2.7-.6-3.4-1.6v3l1.4 1.5H10.3l1.4-1.5v-3c-.7 1-2 1.6-3.4 1.6-2.3 0-4.2-1.8-4.2-4.4C4.1 9.7 8.3 6.9 12 2.3z"/>`)},
@@ -168,13 +155,21 @@ for(const [id,m] of Object.entries(MODES)){
   for(const [sid,,x] of m.symbols) triple[sid]=x;
   PAYTABLE[id]={triple,pair:m.pair,totalW:T};
 }
-const SAKURA_TASKS=[
-  {id:'tg',icon:TASK_SVG.tg,title:'Подписаться на Telegram «SAKURA EDITION»',reward:1000000,url:'https://t.me/sakura_edition',btn:'ПЕРЕЙТИ'},
-  {id:'max',icon:TASK_SVG.max,title:'Вступить в MAX «SAKURA»',reward:1000000,url:'https://max.ru/join/66EJWtZzoxZy8xjPkdNO2rgUQvpOLfggXrMH4pxTG84',btn:'ПЕРЕЙТИ'},
-  {id:'spins',icon:TASK_SVG.sakura,title:'Сделать 10 спинов в «Сакуре»',reward:1500000,need:10,key:'sakuraSpins'},
-  {id:'wins',icon:TASK_SVG.trophy,title:'Выиграть 5 раз в «Сакуре»',reward:2000000,need:5,key:'sakuraWins'},
-  {id:'triple',icon:TASK_SVG.diamond,title:'Собрать 3 сакуры подряд',reward:3000000,need:1,key:'sakuraTriple'}
+const WINTER_TASKS=[
+  {id:'w_spins',icon:'🎰',title:'Сделать 30 спинов в барабанах',reward:300000,need:30,key:'modePlays.slot'},
+  {id:'w_wins',icon:'🏆',title:'Выиграть 10 раундов',reward:500000,need:10,key:'wins'},
+  {id:'w_bj',icon:'🃏',title:'Сыграть 5 раз в блэкджеке',reward:400000,need:5,key:'modePlays.blackjack'},
+  {id:'w_rl',icon:'🔴',title:'Сделать 5 вращений рулетки',reward:400000,need:5,key:'modePlays.roulette'},
+  {id:'w_mn',icon:'💣',title:'Сыграть 5 раундов в минах',reward:400000,need:5,key:'modePlays.mines'},
+  {id:'w_cr',icon:'📈',title:'Сыграть 5 раундов в обвале',reward:400000,need:5,key:'modePlays.crash'},
+  {id:'w_dc',icon:'🎲',title:'Бросить кости 10 раз',reward:300000,need:10,key:'modePlays.dice'},
+  {id:'w_streak',icon:'🔥',title:'Собрать серию из 5 побед',reward:700000,need:5,key:'maxWinStreak'},
+  {id:'w_bonus',icon:'🎁',title:'Забрать ежедневный бонус',reward:300000,need:1,key:'bonusesClaimed'},
+  {id:'w_bet',icon:'⛄',title:'Поставить 100 000 монет',reward:500000,need:100000,key:'totalBet'},
+  {id:'w_lvl',icon:'❄️',title:'Достичь 5 уровня',reward:600000,need:5,key:'level'},
+  {id:'w_jp',icon:'💰',title:'Сорвать джекпот на барабанах',reward:2000000,need:1,key:'jackpotHits'}
 ];
+const getPath=(o,p)=>String(p).split('.').reduce((a,k)=>(a==null?0:a[k]),o)||0;
 const TASK_TYPES=[['spins','Спины'],['wins','Победы']];
 
 /* ================= STATE ================= */
@@ -183,9 +178,10 @@ const defaultState={
   totalBet:0,totalWon:0,jackpot:JACKPOT_SEED,xp:0,level:1,history:[],mode:'classic',activeGame:'slot',
   bonusStreak:0,lastBonusClaim:0,taskCycle:1,taskProgress:{spins:0,wins:0},
   settings:{sound:true,notifications:true,volume:.7},
-  balanceHistory:[],topSpins:[],sakuraTasksDone:{},sakuraSpins:0,sakuraWins:0,sakuraTriple:0,
+  balanceHistory:[],topSpins:[],winterTasksDone:{},
   modePlays:{slot:0,classic:0,blackjack:0,roulette:0,mines:0,crash:0,dice:0},
-  joinedAt:Date.now(),jackpotHits:0,maxWinStreak:0,bonusesClaimed:0,tasksDone:0,biggestBet:0,rouletteHistory:[]
+  joinedAt:Date.now(),jackpotHits:0,maxWinStreak:0,bonusesClaimed:0,tasksDone:0,biggestBet:0,rouletteHistory:[],
+  notifs:[],notifUnread:0
 };
 function load(){
   try{
@@ -200,13 +196,15 @@ function load(){
       balanceHistory:Array.isArray(raw.balanceHistory)?raw.balanceHistory:[],
       topSpins:Array.isArray(raw.topSpins)?raw.topSpins:[],
       rouletteHistory:Array.isArray(raw.rouletteHistory)?raw.rouletteHistory:[],
-      sakuraTasksDone:raw.sakuraTasksDone||{},
-      sakuraSpins:num(raw.sakuraSpins),sakuraWins:num(raw.sakuraWins),sakuraTriple:num(raw.sakuraTriple),
+      winterTasksDone:raw.winterTasksDone||{},
       joinedAt:num(raw.joinedAt,Date.now()),jackpotHits:num(raw.jackpotHits),maxWinStreak:num(raw.maxWinStreak),
-      bonusesClaimed:num(raw.bonusesClaimed),tasksDone:num(raw.tasksDone),biggestBet:num(raw.biggestBet)
+      bonusesClaimed:num(raw.bonusesClaimed),tasksDone:num(raw.tasksDone),biggestBet:num(raw.biggestBet),
+      notifs:Array.isArray(raw.notifs)?raw.notifs.slice(0,30):[],notifUnread:Math.max(0,Math.floor(num(raw.notifUnread)))
     };
     st.balance=Math.max(0,Math.floor(num(st.balance,100000)));
-    st.jackpot=clamp(Math.floor(num(st.jackpot,JACKPOT_SEED)),JACKPOT_SEED,1e9);
+    st.jackpot=clamp(Math.floor(num(st.jackpot,JACKPOT_SEED)),JACKPOT_SEED,JACKPOT_MAX);
+    st.best=Math.min(MAX_WIN,Math.max(0,Math.floor(num(st.best))));
+    if(st.biggestBet>MAX_BET) st.biggestBet=MAX_BET;
     for(const k of ['spins','wins','best','lastWin','winStreak','totalBet','totalWon','xp','bonusStreak']) st[k]=Math.max(0,Math.floor(num(st[k])));
     st.level=Math.max(1,Math.floor(num(st.level,1)));
     st.taskCycle=Math.max(1,Math.floor(num(st.taskCycle,1)));
@@ -219,6 +217,8 @@ function load(){
 }
 let s=load();
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){} markDirty(); }
+const capWin=p=>Math.min(MAX_WIN,Math.max(0,Math.floor(Number(p)||0)));
+function addBal(n){ const add=Math.max(0,Math.floor(Number(n)||0)); s.balance+=add; return add; }
 const totalGames=()=>(s.spins||0)+((s.modePlays.blackjack||0)+(s.modePlays.roulette||0)+(s.modePlays.mines||0)+(s.modePlays.crash||0)+(s.modePlays.dice||0));
 
 /* ================= AUDIO / HELPERS ================= */
@@ -252,9 +252,9 @@ function toast(t){const el=$('toast');if(!el)return;el.textContent=t;el.classLis
 const tierText=k=>({JACKPOT:'ДЖЕКПОТ','EPIC WIN':'ЭПИК ВИН','MEGA WIN':'МЕГА ВИН','BIG WIN':'БИГ ВИН',WIN:'ВЫИГРЫШ','CRASH WIN':'ОБВАЛ ВИН',BLACKJACK:'БЛЭКДЖЕК 21','ROULETTE WIN':'РУЛЕТКА ВИН','MINES WIN':'МИНЫ ВИН','DICE WIN':'КОСТИ ВИН'})[k]||'МИМО';
 function playerTitle(){
   const b=s.balance;
-  if(b>=1e9)return 'КОСМИЧЕСКИЙ ИМПЕРАТОР';
-  if(b>=1e8)return 'БОЖЕСТВЕННЫЙ МАГНАТ';
-  if(b>=1e7)return 'ЛЕГЕНДАРНЫЙ МАГНАТ';
+  if(b>=5e7)return 'КОСМИЧЕСКИЙ ИМПЕРАТОР';
+  if(b>=1e7)return 'БОЖЕСТВЕННЫЙ МАГНАТ';
+  if(b>=5e6)return 'ЛЕГЕНДАРНЫЙ МАГНАТ';
   if(b>=1e6)return 'ИМПЕРАТОР';
   if(b>=500000)return 'МАГНАТ';
   if(b>=250000)return 'ХАЙРОЛЛЕР';
@@ -267,7 +267,7 @@ function playerTitle(){
 const xpNeed=()=>Math.max(100,s.level*100);
 function addXp(n){
   s.xp+=Math.max(0,Math.floor(n||0));
-  while(s.xp>=xpNeed()){s.xp-=xpNeed();s.level++;const rw=s.level*6000;s.balance+=rw;toast('Уровень '+s.level+' · +'+fmt(rw));vibrate([10,30,10])}
+  while(s.xp>=xpNeed()){s.xp-=xpNeed();s.level++;const rw=addBal(s.level*6000);toast('Уровень '+s.level+' · +'+fmt(rw));notify('новый уровень '+s.level+' · +'+fmt(rw),'⭐');vibrate([10,30,10])}
 }
 const maxStreak=()=>{s.maxWinStreak=Math.max(s.maxWinStreak||0,s.winStreak||0)};
 let islandT, siT;
@@ -319,7 +319,7 @@ const pickSymbol=(m,pt)=>{let r=Math.random()*pt.totalW;for(const [id,w] of m.sy
 function spinResult(m,pt){
   const a=pickSymbol(m,pt),b=pickSymbol(m,pt),c=pickSymbol(m,pt);
   let mult=0,kind='LOSS';
-  if(a===b&&b===c){mult=pt.triple[a]||0;kind=a==='coin'?'JACKPOT':mult>=1e7?'EPIC WIN':mult>=1e6?'MEGA WIN':mult>=50000?'BIG WIN':'WIN'}
+  if(a===b&&b===c){mult=pt.triple[a]||0;kind=a==='coin'?'JACKPOT':mult>=300?'EPIC WIN':mult>=100?'MEGA WIN':mult>=25?'BIG WIN':'WIN'}
   else if(a===b||a===c||b===c){mult=pt.pair;kind='WIN'}
   return {arr:[a,b,c],mult,kind};
 }
@@ -337,8 +337,8 @@ function ensureBet(id='bet'){
   const afford=Math.floor(s.balance/100)*100;
   if(afford>=100){bet=afford;inp.value=bet;toast('Ставка снижена до '+fmt(bet));return bet}
   if(Date.now()-lastBonusAt>60000){
-    lastBonusAt=Date.now(); const bonus=5000;
-    s.balance+=bonus; s.history.unshift({time:nowTime(),text:'Спасательный бонус',amount:bonus}); s.history=s.history.slice(0,30);
+    lastBonusAt=Date.now();     const bonus=addBal(5000);
+    s.history.unshift({time:nowTime(),text:'Спасательный бонус',amount:bonus}); s.history=s.history.slice(0,30);
     toast('+'+fmt(bonus)+' — спасательный бонус'); save(); render(); return bet;
   }
   toast('Мало монет — забери бонус'); return 0;
@@ -346,31 +346,29 @@ function ensureBet(id='bet'){
 let spinning=false;
 function finishSpin(r,bet){
   for(let i=0;i<3;i++){const rl=$('r'+i); if(rl) rl.classList.remove('spinning')}
-  const payout=Math.floor(bet*r.mult);
+  const payout=capWin(bet*r.mult);
   if(payout>0){
-    let total=payout;
-    s.balance+=payout; s.totalWon+=payout; s.wins++; s.winStreak++; maxStreak();
+    let raw=payout;
+    if(r.kind==='JACKPOT'){raw+=s.jackpot;s.jackpot=JACKPOT_SEED;s.jackpotHits=(s.jackpotHits||0)+1}
+    const total=addBal(capWin(raw));
+    s.totalWon+=total; s.wins++; s.winStreak++; maxStreak();
     s.taskProgress.wins=(s.taskProgress.wins||0)+1;
-    if(r.kind==='JACKPOT'){total+=s.jackpot;s.balance+=s.jackpot;s.jackpot=JACKPOT_SEED;s.jackpotHits=(s.jackpotHits||0)+1}
     s.best=Math.max(s.best,total); s.lastWin=total; s.lastTier=r.kind;
     addXp(r.kind==='JACKPOT'?100:r.kind==='EPIC WIN'?50:r.kind==='MEGA WIN'?25:r.kind==='BIG WIN'?12:5);
     s.history.unshift({time:nowTime(),text:tierText(r.kind),amount:total}); s.history=s.history.slice(0,30);
     pushTop(total,r.arr,r.kind); pushBalance();
+    const tierBigN=['BIG WIN','MEGA WIN','EPIC WIN','JACKPOT'].includes(r.kind);
+    if(tierBigN) notify(tierText(r.kind)+' · +'+fmt(total),'coin');
     $('status').innerHTML=tierText(r.kind)+' · +'+fmt(total)+COIN;
     const tierBig=['BIG WIN','MEGA WIN','EPIC WIN','JACKPOT'].includes(r.kind);
     if(s.settings.notifications) stageWin(r.kind,total,r.arr[0]);
     if(tierBig){ play(r.kind==='JACKPOT'?'jackpot':r.kind==='MEGA WIN'?'mega':'big'); vibrate([20,30,20]); }
     else { play('win'); vibrate(12); }
-    if(s.mode==='sakura'){
-      s.sakuraSpins++; s.sakuraWins++;
-      if(r.arr.every(x=>x==='sakura')) s.sakuraTriple++;
-    }
   } else {
     s.winStreak=0; s.lastTier='LOSS';
     $('status').textContent='Мимо · попробуй ещё раз';
     s.history.unshift({time:nowTime(),text:'Мимо',amount:-bet}); s.history=s.history.slice(0,30);
-    pushBalance(); addXp(1); play('lose');
-    if(s.mode==='sakura') s.sakuraSpins++;
+    pushBalance(); addXp(1);     play('lose');
   }
   save(); render();
   spinning=false; $('spinBtn').disabled=false;
@@ -383,7 +381,7 @@ function spin(){
   const m=MODES[s.mode], pt=PAYTABLE[s.mode], r=spinResult(m,pt);
   s.balance-=bet; s.totalBet+=bet; s.spins++; s.biggestBet=Math.max(s.biggestBet,bet);
   s.modePlays.slot++; s.modePlays[s.mode]++;
-  s.jackpot=Math.min(1e9,s.jackpot+Math.max(1,Math.floor(bet*.05)));
+  s.jackpot=Math.min(JACKPOT_MAX,s.jackpot+Math.max(1,Math.floor(bet*.05)));
   s.taskProgress.spins++;
   play('spin'); save(); render();
   const stg=Math.max(100,Math.round(m.speed*.24));
@@ -420,15 +418,15 @@ function bjSettle(msg,mult){
   bj.active=false; bj.busy=false; bj.canDouble=false; bjControls();
   $('bjActions').style.display='none'; $('bjDeal').disabled=false; bjUI(true);
   if(mult>0){
-    const p=Math.floor(bj.bet*mult);
-    s.balance+=p; s.totalWon+=p; s.wins++; s.winStreak++; maxStreak();
+    const p=addBal(capWin(bj.bet*mult));
+    s.totalWon+=p; s.wins++; s.winStreak++; maxStreak();
     s.taskProgress.wins=(s.taskProgress.wins||0)+1;
     s.best=Math.max(s.best,p); s.lastWin=p; s.lastTier=mult>=2.5?'BLACKJACK':'WIN';
     s.history.unshift({time:nowTime(),text:msg,amount:p}); pushBalance(); addXp(6);
     $('bjStatus').innerHTML=msg+' · +'+fmt(p)+COIN;
     showIsland(mult>=2.5?'BLACKJACK':'WIN',p,'diamond');
   } else if(msg==='Ничья'){
-    s.balance+=bj.bet; s.history.unshift({time:nowTime(),text:'Блэкджек · Ничья',amount:0}); pushBalance();
+    addBal(bj.bet); s.history.unshift({time:nowTime(),text:'Блэкджек · Ничья',amount:0}); pushBalance();
     $('bjStatus').textContent='Ничья — ставка возвращена';
   } else {
     s.winStreak=0; s.history.unshift({time:nowTime(),text:msg,amount:-bj.bet}); pushBalance();
@@ -525,8 +523,8 @@ function rouletteSpin(){
     $('rlCenter').textContent=String(n);
     s.rouletteHistory=[n,...s.rouletteHistory].slice(0,10); renderRlHist();
     if(win){
-      const p=Math.floor(bet*mult);
-      s.balance+=p; s.totalWon+=p; s.wins++; s.winStreak++; maxStreak();
+      const p=addBal(capWin(bet*mult));
+      s.totalWon+=p; s.wins++; s.winStreak++; maxStreak();
       s.taskProgress.wins=(s.taskProgress.wins||0)+1;
       s.best=Math.max(s.best,p); s.lastWin=p; s.lastTier='ROULETTE WIN';
       s.history.unshift({time:nowTime(),text:'Рулетка ('+n+')',amount:p});
@@ -584,8 +582,8 @@ function mnPick(i,cell){
 }
 function mnCashout(){
   if(!mnActive||mnOpen<=0) return;
-  const m=mnMult(mnOpen), p=Math.floor(mnBet*m); mnActive=false;
-  s.balance+=p; s.totalWon+=p; s.wins++; s.winStreak++; maxStreak();
+  const m=mnMult(mnOpen), p=addBal(capWin(mnBet*m)); mnActive=false;
+  s.totalWon+=p; s.wins++; s.winStreak++; maxStreak();
   s.taskProgress.wins=(s.taskProgress.wins||0)+1;
   s.best=Math.max(s.best,p); s.lastWin=p; s.lastTier='MINES WIN';
   s.history.unshift({time:nowTime(),text:'Мины ×'+m.toFixed(2),amount:p}); s.history=s.history.slice(0,30);
@@ -613,7 +611,7 @@ function startCrash(){
   if(crashR) return;
   const bet=ensureBet('crashBet'); if(!bet||s.balance<bet) return;
   s.balance-=bet; s.totalBet+=bet; s.biggestBet=Math.max(s.biggestBet,bet); s.modePlays.crash++;
-  s.jackpot=Math.min(1e9,s.jackpot+Math.max(1,Math.floor(bet*.05)));
+  s.jackpot=Math.min(JACKPOT_MAX,s.jackpot+Math.max(1,Math.floor(bet*.05)));
   crashR={bet,point:crashPoint(),mult:1,start:performance.now()};
   const cm=$('crashMult'), cs=$('crashStatus'), cw=$('crashWin'), cb=$('crashCashout');
   cm.classList.remove('crashed'); cm.textContent='1.00×';
@@ -639,8 +637,8 @@ function startCrash(){
 function cashCrash(){
   if(!crashR||crashR.mult<=1) return;
   const r=crashR; clearInterval(crashT); crashT=null; crashR=null;
-  const p=Math.floor(r.bet*r.mult);
-  s.balance+=p; s.totalWon+=p; s.wins++; s.winStreak++; maxStreak();
+  const p=addBal(capWin(r.bet*r.mult));
+  s.totalWon+=p; s.wins++; s.winStreak++; maxStreak();
   s.taskProgress.wins=(s.taskProgress.wins||0)+1;
   s.best=Math.max(s.best,p); s.lastWin=p; s.lastTier='CRASH WIN'; addXp(5);
   s.history.unshift({time:nowTime(),text:'Обвал · '+r.mult.toFixed(2)+'×',amount:p}); s.history=s.history.slice(0,30);
@@ -675,13 +673,14 @@ function rollDice(){
       if(diceType==='seven'&&sum===7){win=true;mult=5}
       if(diceType==='even'&&sum%2===0) win=true;
       if(win){
-        const p=Math.floor(bet*mult);
-        s.balance+=p; s.totalWon+=p; s.wins++; s.winStreak++; maxStreak();
+        const p=addBal(capWin(bet*mult));
+        s.totalWon+=p; s.wins++; s.winStreak++; maxStreak();
         s.taskProgress.wins=(s.taskProgress.wins||0)+1;
         s.best=Math.max(s.best,p); s.lastWin=p; s.lastTier='DICE WIN';
         s.history.unshift({time:nowTime(),text:'Кости ('+a+'+'+b+'='+sum+')',amount:p});
         $('diceStatus').innerHTML='Выпало '+a+'+'+b+'='+sum+' · +'+fmt(p)+COIN;
         play('win');
+        if(p>=bet*5) notify('кости · крупный выигрыш +'+fmt(p),'coin');
         if(s.settings.notifications) stageWin('DICE WIN',p,'star');
       } else {
         s.winStreak=0; s.history.unshift({time:nowTime(),text:'Кости ('+a+'+'+b+'='+sum+')',amount:-bet});
@@ -705,18 +704,19 @@ function renderBonus(){
 }
 function claimBonus(){
   if(!bonusReady()) return toast('Бонус ещё не готов');
-  s.bonusStreak++; const n=bonusReward(); s.balance+=n; s.lastBonusClaim=Date.now(); s.bonusesClaimed++;
+  s.bonusStreak=Math.min(30,s.bonusStreak+1); const n=addBal(bonusReward()); s.lastBonusClaim=Date.now(); s.bonusesClaimed++;
   s.history.unshift({time:nowTime(),text:'Бонус · серия '+s.bonusStreak,amount:n}); s.history=s.history.slice(0,30);
+  notify('подарок дня получен · +'+fmt(n),'🎁');
   pushBalance(); save(); play('bonus'); vibrate(20); toast('Бонус +'+fmt(n)); render();
 }
 const taskTarget=()=>10+s.taskCycle*5;
 const taskReward=()=>taskTarget()*300;
 function renderTasks(){
-  $('sakuraTasksWrap').innerHTML=SAKURA_TASKS.map(t=>{
-    const done=!!s.sakuraTasksDone[t.id]; let pr=0,pct=0,txt='';
-    if(t.need&&t.key){pr=Math.min(t.need,Number(s[t.key])||0);txt=' ('+pr+'/'+t.need+')';pct=Math.round(pr/t.need*100)}
+  $('winterTasksWrap').innerHTML=WINTER_TASKS.map(t=>{
+    const done=!!s.winterTasksDone[t.id]; let pr=0,pct=0,txt='';
+    if(t.need&&t.key){pr=Math.min(t.need,Math.floor(getPath(s,t.key)));txt=' ('+fmt(pr)+'/'+fmt(t.need)+')';pct=Math.round(pr/t.need*100)}
     const can=done?false:(t.need?pr>=t.need:true);
-    return `<div class="task"><div class="task-top"><span><span class="task-ico">${t.icon||''}</span>${t.title}${txt}</span><b>+${fmt(t.reward)}${COIN}</b></div>${t.need?`<div class="prog"><i style="width:${pct}%"></i></div>`:''}<div class="task-bottom"><span>${done?'✓ ВЫПОЛНЕНО':(can?'ГОТОВО К ПОЛУЧЕНИЮ':'НАГРАДА: '+fmt(t.reward))}</span><button class="px-btn sm" data-sk="${t.id}" ${done?'disabled':''}>${done?'ПОЛУЧЕНО':(t.url?t.btn:(can?'ЗАБРАТЬ':'В ПРОЦЕССЕ'))}</button></div></div>`;
+    return `<div class="task"><div class="task-top"><span><span class="task-ico">${t.icon||'❄️'}</span>${t.title}${txt}</span><b>+${fmt(t.reward)}${COIN}</b></div>${t.need?`<div class="prog"><i style="width:${pct}%"></i></div>`:''}<div class="task-bottom"><span>${done?'✓ ВЫПОЛНЕНО':(can?'ГОТОВО К ПОЛУЧЕНИЮ':'НАГРАДА: '+fmt(t.reward))}</span><button class="px-btn sm" data-wk="${t.id}" ${done?'disabled':''}>${done?'ПОЛУЧЕНО':(can?'ЗАБРАТЬ':'В ПРОЦЕССЕ')}</button></div></div>`;
   }).join('');
   const t=taskTarget(), p=s.taskProgress;
   $('tasksWrap').innerHTML=TASK_TYPES.map(([k,n])=>{
@@ -724,6 +724,35 @@ function renderTasks(){
     return `<div class="task"><div class="task-top"><span>${n}</span><b>${fmt(v)} / ${fmt(t)}</b></div><div class="prog"><i style="width:${pct}%"></i></div><div class="task-bottom"><span>НАГРАДА: ${fmt(taskReward())} · ЦИКЛ ${s.taskCycle}</span><button class="px-btn sm" data-tk="${k}" ${done?'':'disabled'}>${done?'ЗАБРАТЬ':'В ПРОЦЕССЕ'}</button></div></div>`;
   }).join('');
 }
+
+/* ================= УВЕДОМЛЕНИЯ ================= */
+function notify(text,ico='🔔'){
+  s.notifs.unshift({text:String(text||''),ico,time:nowTime(),ts:Date.now(),read:false});
+  s.notifs=s.notifs.slice(0,30);
+  s.notifUnread=Math.min(30,(s.notifUnread||0)+1);
+  renderNotifs();
+}
+function renderNotifs(){
+  const list=$('notifList'), badge=$('hdrBellBadge');
+  const unread=Math.max(0,Math.min(30,Math.floor(s.notifUnread||0)));
+  if(badge){ badge.textContent=unread>9?'9+':String(unread); badge.classList.toggle('show',unread>0); }
+  if(!list) return;
+  list.innerHTML=s.notifs.length?s.notifs.map(n=>`<div class="notif-row${n.read?'':' unread'}"><span class="notif-ico">${n.ico==='coin'?COIN:esc(n.ico)}</span><span class="notif-text">${esc(n.text)}<small>${esc(n.time||'')}</small></span></div>`).join(''):'<div class="notif-empty">пока нет уведомлений</div>';
+}
+function closeNotifs(){
+  const p=$('notifPanel'), b=$('hdrBell');
+  if(p) p.classList.remove('open');
+  if(b){ b.classList.remove('active'); b.setAttribute('aria-expanded','false'); }
+}
+function openNotifs(){
+  const p=$('notifPanel'), b=$('hdrBell'); if(!p) return;
+  s.notifs.forEach(n=>n.read=true);
+  p.classList.add('open');
+  if(b){ b.classList.add('active'); b.setAttribute('aria-expanded','true'); }
+  if(s.notifUnread){ s.notifUnread=0; save(); }
+  renderNotifs();
+}
+function toggleNotifs(){ const p=$('notifPanel'); if(!p) return; if(p.classList.contains('open')) closeNotifs(); else openNotifs(); }
 
 /* ================= WRAPPED ================= */
 function renderWrapped(){
@@ -1002,6 +1031,7 @@ function showPage(id, opts={}){
   if(!PAGES.includes(id)) id='home';
   currentPage=id;
   closeDrawer();
+  closeNotifs();
   if($('dockMore')) $('dockMore').classList.toggle('more-active', !['home','games','rewards','leaderboard','wrapped'].includes(id));
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.dataset.page===id));
   document.querySelectorAll('a[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===id));
@@ -1075,6 +1105,14 @@ function init(){
   buildMines(); buildWheel(); renderRlHist(); applySlotUI(); buildSubModes();
   buildGamesGrid(); openGame(s.activeGame, false);
   renderAvatars(); render(); resetReels();
+  if(!s.notifs.length){
+    s.notifs=[
+      {text:'подарок дня готов — забери награду',ico:'🎁',time:nowTime(),ts:Date.now(),read:false},
+      {text:'добро пожаловать в казино дроп! стартовый баланс 100 000',ico:'👋',time:nowTime(),ts:Date.now(),read:false}
+    ];
+    s.notifUnread=2; save();
+  }
+  renderNotifs();
   renderTasks(); renderStats(); renderHistory(); drawCharts(); renderWrapped();
   showPage((location.hash||'#home').slice(1),{push:false});
 
@@ -1106,7 +1144,10 @@ function init(){
   ['railMenu','hdrMenu'].forEach(id=>{ const b=$(id); if(b) b.onclick=e=>{ e.stopPropagation(); toggleDrawer(); }; });
   if($('drawerClose')) $('drawerClose').onclick=closeDrawer;
   if($('drawerVeil')) $('drawerVeil').onclick=closeDrawer;
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); });
+  if($('hdrBell')) $('hdrBell').onclick=e=>{ e.stopPropagation(); closeDrawer(); toggleNotifs(); };
+  if($('notifRead')) $('notifRead').onclick=()=>{ s.notifs=[]; s.notifUnread=0; save(); renderNotifs(); };
+  document.addEventListener('click',e=>{ if(!e.target.closest('#notifPanel')&&!e.target.closest('#hdrBell')) closeNotifs(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeDrawer(); closeNotifs(); } });
 
   $('gamesGrid').onclick=e=>{
     const card=e.target.closest('.game-card'); if(!card) return;
@@ -1154,18 +1195,21 @@ function init(){
   };
   if($('diceRoll')) $('diceRoll').onclick=rollDice;
 
-  $('sakuraTasksWrap').onclick=e=>{
-    const b=e.target.closest('[data-sk]'); if(!b) return;
-    const t=SAKURA_TASKS.find(x=>x.id===b.dataset.sk); if(!t||s.sakuraTasksDone[t.id]) return;
-    if(t.url){window.open(t.url,'_blank','noopener');s.sakuraTasksDone[t.id]=true;s.balance+=t.reward}
-    else {if((Number(s[t.key])||0)<t.need)return toast('Ещё не выполнено');s.sakuraTasksDone[t.id]=true;s.balance+=t.reward;s[t.key]=0}
-    s.tasksDone++; s.history.unshift({time:nowTime(),text:'Задание Сакуры',amount:t.reward}); s.history=s.history.slice(0,30);
-    pushBalance(); save(); render(); play('bonus'); vibrate(20); toast('+'+fmt(t.reward)+' за задание');
+  $('winterTasksWrap').onclick=e=>{
+    const b=e.target.closest('[data-wk]'); if(!b) return;
+    const t=WINTER_TASKS.find(x=>x.id===b.dataset.wk); if(!t||s.winterTasksDone[t.id]) return;
+    if(t.need&&getPath(s,t.key)<t.need) return toast('Ещё не выполнено');
+    s.winterTasksDone[t.id]=true;
+    const got=addBal(t.reward);
+    notify('зимнее задание выполнено · +'+fmt(got),'❄️');
+    s.tasksDone++; s.history.unshift({time:nowTime(),text:'Зимнее задание',amount:got}); s.history=s.history.slice(0,30);
+    pushBalance(); save(); render(); play('bonus'); vibrate(20); toast('+'+fmt(got)+' за задание');
   };
   $('tasksWrap').onclick=e=>{
     const b=e.target.closest('[data-tk]'); if(!b) return;
     const k=b.dataset.tk, t=taskTarget(); if((s.taskProgress[k]||0)<t) return;
-    const rw=taskReward(); s.balance+=rw; s.taskProgress[k]=0; s.taskCycle++; s.tasksDone++;
+    const rw=addBal(taskReward()); s.taskProgress[k]=0; s.taskCycle++; s.tasksDone++;
+    notify('задание выполнено · +'+fmt(rw),'✅');
     pushBalance(); save(); render(); play('bonus'); toast('+'+fmt(rw));
   };
   if($('claimBonus')) $('claimBonus').onclick=claimBonus;
