@@ -9,9 +9,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-inner">
+    <img class="splash-tree" src="tree-3d.png" alt="">
+    <div class="splash-title">казино дроп</div>
+    <div class="splash-sub">загрузка…</div>
+  </div>
+</div>
 
 <!-- ЛЕВАЯ ПАНЕЛЬ (КОМПЬЮТЕР) -->
 <aside class="rail" aria-label="быстрое меню">
@@ -34,7 +41,6 @@
   <div class="rail-group rail-bottom">
     <a class="rail-btn" href="#leaderboard" data-page="leaderboard" aria-label="топ игроков" title="топ игроков"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 18.4h18.8V21H2.6z"/><path d="M3 16.2 4.5 6.3l5 4.1L12 4l2.5 6.4 5-4.1L21 16.2z"/></svg></a>
     <a class="rail-btn" href="#stats" data-page="stats" aria-label="статистика" title="статистика"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12.4" width="4.8" height="8.6" rx="1.3"/><rect x="9.6" y="4" width="4.8" height="17" rx="1.3"/><rect x="16.2" y="8.6" width="4.8" height="12.4" rx="1.3"/></svg></a>
-    <a class="rail-btn" href="#wrapped" data-page="wrapped" aria-label="итоги года" title="итоги года"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2.6l2.1 6.6 6.6 2.1-6.6 2.1L10 20l-2.1-6.6L1.3 11.3l6.6-2.1z"/><path d="M18.4 2.4l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1z"/></svg></a>
     <a class="rail-btn" href="#docs" data-page="docs" aria-label="документы" title="документы"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 2.8h8.4L19 8.4V21.2H5zM8.2 11v1.7h7V11zm0 3.8v1.7h7v-1.7z"/></svg></a>
   </div>
 </aside>
@@ -94,7 +100,6 @@
     <span class="side-title">аккаунт</span>
     <a class="side-link" href="#rewards" data-page="rewards"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="7.2" width="18" height="4.4" rx="1.2"/><rect x="4.6" y="13" width="14.8" height="8.4" rx="1.4"/><rect x="10.9" y="7.2" width="2.2" height="14.2"/></svg><span>награды</span></a>
     <a class="side-link" href="#leaderboard" data-page="leaderboard"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 18.4h18.8V21H2.6z"/><path d="M3 16.2 4.5 6.3l5 4.1L12 4l2.5 6.4 5-4.1L21 16.2z"/></svg><span>топ игроков</span></a>
-    <a class="side-link" href="#wrapped" data-page="wrapped"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2.6l2.1 6.6 6.6 2.1-6.6 2.1L10 20l-2.1-6.6L1.3 11.3l6.6-2.1z"/><path d="M18.4 2.4l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1z"/></svg><span>итоги года</span></a>
     <a class="side-link" href="#stats" data-page="stats"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12.4" width="4.8" height="8.6" rx="1.3"/><rect x="9.6" y="4" width="4.8" height="17" rx="1.3"/><rect x="16.2" y="8.6" width="4.8" height="12.4" rx="1.3"/></svg><span>статистика</span></a>
     <a class="side-link" href="#profile" data-page="profile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.6" r="4.4"/><path d="M3.4 21c0-4.8 3.6-7.4 8.6-7.4s8.6 2.6 8.6 7.4z"/></svg><span>профиль</span></a>
     <a class="side-link" href="#docs" data-page="docs"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 2.8h8.4L19 8.4V21.2H5zM8.2 11v1.7h7V11zm0 3.8v1.7h7v-1.7z"/></svg><span>документы</span></a>
@@ -234,7 +239,6 @@
       <div class="cell"><span class="label">лучший</span><div class="v" id="homeBest">0</div></div>
       <div class="cell"><span class="label">стрик</span><div class="v" id="homeStreak">×0</div></div>
       <div class="cell"><span class="label">джекпот</span><div class="v" id="jackpotVal">0</div></div>
-      <div class="cell"><span class="label">итоги года</span><div class="v" id="homeWrappedSpins">0</div><button class="cell-link" id="homeWrappedBtn" type="button">смотреть</button></div>
     </section>
 
   </div>
@@ -561,7 +565,6 @@
     <div class="block-title">ещё</div>
     <div class="panel menu-panel">
       <a class="menu-link" href="#stats" data-page="stats"><span>статистика</span><span aria-hidden="true">→</span></a>
-      <a class="menu-link" href="#wrapped" data-page="wrapped"><span>итоги года</span><span aria-hidden="true">→</span></a>
       <a class="menu-link" href="#leaderboard" data-page="leaderboard"><span>топ игроков</span><span aria-hidden="true">→</span></a>
       <a class="menu-link" href="#docs" data-page="docs"><span>документы</span><span aria-hidden="true">→</span></a>
     </div>
@@ -597,9 +600,8 @@
   </div>
   <div class="dock-pill">
     <a class="dock-btn" href="#leaderboard" data-page="leaderboard" aria-label="топ игроков"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 18.4h18.8V21H2.6z"/><path d="M3 16.2 4.5 6.3l5 4.1L12 4l2.5 6.4 5-4.1L21 16.2z"/></svg></a>
-    <a class="dock-btn" href="#wrapped" data-page="wrapped" aria-label="итоги года"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2.6l2.1 6.6 6.6 2.1-6.6 2.1L10 20l-2.1-6.6L1.3 11.3l6.6-2.1z"/><path d="M18.4 2.4l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1z"/></svg></a>
-    <button class="dock-btn" id="dockSearch" type="button" aria-label="поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.4 4.4"/></svg></button>
-    <button class="dock-btn" id="dockMore" type="button" aria-label="меню" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="dock-btn" id="dockSearch" type="button" aria-label="поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.4 4.4"/></svg></button>
+    <button class="dock-btn" id="dockMore" type="button" aria-label="меню" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </nav>
 
@@ -617,6 +619,6 @@
 
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

@@ -987,8 +987,10 @@ function showGamesList(){
 }
 
 /* ================= PAGES (ВКЛАДКИ) ================= */
-const PAGES=['home','games','stats','leaderboard','rewards','wrapped','profile','docs'];
+const PAGES=['home','games','stats','leaderboard','rewards','profile','docs'];
 let currentPage='';
+let lastClick={x:window.innerWidth/2,y:window.innerHeight/2};
+document.addEventListener('click',e=>{lastClick={x:e.clientX||window.innerWidth/2,y:e.clientY||window.innerHeight/2}},true);
 function openDrawer(){
   const d=$('sideDrawer'), v=$('drawerVeil'), b=$('dockMore');
   if(!d) return;
@@ -1030,6 +1032,8 @@ function popNav(page){
 function showPage(id, opts={}){
   if(!PAGES.includes(id)) id='home';
   currentPage=id;
+  const pageEl=document.querySelector('.page[data-page="'+id+'"]');
+  if(pageEl){ pageEl.style.setProperty('--ox',lastClick.x+'px'); pageEl.style.setProperty('--oy',lastClick.y+'px'); }
   closeDrawer();
   closeNotifs();
   if($('dockMore')) $('dockMore').classList.toggle('more-active', !['home','games','rewards','leaderboard','wrapped'].includes(id));
@@ -1102,6 +1106,7 @@ function initCookie(){
 }
 function init(){
   loadLbCache(); initCookie();
+  setTimeout(()=>{ const sp=document.getElementById('splash'); if(sp) sp.classList.add('hide'); }, 2600);
   buildMines(); buildWheel(); renderRlHist(); applySlotUI(); buildSubModes();
   buildGamesGrid(); openGame(s.activeGame, false);
   renderAvatars(); render(); resetReels();
