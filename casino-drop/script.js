@@ -925,6 +925,7 @@ function openNotifs(){
   s.notifs.forEach(n=>n.read=true);
   p.classList.add('open');
   if(b){ b.classList.add('active'); b.setAttribute('aria-expanded','true'); }
+  flyFrom(p, lastHit || b);
   if(s.notifUnread){ s.notifUnread=0; save(); }
   renderNotifs();
 }
@@ -1154,7 +1155,7 @@ function openGame(id, showStage=true){
   else if(g.id==='mines' && $('mnGrid') && !$('mnGrid').children.length) buildMines();
   if($('gamesList')) $('gamesList').classList.toggle('hidden',showStage);
   const stage=$('gameStage'); if(stage) stage.classList.toggle('open',showStage);
-  if(showStage) window.scrollTo({top:0,left:0,behavior:'auto'});
+  if(showStage){ window.scrollTo({top:0,left:0,behavior:'auto'}); flyFrom(stage, lastHit || document.querySelector('.game-card.active')); }
 }
 function showGamesList(){
   if($('gamesList')) $('gamesList').classList.remove('hidden');
@@ -1166,12 +1167,44 @@ function showGamesList(){
 const PAGES=['home','games','stats','leaderboard','rewards','profile','docs'];
 let currentPage='';
 let lastClick={x:window.innerWidth/2,y:window.innerHeight/2};
-document.addEventListener('click',e=>{lastClick={x:e.clientX||window.innerWidth/2,y:e.clientY||window.innerHeight/2}},true);
+let lastHit=null;
+document.addEventListener('click',e=>{
+  lastClick={x:e.clientX||window.innerWidth/2,y:e.clientY||window.innerHeight/2};
+  const t=e.target;
+  lastHit=(t&&t.closest)?t.closest('button,a,.game-card,.promo-card,.rail-btn,.dock-btn,.side-link,.icon-btn'):null;
+},true);
+/* плавный вылет окна из точки клика */
+function flyFrom(el, src){
+  if(!el || !el.animate) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const t=el.getBoundingClientRect();
+  if(!t.width || !t.height) return;
+  const r=(src && src.getBoundingClientRect)?src.getBoundingClientRect():null;
+  const px=(r && r.width)?r.left+r.width/2:lastClick.x;
+  const py=(r && r.height)?r.top+r.height/2:lastClick.y;
+  const ox=Math.min(Math.max(px-t.left,0),t.width);
+  const oy=Math.min(Math.max(py-t.top,0),t.height);
+  const dx=px-(t.left+ox), dy=py-(t.top+oy);
+  let sc=.86;
+  if(r && r.width && r.height){
+    const ratio=Math.sqrt((r.width*r.height)/(t.width*t.height));
+    sc=Math.max(.58,Math.min(.92,.5+ratio*.45));
+  }
+  el.style.transformOrigin=ox+'px '+oy+'px';
+  const a=el.animate(
+    [{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')',opacity:0},
+     {transform:'translate(0px,0px) scale(1)',opacity:1}],
+    {duration:460,easing:'cubic-bezier(.16,1,.3,1)'}
+  );
+  a.onfinish=()=>{ el.style.transformOrigin=''; };
+}
+let pageBooted=false;
 function openDrawer(){
   const d=$('sideDrawer'), v=$('drawerVeil'), b=$('dockMore');
   if(!d) return;
   d.classList.add('open'); if(v) v.classList.add('open');
   if(b){ b.classList.add('open'); b.setAttribute('aria-expanded','true'); }
+  flyFrom(d, lastHit || b || document.getElementById('railMenu'));
 }
 function closeDrawer(){
   const d=$('sideDrawer'), v=$('drawerVeil'), b=$('dockMore');
@@ -1209,7 +1242,6 @@ function showPage(id, opts={}){
   if(!PAGES.includes(id)) id='home';
   currentPage=id;
   const pageEl=document.querySelector('.page[data-page="'+id+'"]');
-  if(pageEl){ pageEl.style.setProperty('--ox',lastClick.x+'px'); pageEl.style.setProperty('--oy',lastClick.y+'px'); }
   closeDrawer();
   closeNotifs();
   if($('dockMore')) $('dockMore').classList.toggle('more-active', !['home','games','rewards','leaderboard','wrapped'].includes(id));
@@ -1221,6 +1253,7 @@ function showPage(id, opts={}){
     if(location.hash!==h) history.pushState({page:id},'','#'+id);
   }
   window.scrollTo({top:0,left:0,behavior:'auto'});
+  if(pageBooted && pageEl) flyFrom(pageEl, lastHit); pageBooted=true;
   if(id==='games'){ if($('gamesList')) $('gamesList').classList.remove('hidden'); const st=$('gameStage'); if(st) st.classList.remove('open'); }
   if(id==='leaderboard'){ renderTop(); fetchTop(false); }
   if(id==='stats'){ doRender(); drawCharts(); }
@@ -1304,7 +1337,7 @@ function init(){
     showPage(page);
     if(page==='games') showGamesList();
   });
-  window.addEventListener('popstate',()=>{ showPage((location.hash||'#home').slice(1),{push:false}); });
+  window.addEventListener('popstate',()=>{ lastHit=null; lastClick={x:window.innerWidth/2,y:window.innerHeight/2}; showPage((location.hash||'#home').slice(1),{push:false}); });
   document.addEventListener('click',e=>{
     const chip=e.target.closest('.cat-chip');
     if(chip){ setCat(chip.dataset.cat); return; }

@@ -233,8 +233,7 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
 .shell{margin-left:var(--rail);padding:10px 28px 64px}
 .shell>*{max-width:1560px;margin-left:auto;margin-right:auto}
 .page{display:none}
-.page.active{display:block;transform-origin:var(--ox,50%) var(--oy,50%);animation:pagePop .34s var(--ease-out) backwards}
-@keyframes pagePop{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
+.page.active{display:block}
 .section{margin-top:4px}
 .section-hint{color:var(--muted);font-size:13px;line-height:1.4}
 
@@ -1050,3 +1049,102 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
 .brand-text::after{content:' ❄';color:#bfe0ff;font-size:.62em;vertical-align:.28em}
 /* праздничная рамка активной пилюли в доке */
 .dock-btn.active{box-shadow:0 0 0 1px rgba(255,203,69,.55),0 0 12px rgba(255,203,69,.3)}
+
+/* ---------- жидкое стекло везде (оптимизировано) ---------- */
+:root{
+  --lg-line:rgba(255,255,255,.2);
+  --lg-bg:
+    radial-gradient(120% 120% at 14% -18%,rgba(255,255,255,.3) 0%,rgba(255,255,255,.06) 36%,rgba(255,255,255,0) 60%),
+    radial-gradient(110% 120% at 96% 118%,rgba(96,170,255,.18) 0%,rgba(96,170,255,0) 56%),
+    linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.035) 55%,rgba(255,255,255,.075));
+  --lg-bg-hover:
+    radial-gradient(120% 120% at 14% -18%,rgba(255,255,255,.38) 0%,rgba(255,255,255,.09) 36%,rgba(255,255,255,0) 60%),
+    radial-gradient(110% 120% at 96% 118%,rgba(96,170,255,.24) 0%,rgba(96,170,255,0) 56%),
+    linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.06) 55%,rgba(255,255,255,.11));
+  --lg-rim:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.09);
+  --lg-drop:0 14px 32px -20px rgba(0,0,0,.8);
+  --lg-blur:blur(26px) saturate(190%) brightness(1.12);
+}
+
+/* 1) плавающие панели — стекло с размытием фона (только 6 штук) */
+.notif-panel,.side-nav,.bal-pill,.dock-pill,.cookie,.toast{
+  background:var(--lg-bg);
+  -webkit-backdrop-filter:var(--lg-blur);
+  backdrop-filter:var(--lg-blur);
+  border-color:var(--lg-line);
+  box-shadow:0 22px 52px -20px rgba(0,0,0,.85),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.2),inset 1.5px 0 0 rgba(255,255,255,.14),inset 0 0 26px rgba(255,255,255,.05);
+}
+.bal-pill:hover{background:var(--lg-bg-hover);border-color:rgba(255,255,255,.38)}
+
+/* 2) карточки, панели, строки и поля — то же стекло, но без размытия: один общий градиент и кромка, без лишних слоёв */
+.panel,.stage-window,.stat-card,.chart-card,.task,.wr-card,.notif-row,.lb-row,.ticker,.stat-row .cell,.feed-row,.strip,.promo-card,.pod,.text-input,.search-box,.bet-pill,.slot-ico,.task-ico,.notif-ico,.score-pill,.side-link.active,.rail-group,.rail-burger,.round-btn,.btn-ghost,.px-btn,.cp-btn,.submode,.rl-bet,.lk-cell,.mine,.ava-pick,.profile-card,.top-status{
+  background:var(--lg-bg);
+  border-color:var(--lg-line);
+  box-shadow:var(--lg-drop),var(--lg-rim);
+}
+/* сохраняем цветные акценты этих карточек */
+.pc-bonus{background:radial-gradient(240px 180px at 100% 50%,rgba(96,170,255,.34),transparent 72%),var(--lg-bg)}
+.pc-top{background:radial-gradient(240px 180px at 100% 50%,rgba(255,203,69,.24),transparent 72%),var(--lg-bg)}
+.wr-hero{background:radial-gradient(480px 200px at 50% 0%,rgba(96,170,255,.26),transparent 70%),var(--lg-bg);border-color:var(--lg-line);box-shadow:var(--lg-drop),var(--lg-rim)}
+.pod-1{background:radial-gradient(240px 140px at 50% 0%,rgba(96,170,255,.32),transparent 70%),var(--lg-bg)}
+.pod-2{background:radial-gradient(240px 140px at 50% 0%,rgba(43,213,118,.24),transparent 70%),var(--lg-bg)}
+.pod-3{background:radial-gradient(240px 140px at 50% 0%,rgba(190,205,230,.2),transparent 70%),var(--lg-bg)}
+.pod.me{box-shadow:0 0 0 1px var(--blue),var(--lg-drop),var(--lg-rim)}
+.notif-row.unread,.lb-row.me{background:linear-gradient(rgba(47,127,247,.2),rgba(47,127,247,.1)),var(--lg-bg)}
+
+/* блик при наведении и фокусе — тот же градиент, без новых слоёв */
+.btn-ghost:hover,.px-btn:hover,.cp-btn:hover,.round-btn:hover,.cat-chip:hover,.side-link:hover,.submode:hover,.rl-bet:hover,.mine:hover,.lk-cell:hover,.ava-pick:hover,.icon-btn:hover,.rail-btn:hover,.search-box:focus-within,.text-input:focus{background:var(--lg-bg-hover)}
+/* цветные состояния возвращаем поверх hover */
+.cat-chip.active,.side-link.active,.rail-group .rail-btn.active,.icon-btn.active{background:var(--lg-bg-hover)}
+.lk-cell.sel{background:var(--blue);border-color:transparent}
+.lk-cell.hit{background:#1f7a4d;border-color:rgba(43,213,118,.7)}
+.mine.gem{background:#0e3b2a;border-color:rgba(43,213,118,.55)}
+.mine.bomb{background:#4a1420;border-color:rgba(255,82,82,.55)}
+.rl-bet.active{background:var(--blue);color:#fff}
+.cp-btn.ok{background:var(--blue);color:#fff}
+.ava-pick.selected{background:var(--blue-soft);border-color:var(--blue)}
+
+/* 3) цветные плитки, баннеры и окна игр — цвет сохраняем, добавляем стеклянную кромку и блик */
+.gc-art::before{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.18),inset 1px 0 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.12)}
+.page-banner{border-color:var(--lg-line)}
+.page-banner::after{border-radius:inherit;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.14)}
+.island,.slot-machine,.bj-table,.si-pill,.reels-frame{
+  border-color:rgba(255,255,255,.24);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.14),0 16px 34px -18px rgba(0,0,0,.8);
+}
+.bj-table{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.14),inset 0 0 46px rgba(0,0,0,.35),0 16px 34px -18px rgba(0,0,0,.8)}
+.btn-gold,.wallet-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.22),0 10px 22px -12px rgba(0,0,0,.7)}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .notif-panel,.side-nav,.bal-pill,.dock-pill,.cookie,.toast{background:linear-gradient(180deg,#273140,#151b24 60%,#1c242f)}
+}
+
+/* ---------- скругление в стиле iOS: единая шкала радиусов ---------- */
+.panel,.stage-window,.page-banner,.promo-card,.wr-hero,.notif-panel,.slot-machine,.bj-table,.cookie{
+  border-radius:26px;
+}
+.side-nav{border-radius:30px}
+.reels-frame,.island,.stat-card,.chart-card,.wr-card,.task,.pod{
+  border-radius:22px;
+}
+.lb-row,.notif-row,.feed-row,.strip,.ticker,.stat-row .cell,.lb-empty,.games-empty{
+  border-radius:18px;
+}
+.gc-art,.die,.reel,.btn-danger{
+  border-radius:20px;
+}
+.bet-pill,.text-input,.lk-cell,.mine,.ava-pick,.menu-link,.side-link,.icon-btn,.rail-btn,.slot-ico,.rail-burger{
+  border-radius:16px;
+}
+.rail-group{border-radius:28px}
+.card{border-radius:14px}
+.notif-ico,.island-ico,.island-close,.task-ico{
+  border-radius:14px;
+}
+.pc-badge,.gc-badge,.stage-chip,.notif-clear,.lb-name em{
+  border-radius:999px;
+}
+code{border-radius:8px}
+::-webkit-scrollbar-thumb{border-radius:999px}
+.h-dot{border-radius:10px}
+.search-box{border-radius:18px}
