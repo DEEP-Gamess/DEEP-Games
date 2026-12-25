@@ -35,7 +35,9 @@ html{-webkit-text-size-adjust:100%;text-transform:lowercase;scroll-behavior:smoo
 body{
   margin:0;min-height:100vh;
   font-family:var(--fm);font-size:15px;line-height:1.45;color:var(--text);
-  background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 420px at 85% -120px,rgba(47,127,247,.10),transparent 70%),radial-gradient(700px 380px at 8% 102%,rgba(43,213,118,.05),transparent 70%),var(--bg);
+  background-attachment:fixed;
+  overflow-x:clip;-webkit-font-smoothing:antialiased;
   -webkit-touch-callout:none;
 }
 img,svg{display:block;max-width:100%}
@@ -332,6 +334,10 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
 .g-mines .gc-art{--c1:#1f8ef1;--c2:#0b2f7a}
 .g-crash .gc-art{--c1:#ff8a1f;--c2:#8f1d1d}
 .g-dice .gc-art{--c1:#6c5df0;--c2:#2a1a9a}
+.g-wheel .gc-art{--c1:#d9a021;--c2:#6b4408}
+.g-hilo .gc-art{--c1:#1793c9;--c2:#0a3a6b}
+.g-coins .gc-art{--c1:#d4a72c;--c2:#70500c}
+.g-lucky .gc-art{--c1:#2ab57a;--c2:#0b4a36}
 .gc-ico{position:relative;z-index:1;width:clamp(30px,3.9vw,58px);height:clamp(30px,3.9vw,58px);display:grid;place-items:center;color:#fff;filter:drop-shadow(0 6px 10px rgba(0,0,0,.38));transition:transform .22s var(--ease-spring)}
 .gc-ico svg{width:100%;height:100%}
 .game-card:hover .gc-ico{transform:scale(1.08)}
@@ -436,6 +442,10 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
 .gslide[data-game="mines"] .slot-ico::before{content:'✦'}
 .gslide[data-game="crash"] .slot-ico::before{content:'↗'}
 .gslide[data-game="dice"] .slot-ico::before{content:'⚄'}
+.gslide[data-game="wheel"] .slot-ico::before{content:'◎'}
+.gslide[data-game="hilo"] .slot-ico::before{content:'⇅'}
+.gslide[data-game="coins"] .slot-ico::before{content:'◐'}
+.gslide[data-game="lucky"] .slot-ico::before{content:'7'}
 .game-name{font-size:16px;font-weight:800;letter-spacing:.01em;line-height:1.2;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .game-sub{margin-top:2px;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .streak-box{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
@@ -605,6 +615,40 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
 .dice-stage.rolling .die{animation:dieRoll .3s linear infinite;border-color:var(--blue)}
 .dice-stage.rolling .die:last-child{animation-direction:reverse}
 @keyframes dieRoll{0%{transform:translateY(-5px) rotate(-7deg)}50%{transform:translateY(5px) rotate(7deg)}100%{transform:translateY(-5px) rotate(-7deg)}}
+
+/* ---------- колесо ---------- */
+.wh-stage{display:flex;justify-content:center;padding:8px 0 12px}
+.wh-wrap{--wh:min(310px,80vw);position:relative;width:var(--wh);height:var(--wh);display:grid;place-items:center}
+.wh-disc{width:100%;height:100%;border-radius:50%;transition:transform 3.2s cubic-bezier(.12,.78,.16,1);will-change:transform;border:5px solid #0c1015;box-shadow:0 18px 30px -12px #000,inset 0 0 0 2px rgba(255,255,255,.12)}
+.wh-lbl{position:absolute;left:50%;top:50%;width:34px;margin-left:-17px;margin-top:-9px;text-align:center;font-size:12.5px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none;line-height:18px}
+.wh-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24%;height:24%;border-radius:50%;display:grid;place-items:center;background:#0e1115;border:2px solid rgba(255,203,69,.7);font-size:19px;font-weight:800;color:#fff;z-index:2;box-shadow:0 6px 14px -4px #000}
+.wh-pointer{position:absolute;left:50%;top:-8px;z-index:3;width:0;height:0;transform:translateX(-50%);border-left:10px solid transparent;border-right:10px solid transparent;border-top:18px solid var(--gold);filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+
+/* ---------- хай-лоу ---------- */
+.hl-stage{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;min-height:164px;padding:14px 0 8px}
+.hl-card{width:96px;height:134px;font-size:1.25em}
+.hl-card b{font-size:30px;top:9px;left:11px}
+.hl-card i{font-size:40px}
+.hl-info{font-size:13.5px;font-weight:700;color:var(--soft);text-align:center;max-width:220px}
+.hl-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px;margin:0 auto 4px}
+.gslide[data-game="hilo"] .bet-bar,.gslide[data-game="hilo"] .status,
+.gslide[data-game="wheel"] .bet-bar,.gslide[data-game="wheel"] .status,
+.gslide[data-game="coins"] .bet-bar,.gslide[data-game="coins"] .status,
+.gslide[data-game="lucky"] .bet-bar,.gslide[data-game="lucky"] .status{max-width:560px;margin-left:auto;margin-right:auto}
+
+/* ---------- монетка ---------- */
+.cn-stage{display:flex;justify-content:center;padding:14px 0 6px;perspective:700px}
+.cn-coin{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;font-size:44px;font-weight:800;color:#5a3d0e;transform-style:preserve-3d;background:radial-gradient(circle at 35% 28%,#fff3cc 0 14%,#ffcb45 46%,#c68d26 78%,#7d5716 100%);border:3px solid rgba(255,255,255,.4);box-shadow:0 14px 26px -12px #000,inset 0 -6px 12px rgba(0,0,0,.3),inset 0 4px 6px rgba(255,255,255,.6)}
+.cn-coin.flip{animation:coinSpin 1.5s cubic-bezier(.3,.1,.4,1)}
+@keyframes coinSpin{0%{transform:rotateX(0)}100%{transform:rotateX(1800deg)}}
+
+/* ---------- счастливое число ---------- */
+.lk-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:420px;margin:6px auto 6px}
+.lk-cell{aspect-ratio:1/1;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-3);color:#fff;font-family:inherit;font-size:19px;font-weight:800;cursor:pointer;display:grid;place-items:center;transition:transform .18s var(--ease-spring),background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.lk-cell:hover{border-color:rgba(47,127,247,.55);background:var(--surface-4)}
+.lk-cell:active{transform:scale(.94)}
+.lk-cell.sel{background:var(--blue);border-color:transparent}
+.lk-cell.hit{background:#1f7a4d;border-color:rgba(43,213,118,.7);transform:scale(1.06)}
 
 /* ---------- статистика ---------- */
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -780,6 +824,29 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
 .cp-btn.ok{background:var(--blue);color:#fff}
 .cp-btn.ok:hover{background:var(--blue-2)}
 
+/* ---------- новогодняя гирлянда (картинка, мигает) ---------- */
+.garland{
+  position:relative;height:74px;margin-left:var(--rail);pointer-events:none;
+  background:url('garland.png') center top / auto 100% repeat-x;
+  animation:garlandBlink 1.8s ease-in-out infinite;
+}
+.garland::after{
+  content:'';position:absolute;inset:auto 0 0 0;height:26px;
+  background:linear-gradient(180deg,rgba(14,17,21,0),rgba(14,17,21,.85));
+}
+@keyframes garlandBlink{
+  0%,100%{opacity:.82;filter:brightness(.85) saturate(.9)}
+  50%{opacity:1;filter:brightness(1.3) saturate(1.25)}
+}
+
+/* ---------- 3D-снег на нижних пилюлях (картинка) ---------- */
+.dock-snow{
+  position:absolute;left:-2px;right:-2px;top:-13px;height:27px;z-index:3;pointer-events:none;
+  background:url('snow-cap.png') center bottom / 100% auto no-repeat;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));
+}
+.dock-pill{position:relative;overflow:visible}
+
 /* ---------- тост / снег ---------- */
 .toast{
   position:fixed;left:50%;top:72px;z-index:120;max-width:calc(100vw - 24px);text-align:center;
@@ -810,6 +877,7 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
 }
 @media (max-width:1024px){
   .rail{display:none}
+  .garland{margin-left:0}
   .app-header{margin-left:0;padding:calc(10px + env(safe-area-inset-top)) 16px 0}
   .header-row{height:56px;gap:8px;grid-template-columns:auto minmax(0,1fr) auto}
   .hdr-search,.hdr-menu{display:none}
@@ -959,3 +1027,26 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
 @keyframes splashSub{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes brandTree{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(8deg) scale(1.06)}}
 @keyframes brandText{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 14px rgba(47,127,247,.6)}}
+
+/* ---------- праздничный интерфейс (оптимизировано: только CSS, без лишних картинок) ---------- */
+/* снежные шапки на баннерах и карточках — используется уже загруженная снежная шапка */
+.page-banner::before,.promo-card::before,.stage-window::before{
+  content:'';position:absolute;left:0;right:0;top:0;height:30px;z-index:2;pointer-events:none;
+  background:url('snow-cap.png') center top/100% auto no-repeat;opacity:.9;
+}
+.promo-card::before{height:22px;opacity:.85}
+.stage-window{position:relative}
+.stage-window::before{height:26px;z-index:5;opacity:.8}
+/* золотые искры на заголовках баннеров */
+.pb-title::after{content:' ✦';color:var(--gold);font-size:.68em;vertical-align:.12em;text-shadow:0 0 12px rgba(255,203,69,.55)}
+/* праздничный градиент у крупных заголовков */
+.sect-title.big span{background:linear-gradient(92deg,#ffffff 0%,#cfe2ff 55%,#ffd873 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* мягкий золотой блик на главных кнопках */
+.btn-gold{isolation:isolate}
+.btn-gold::after{content:'';position:absolute;top:-20%;bottom:-20%;left:-70%;width:55%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:festiveShine 5.5s ease-in-out infinite}
+@keyframes festiveShine{0%,72%{left:-70%}92%,100%{left:135%}}
+/* снежинка на шапке бренда */
+.brand-text::after{content:' ❄';color:#bfe0ff;font-size:.62em;vertical-align:.28em}
+/* праздничная рамка активной пилюли в доке */
+.dock-btn.active{box-shadow:0 0 0 1px rgba(255,203,69,.55),0 0 12px rgba(255,203,69,.3)}

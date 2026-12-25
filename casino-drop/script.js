@@ -146,9 +146,13 @@ const GAMES=[
   {id:'roulette',name:'РУЛЕТКА',desc:'37 секторов, зеро ×14',icon:I(`<path fill-rule="evenodd" d="M12 2.4a9.6 9.6 0 1 0 0 19.2 9.6 9.6 0 0 0 0-19.2zm0 3.6a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/><circle cx="12" cy="12" r="2.3"/><rect x="11.1" y="5.4" width="1.8" height="13.2" rx=".9"/><rect x="5.4" y="11.1" width="13.2" height="1.8" rx=".9"/>`)},
   {id:'mines',name:'МИНЫ',desc:'5×5 клеток, множитель растёт',icon:I(`<circle cx="10.4" cy="14.4" r="7"/><path d="M15.6 9.2 18.3 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="19.6" cy="5.2" r="1.7"/>`)},
   {id:'crash',name:'ОБВАЛ',desc:'Забери до взрыва',icon:I(`<path d="M1.8 18.6 9 11.4l4 4 6.5-6.5H15V7h7v7h-2.2V9.9l-6.8 6.9-4-4-4.9 4.9z"/>`)},
-  {id:'dice',name:'КОСТИ',desc:'Угадай сумму двух кубиков',icon:I(`<path fill-rule="evenodd" d="M6.6 3h10.8A3.6 3.6 0 0 1 21 6.6v10.8a3.6 3.6 0 0 1-3.6 3.6H6.6A3.6 3.6 0 0 1 3 17.4V6.6A3.6 3.6 0 0 1 6.6 3zM6.4 8.2a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0zM13.8 8.2a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0zM10.2 12a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0zM6.4 15.8a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0zM13.8 15.8a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0z"/>`)}
+  {id:'dice',name:'КОСТИ',desc:'Угадай сумму двух кубиков',icon:I(`<path fill-rule="evenodd" d="M6.6 3h10.8A3.6 3.6 0 0 1 21 6.6v10.8a3.6 3.6 0 0 1-3.6 3.6H6.6A3.6 3.6 0 0 1 3 17.4V6.6A3.6 3.6 0 0 1 6.6 3zM6.4 8.2a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0zM13.8 8.2a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0zM10.2 12a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0zM6.4 15.8a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0zM13.8 15.8a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0z"/>`)},
+  {id:'wheel',name:'КОЛЕСО',desc:'12 секторов, множители до ×10',icon:I(`<path fill-rule="evenodd" d="M12 2.2a9.8 9.8 0 1 0 0 19.6 9.8 9.8 0 0 0 0-19.6zm0 3.4a6.4 6.4 0 1 1 0 12.8 6.4 6.4 0 0 1 0-12.8z"/><path d="M12 5.6 14.6 12 12 18.4 9.4 12z"/><path d="M10.4 0h3.2L12 3.6z"/>`)},
+  {id:'hilo',name:'ХАЙ-ЛОУ',desc:'Угадай: следующая карта больше или меньше',icon:I(`<path d="M7 3.6 12.6 9.4H8.8V20H5.2V9.4H1.4z"/><path d="M17 20.4 11.4 14.6h3.8V4h3.6v10.6h3.8z"/>`)},
+  {id:'coins',name:'МОНЕТКА',desc:'Орёл или решка, выигрыш ×1.95',icon:I(`<circle cx="9" cy="12" r="7.6"/><path d="M15.6 6.2a7.6 7.6 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9 7.6 10.2 10.3l2.9.3-2.2 2 .66 2.9L9 13.9l-2.56 1.6.66-2.9-2.2-2 2.9-.3z" fill="#0e1115"/>`)},
+  {id:'lucky',name:'ЧИСЛО',desc:'Угадай число от 1 до 10, выигрыш ×9.5',icon:I(`<rect x="3" y="3" width="18" height="18" rx="4.6"/><path d="M5.6 7.4h12.8l-7.4 10.6H6.8l5.8-8.4H5.6z" fill="#0e1115"/>`)}
 ];
-const GAME_NAMES={slot:'Барабаны',blackjack:'Блэкджек',roulette:'Рулетка',mines:'Мины',crash:'Обвал',dice:'Кости'};
+const GAME_NAMES={slot:'Барабаны',blackjack:'Блэкджек',roulette:'Рулетка',mines:'Мины',crash:'Обвал',dice:'Кости',wheel:'Колесо',hilo:'Хай-лоу',coins:'Монетка',lucky:'Число'};
 const PAYTABLE={};
 for(const [id,m] of Object.entries(MODES)){
   const T=m.symbols.reduce((a,[,w])=>a+w,0), triple={};
@@ -167,7 +171,10 @@ const WINTER_TASKS=[
   {id:'w_bonus',icon:'🎁',title:'Забрать ежедневный бонус',reward:300000,need:1,key:'bonusesClaimed'},
   {id:'w_bet',icon:'⛄',title:'Поставить 100 000 монет',reward:500000,need:100000,key:'totalBet'},
   {id:'w_lvl',icon:'❄️',title:'Достичь 5 уровня',reward:600000,need:5,key:'level'},
-  {id:'w_jp',icon:'💰',title:'Сорвать джекпот на барабанах',reward:2000000,need:1,key:'jackpotHits'}
+  {id:'w_jp',icon:'💰',title:'Сорвать джекпот на барабанах',reward:2000000,need:1,key:'jackpotHits'},
+  {id:'w_wh',icon:'🎡',title:'Сделать 5 вращений колеса',reward:400000,need:5,key:'modePlays.wheel'},
+  {id:'w_hl',icon:'🃏',title:'Сыграть 5 раундов в хай-лоу',reward:400000,need:5,key:'modePlays.hilo'},
+  {id:'w_cn',icon:'🪙',title:'Подбросить монетку 10 раз',reward:300000,need:10,key:'modePlays.coins'}
 ];
 const getPath=(o,p)=>String(p).split('.').reduce((a,k)=>(a==null?0:a[k]),o)||0;
 const TASK_TYPES=[['spins','Спины'],['wins','Победы']];
@@ -179,7 +186,7 @@ const defaultState={
   bonusStreak:0,lastBonusClaim:0,taskCycle:1,taskProgress:{spins:0,wins:0},
   settings:{sound:true,notifications:true,volume:.7},
   balanceHistory:[],topSpins:[],winterTasksDone:{},
-  modePlays:{slot:0,classic:0,blackjack:0,roulette:0,mines:0,crash:0,dice:0},
+  modePlays:{slot:0,classic:0,blackjack:0,roulette:0,mines:0,crash:0,dice:0,wheel:0,hilo:0,coins:0,lucky:0},
   joinedAt:Date.now(),jackpotHits:0,maxWinStreak:0,bonusesClaimed:0,tasksDone:0,biggestBet:0,rouletteHistory:[],
   notifs:[],notifUnread:0
 };
@@ -219,7 +226,7 @@ let s=load();
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){} markDirty(); }
 const capWin=p=>Math.min(MAX_WIN,Math.max(0,Math.floor(Number(p)||0)));
 function addBal(n){ const add=Math.max(0,Math.floor(Number(n)||0)); s.balance+=add; return add; }
-const totalGames=()=>(s.spins||0)+((s.modePlays.blackjack||0)+(s.modePlays.roulette||0)+(s.modePlays.mines||0)+(s.modePlays.crash||0)+(s.modePlays.dice||0));
+const totalGames=()=>(s.spins||0)+Object.keys(s.modePlays||{}).reduce((a,k)=>(k==='classic'||k==='slot')?a:a+(Number(s.modePlays[k])||0),0);
 
 /* ================= AUDIO / HELPERS ================= */
 let ac=null;
@@ -249,7 +256,7 @@ function burst(){}
 function floatNum(){}
 let toastT;
 function toast(t){const el=$('toast');if(!el)return;el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),1800)}
-const tierText=k=>({JACKPOT:'ДЖЕКПОТ','EPIC WIN':'ЭПИК ВИН','MEGA WIN':'МЕГА ВИН','BIG WIN':'БИГ ВИН',WIN:'ВЫИГРЫШ','CRASH WIN':'ОБВАЛ ВИН',BLACKJACK:'БЛЭКДЖЕК 21','ROULETTE WIN':'РУЛЕТКА ВИН','MINES WIN':'МИНЫ ВИН','DICE WIN':'КОСТИ ВИН'})[k]||'МИМО';
+const tierText=k=>({JACKPOT:'ДЖЕКПОТ','EPIC WIN':'ЭПИК ВИН','MEGA WIN':'МЕГА ВИН','BIG WIN':'БИГ ВИН',WIN:'ВЫИГРЫШ','CRASH WIN':'ОБВАЛ ВИН',BLACKJACK:'БЛЭКДЖЕК 21','ROULETTE WIN':'РУЛЕТКА ВИН','MINES WIN':'МИНЫ ВИН','DICE WIN':'КОСТИ ВИН','WHEEL WIN':'КОЛЕСО ВИН','HILO WIN':'ХАЙ-ЛОУ ВИН','COIN WIN':'МОНЕТКА ВИН','LUCKY WIN':'ЧИСЛО ВИН'})[k]||'МИМО';
 function playerTitle(){
   const b=s.balance;
   if(b>=5e7)return 'КОСМИЧЕСКИЙ ИМПЕРАТОР';
@@ -692,6 +699,175 @@ function rollDice(){
   },60);
 }
 
+/* ================= КОЛЕСО ================= */
+let whBusy=false, whRot=0;
+const WHEEL_SECTORS=[0,1.5,0,2,0,10,0,1.2,0,3,0,0.5];
+function buildWheelGame(){
+  const disc=$('whDisc'); if(!disc) return;
+  const n=WHEEL_SECTORS.length, seg=360/n;
+  const colors=WHEEL_SECTORS.map(v=>v>=10?'#c68d26':v>=3?'#2f7ff7':v>=2?'#1f8a5c':v>=1?'#2a4f8f':v>0?'#3a4a63':'#1b2431');
+  disc.style.background='conic-gradient(from '+(-seg/2)+'deg,'+colors.map((c,i)=>c+' '+(i*seg)+'deg '+((i+1)*seg)+'deg').join(',')+')';
+  disc.innerHTML=WHEEL_SECTORS.map((v,i)=>{const a=i*seg;return '<span class="wh-lbl" style="transform:rotate('+a+'deg) translateY(calc(-1 * (var(--wh) / 2 - 36px))) rotate('+(-a)+'deg)">'+(v?v:'0')+'</span>'}).join('');
+}
+function wheelSpin(){
+  if(whBusy) return;
+  const bet=ensureBet('wheelBet'); if(!bet||s.balance<bet) return;
+  whBusy=true; s.balance-=bet; s.totalBet+=bet; s.biggestBet=Math.max(s.biggestBet,bet); s.modePlays.wheel=(s.modePlays.wheel||0)+1;
+  $('wheelSpin').disabled=true; $('whHub').textContent='…'; $('wheelStatus').textContent='колесо крутится…';
+  play('spin'); save(); render();
+  const n=WHEEL_SECTORS.length, seg=360/n, idx=Math.floor(Math.random()*n);
+  whRot=whRot+360*5+((((-idx*seg-whRot)%360)+360)%360);
+  $('whDisc').style.transform='rotate('+whRot+'deg)';
+  setTimeout(()=>{
+    const mult=WHEEL_SECTORS[idx];
+    if(mult>0){
+      const p=addBal(capWin(Math.floor(bet*mult)));
+      s.totalWon+=p; s.wins++; s.winStreak++; maxStreak();
+      s.taskProgress.wins=(s.taskProgress.wins||0)+1;
+      s.best=Math.max(s.best,p); s.lastWin=p; s.lastTier='WHEEL WIN';
+      s.history.unshift({time:nowTime(),text:'Колесо ×'+mult,amount:p});
+      $('whHub').textContent='×'+mult;
+      $('wheelStatus').innerHTML='Сектор ×'+mult+' · +'+fmt(p)+COIN;
+      play(mult>=5?'big':'win');
+      if(s.settings.notifications) stageWin('WHEEL WIN',p,'star');
+    } else {
+      s.winStreak=0; s.history.unshift({time:nowTime(),text:'Колесо · мимо',amount:-bet});
+      $('whHub').textContent='0'; $('wheelStatus').textContent='Сектор 0 · ставка сгорела'; play('lose');
+    }
+    s.history=s.history.slice(0,30); pushBalance(); addXp(3);
+    whBusy=false; $('wheelSpin').disabled=false; save(); render();
+  },3300);
+}
+
+/* ================= ХАЙ-ЛОУ ================= */
+let hlActive=false, hlBet=0, hlMult=1, hlStreak=0, hlCard=7;
+const HL_RANKS={11:'J',12:'Q',13:'K',14:'A'};
+const hlLabel=v=>HL_RANKS[v]||String(v);
+function hlPaint(card,suit){
+  const el=$('hlCard'); if(!el) return;
+  el.innerHTML='<b>'+hlLabel(card)+'</b><i>'+suit+'</i>';
+  el.style.color=(suit==='♥'||suit==='♦')?'#c92a3c':'#16181d';
+}
+function hlUI(){
+  const on=hlActive;
+  if($('hlStart')) $('hlStart').disabled=on;
+  if($('hlHi')) $('hlHi').disabled=!on;
+  if($('hlLo')) $('hlLo').disabled=!on;
+  if($('hlBet')) $('hlBet').disabled=on;
+  if($('hlMultBadge')) $('hlMultBadge').textContent='×'+hlMult.toFixed(2);
+  if($('hlCash')){ const can=on&&hlStreak>0; $('hlCash').disabled=!can; $('hlCash').textContent='ЗАБРАТЬ '+fmt(can?Math.floor(hlBet*hlMult):0); }
+  if($('hlInfo')) $('hlInfo').textContent=on?(hlStreak?('серия '+hlStreak+' · множитель ×'+hlMult.toFixed(2)):'угадай: больше или меньше?'):'сделай ставку и начни раунд';
+}
+function hlStart(){
+  if(hlActive) return;
+  const bet=ensureBet('hlBet'); if(!bet||s.balance<bet) return;
+  s.balance-=bet; s.totalBet+=bet; s.biggestBet=Math.max(s.biggestBet,bet); s.modePlays.hilo=(s.modePlays.hilo||0)+1;
+  hlActive=true; hlBet=bet; hlMult=1; hlStreak=0;
+  hlCard=2+Math.floor(Math.random()*12);
+  hlPaint(hlCard,Math.random()<.5?'♥':'♠');
+  $('hlStatus').textContent='Угадай: следующая карта больше или меньше?';
+  play('tick'); save(); render(); hlUI();
+}
+function hlGuess(dir){
+  if(!hlActive) return;
+  const next=2+Math.floor(Math.random()*13), suit=['♠','♥','♦','♣'][Math.floor(Math.random()*4)];
+  const ok=dir==='hi'?next>hlCard:next<hlCard;
+  hlPaint(next,suit);
+  if(ok){
+    hlStreak++; hlMult=Math.round(hlMult*1.85*100)/100;
+    $('hlStatus').innerHTML='Верно! Следующая карта '+hlLabel(next)+' · серия '+hlStreak+' · ×'+hlMult.toFixed(2);
+    play('tick');
+  } else {
+    s.winStreak=0;
+    s.history.unshift({time:nowTime(),text:'Хай-лоу · '+hlLabel(next),amount:-hlBet}); s.history=s.history.slice(0,30);
+    pushBalance(); $('hlStatus').textContent='Не угадал — ставка сгорела'; play('lose'); vibrate(20);
+    hlActive=false; hlStreak=0; hlMult=1; addXp(2); save(); render();
+  }
+  hlCard=next; hlUI();
+}
+function hlCash(){
+  if(!hlActive||hlStreak<=0) return;
+  const p=addBal(capWin(Math.floor(hlBet*hlMult)));
+  s.totalWon+=p; s.wins++; s.winStreak++; maxStreak();
+  s.taskProgress.wins=(s.taskProgress.wins||0)+1;
+  s.best=Math.max(s.best,p); s.lastWin=p; s.lastTier='HILO WIN';
+  s.history.unshift({time:nowTime(),text:'Хай-лоу ×'+hlMult.toFixed(2),amount:p}); s.history=s.history.slice(0,30);
+  pushBalance(); addXp(5);
+  $('hlStatus').innerHTML='Забрано '+fmt(p)+COIN+' · ×'+hlMult.toFixed(2);
+  if(s.settings.notifications) stageWin('HILO WIN',p,'diamond');
+  play('win'); hlActive=false; hlStreak=0; hlMult=1; save(); render(); hlUI();
+}
+
+/* ================= МОНЕТКА ================= */
+let cnBusy=false, cnSide='heads';
+function coinFlip(){
+  if(cnBusy) return;
+  const bet=ensureBet('coinBet'); if(!bet||s.balance<bet) return;
+  cnBusy=true; s.balance-=bet; s.totalBet+=bet; s.biggestBet=Math.max(s.biggestBet,bet); s.modePlays.coins=(s.modePlays.coins||0)+1;
+  $('coinFlipBtn').disabled=true; $('coinStatus').textContent='монетка в воздухе…';
+  const coin=$('cnCoin'); coin.classList.remove('flip'); void coin.offsetWidth; coin.classList.add('flip');
+  const res=Math.random()<.5?'heads':'tails';
+  let ticks=0; const iv=setInterval(()=>{ $('cnFace').textContent=(ticks++%2)?'р':'о'; },110);
+  play('spin'); save(); render();
+  setTimeout(()=>{
+    clearInterval(iv);
+    coin.classList.remove('flip'); $('cnFace').textContent=res==='heads'?'о':'р';
+    if(res===cnSide){
+      const p=addBal(capWin(Math.floor(bet*1.95)));
+      s.totalWon+=p; s.wins++; s.winStreak++; maxStreak();
+      s.taskProgress.wins=(s.taskProgress.wins||0)+1;
+      s.best=Math.max(s.best,p); s.lastWin=p; s.lastTier='COIN WIN';
+      s.history.unshift({time:nowTime(),text:'Монетка ('+(res==='heads'?'орёл':'решка')+')',amount:p});
+      $('coinStatus').innerHTML='Выпало '+(res==='heads'?'орёл':'решка')+' · +'+fmt(p)+COIN;
+      play('win'); if(s.settings.notifications) stageWin('COIN WIN',p,'coin');
+    } else {
+      s.winStreak=0; s.history.unshift({time:nowTime(),text:'Монетка ('+(res==='heads'?'орёл':'решка')+')',amount:-bet});
+      $('coinStatus').textContent='Выпало '+(res==='heads'?'орёл':'решка')+' · мимо'; play('lose');
+    }
+    s.history=s.history.slice(0,30); pushBalance(); addXp(3);
+    cnBusy=false; $('coinFlipBtn').disabled=false; save(); render();
+  },1500);
+}
+
+/* ================= СЧАСТЛИВОЕ ЧИСЛО ================= */
+let lkBusy=false, lkPick=7;
+function buildLucky(){
+  const g=$('lkGrid'); if(!g) return;
+  g.innerHTML=Array.from({length:10},(_,i)=>'<button class="lk-cell'+(i+1===lkPick?' sel':'')+'" type="button" data-n="'+(i+1)+'">'+(i+1)+'</button>').join('');
+}
+function luckySpin(){
+  if(lkBusy) return;
+  const bet=ensureBet('lkBet'); if(!bet||s.balance<bet) return;
+  lkBusy=true; s.balance-=bet; s.totalBet+=bet; s.biggestBet=Math.max(s.biggestBet,bet); s.modePlays.lucky=(s.modePlays.lucky||0)+1;
+  $('lkSpin').disabled=true; $('lkStatus').textContent='число выпадает…'; play('spin'); save(); render();
+  const cells=[...document.querySelectorAll('.lk-cell')];
+  const res=1+Math.floor(Math.random()*10);
+  let n=0;
+  const iv=setInterval(()=>{
+    cells.forEach(c=>c.classList.remove('hit'));
+    cells[n%10].classList.add('hit');
+    if(++n>14){
+      clearInterval(iv);
+      cells.forEach(c=>c.classList.remove('hit'));
+      const hitEl=cells[res-1]; if(hitEl) hitEl.classList.add('hit');
+      if(res===lkPick){
+        const p=addBal(capWin(Math.floor(bet*9.5)));
+        s.totalWon+=p; s.wins++; s.winStreak++; maxStreak();
+        s.taskProgress.wins=(s.taskProgress.wins||0)+1;
+        s.best=Math.max(s.best,p); s.lastWin=p; s.lastTier='LUCKY WIN';
+        s.history.unshift({time:nowTime(),text:'Число ('+res+')',amount:p});
+        $('lkStatus').innerHTML='Выпало '+res+' · +'+fmt(p)+COIN;
+        play('big'); if(s.settings.notifications) stageWin('LUCKY WIN',p,'star');
+      } else {
+        s.winStreak=0; s.history.unshift({time:nowTime(),text:'Число ('+res+')',amount:-bet});
+        $('lkStatus').textContent='Выпало '+res+' · мимо'; play('lose');
+      }
+      s.history=s.history.slice(0,30); pushBalance(); addXp(3);
+      lkBusy=false; $('lkSpin').disabled=false; save(); render();
+    }
+  },90);
+}
+
 /* ================= BONUS / TASKS ================= */
 const bonusReady=()=>{if(s.lastBonusClaim&&Date.now()-s.lastBonusClaim>2*86400000&&s.bonusStreak>0)s.bonusStreak=0;return Date.now()-s.lastBonusClaim>=86400000};
 const bonusReward=()=>Math.floor(10000*(1+s.bonusStreak)*Math.pow(1.06,Math.min(s.bonusStreak,50)));
@@ -916,9 +1092,9 @@ function renderTop(){
 }
 
 /* ================= GAMES GRID & STAGE ================= */
-const GAME_TAG={slot:'TOP',blackjack:'LIVE',roulette:'LIVE',mines:'×100',crash:'HOT',dice:'NEW'};
-const GAME_CAT={slot:'slots',blackjack:'live',roulette:'live',mines:'instant',crash:'crash',dice:'instant'};
-const GAME_ONLINE={slot:429,blackjack:312,roulette:198,mines:516,crash:642,dice:287};
+const GAME_TAG={slot:'TOP',blackjack:'LIVE',roulette:'LIVE',mines:'×100',crash:'HOT',dice:'NEW',wheel:'×10',hilo:'NEW',coins:'×2',lucky:'×9' };
+const GAME_CAT={slot:'slots',blackjack:'live',roulette:'live',mines:'instant',crash:'crash',dice:'instant',wheel:'instant',hilo:'instant',coins:'instant',lucky:'instant'};
+const GAME_ONLINE={slot:429,blackjack:312,roulette:198,mines:516,crash:642,dice:287,wheel:371,hilo:244,coins:533,lucky:408};
 let activeCat='all', searchQ='';
 function setCat(cat){
   activeCat=cat||'all';
@@ -1107,7 +1283,7 @@ function initCookie(){
 function init(){
   loadLbCache(); initCookie();
   setTimeout(()=>{ const sp=document.getElementById('splash'); if(sp) sp.classList.add('hide'); }, 2600);
-  buildMines(); buildWheel(); renderRlHist(); applySlotUI(); buildSubModes();
+  buildMines(); buildWheel(); buildWheelGame(); buildLucky(); hlUI(); renderRlHist(); applySlotUI(); buildSubModes();
   buildGamesGrid(); openGame(s.activeGame, false);
   renderAvatars(); render(); resetReels();
   if(!s.notifs.length){
@@ -1199,6 +1375,17 @@ function init(){
     b.classList.add('active'); diceType=b.dataset.dbet;
   };
   if($('diceRoll')) $('diceRoll').onclick=rollDice;
+  if($('wheelSpin')) $('wheelSpin').onclick=wheelSpin;
+  if($('hlStart')) $('hlStart').onclick=hlStart;
+  if($('hlHi')) $('hlHi').onclick=()=>hlGuess('hi');
+  if($('hlLo')) $('hlLo').onclick=()=>hlGuess('lo');
+  if($('hlCash')) $('hlCash').onclick=hlCash;
+  const cbEl=$('coinBets');
+  if(cbEl) cbEl.onclick=e=>{ const b=e.target.closest('[data-cbet]'); if(!b||cnBusy) return; document.querySelectorAll('#coinBets .rl-bet').forEach(x=>x.classList.remove('active')); b.classList.add('active'); cnSide=b.dataset.cbet; };
+  if($('coinFlipBtn')) $('coinFlipBtn').onclick=coinFlip;
+  const lkEl=$('lkGrid');
+  if(lkEl) lkEl.onclick=e=>{ const c=e.target.closest('[data-n]'); if(!c||lkBusy) return; lkPick=+c.dataset.n; document.querySelectorAll('.lk-cell').forEach(x=>x.classList.toggle('sel',x===c)); };
+  if($('lkSpin')) $('lkSpin').onclick=luckySpin;
 
   $('winterTasksWrap').onclick=e=>{
     const b=e.target.closest('[data-wk]'); if(!b) return;
@@ -1257,6 +1444,22 @@ function init(){
   const nick=$('nickInput');
   if(nick) nick.addEventListener('keydown',e=>{ if(e.key==='Enter'&&$('saveNick')) $('saveNick').click(); });
 }
+/* ================= СЕЗОННЫЕ АВАТАРКИ (зима/весна/лето/осень) ================= */
+function seasonNow(){
+  const m=new Date().getMonth();
+  if(m===11||m===0||m===1) return 'winter';
+  if(m>=2&&m<=4) return 'spring';
+  if(m>=5&&m<=7) return 'summer';
+  if(m>=8&&m<=10) return 'autumn';
+  return 'classic';
+}
+function applySeason(){
+  const map={winter:'avatar-winter.png',spring:'avatar-spring.png',summer:'avatar-summer.png',autumn:'avatar-autumn.png',classic:'avatar-classic.png'};
+  const src=map[seasonNow()]||map.classic;
+  const fav=document.getElementById('favicon'); if(fav) fav.href=src;
+  document.querySelectorAll('.brand-tree,.splash-tree').forEach(img=>{ img.src=src; });
+}
+
 /* ================= СНЕГ (зимний вайб) ================= */
 function initSnow(){
   const cv=$('snow'); if(!cv||!cv.getContext) return;
@@ -1303,6 +1506,7 @@ function initSnow(){
   });
 }
 
+applySeason();
 initSnow();
 init();
 })();
