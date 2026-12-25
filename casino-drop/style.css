@@ -35,11 +35,15 @@ html{-webkit-text-size-adjust:100%;text-transform:lowercase;scroll-behavior:smoo
 body{
   margin:0;min-height:100vh;
   font-family:var(--fm);font-size:15px;line-height:1.45;color:var(--text);
-  background:radial-gradient(900px 420px at 85% -120px,rgba(47,127,247,.10),transparent 70%),radial-gradient(700px 380px at 8% 102%,rgba(43,213,118,.05),transparent 70%),var(--bg);
+  background:#1c1c1e;
   background-attachment:fixed;
   overflow-x:clip;-webkit-font-smoothing:antialiased;
   -webkit-touch-callout:none;
 }
+body::before{display:none}
+body::after{display:none}
+@keyframes bgGlow{0%{transform:translate3d(0,0,0) scale(1);opacity:.85}100%{transform:translate3d(2%,-1.5%,0) scale(1.08);opacity:1}}
+@keyframes bgStars{0%{opacity:.4}100%{opacity:.62}}
 img,svg{display:block;max-width:100%}
 img{-webkit-user-drag:none;user-drag:none}
 button,input,select,textarea{font-family:inherit;text-transform:inherit}
@@ -181,7 +185,7 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
   width:min(340px,calc(100vw - 24px));max-height:min(460px,70vh);
   display:flex;flex-direction:column;background:#141920;border:1px solid var(--line-2);border-radius:18px;
   box-shadow:0 24px 60px -20px #000;transform:translateY(-8px) scale(.98);opacity:0;visibility:hidden;
-  transition:opacity .18s,transform .22s var(--ease-out),visibility .22s;
+  transition:opacity .16s,transform .18s var(--ease-out),visibility .18s;
 }
 .notif-panel.open{opacity:1;visibility:visible;transform:none}
 .notif-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -209,7 +213,7 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
   overscroll-behavior:contain;
   box-shadow:0 28px 64px -22px #000;
   transform:translateX(-125%);opacity:0;visibility:hidden;
-  transition:transform .34s var(--ease-spring),opacity .22s,visibility .34s;
+  transition:transform .24s var(--ease-spring),opacity .16s,visibility .24s;
 }
 .side-nav.open{transform:none;opacity:1;visibility:visible}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px 2px 10px}
@@ -397,7 +401,7 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
 .stage-head{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
 .stage-title{margin:0;flex:1;min-width:0;font-size:clamp(18px,2.2vw,25px);font-weight:800;letter-spacing:.01em;line-height:1.12;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stage-chip{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.06em;color:#fff;padding:5px 10px;border-radius:8px;background:#e0243c}
-.stage-window{padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.stage-window{padding:16px;border-radius:18px;background:linear-gradient(180deg,rgba(28,28,30,.92),rgba(18,18,22,.96));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px -18px rgba(0,0,0,.6)}
 
 /* ---------- островок выигрыша в окне игры ---------- */
 .si-bar{position:sticky;top:8px;z-index:40;display:flex;justify-content:center;height:34px;margin:-4px 0 12px;pointer-events:none}
@@ -834,8 +838,8 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
   background:linear-gradient(180deg,rgba(14,17,21,0),rgba(14,17,21,.85));
 }
 @keyframes garlandBlink{
-  0%,100%{opacity:.82;filter:brightness(.85) saturate(.9)}
-  50%{opacity:1;filter:brightness(1.3) saturate(1.25)}
+  0%,100%{opacity:.84}
+  50%{opacity:1}
 }
 
 /* ---------- 3D-снег на нижних пилюлях (картинка) ---------- */
@@ -888,17 +892,17 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
     position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:80;pointer-events:none;
   }
   .dock-pill{
-    display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;
+    display:flex;align-items:center;gap:2px;padding:8px;border-radius:999px;
     background:#181d24;border:1px solid var(--line-2);
     box-shadow:0 14px 34px -12px #000;pointer-events:auto;
   }
   .dock-btn{
-    width:46px;height:46px;flex:none;padding:0;border:0;border-radius:50%;display:grid;place-items:center;
+    width:54px;height:54px;flex:none;padding:0;border:0;border-radius:50%;display:grid;place-items:center;
     background:none;color:var(--soft);cursor:pointer;text-decoration:none;
     transition:background .16s,color .16s,transform .2s var(--ease-spring);
     -webkit-tap-highlight-color:transparent;
   }
-  .dock-btn svg{width:24px;height:24px}
+  .dock-btn svg{width:26px;height:26px}
   .dock-btn:active{transform:scale(.9)}
   .dock-btn.active{background:var(--blue);color:#fff}
   .dock-btn.more-active{background:var(--surface-4);color:#fff}
@@ -985,9 +989,9 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
 }
 @media (max-width:380px){
   .dock{left:8px;right:8px;gap:6px}
-  .dock-pill{padding:5px;gap:0}
-  .dock-btn{width:42px;height:42px}
-  .dock-btn svg{width:20px;height:20px}
+  .dock-pill{padding:6px;gap:0}
+  .dock-btn{width:48px;height:48px}
+  .dock-btn svg{width:22px;height:22px}
   .bal-pill{padding:0 9px;font-size:13px}
   .wallet-btn{width:36px;height:36px}
   .icon-btn{width:32px;height:32px}
@@ -1050,101 +1054,206 @@ code{background:var(--surface-3);border:1px solid var(--line-2);border-radius:5p
 /* праздничная рамка активной пилюли в доке */
 .dock-btn.active{box-shadow:0 0 0 1px rgba(255,203,69,.55),0 0 12px rgba(255,203,69,.3)}
 
-/* ---------- жидкое стекло везде (оптимизировано) ---------- */
+/* =========================================================
+   iOS-СТИЛЬ · ЖИДКОЕ СТЕКЛО · ОПТИМИЗАЦИЯ
+   ========================================================= */
 :root{
-  --lg-line:rgba(255,255,255,.2);
-  --lg-bg:
-    radial-gradient(120% 120% at 14% -18%,rgba(255,255,255,.3) 0%,rgba(255,255,255,.06) 36%,rgba(255,255,255,0) 60%),
-    radial-gradient(110% 120% at 96% 118%,rgba(96,170,255,.18) 0%,rgba(96,170,255,0) 56%),
-    linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.035) 55%,rgba(255,255,255,.075));
-  --lg-bg-hover:
-    radial-gradient(120% 120% at 14% -18%,rgba(255,255,255,.38) 0%,rgba(255,255,255,.09) 36%,rgba(255,255,255,0) 60%),
-    radial-gradient(110% 120% at 96% 118%,rgba(96,170,255,.24) 0%,rgba(96,170,255,0) 56%),
-    linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.06) 55%,rgba(255,255,255,.11));
-  --lg-rim:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.09);
-  --lg-drop:0 14px 32px -20px rgba(0,0,0,.8);
-  --lg-blur:blur(26px) saturate(190%) brightness(1.12);
+  --bg:#050507; --bg-2:#111113;
+  --surface:#1c1c1e; --surface-2:#232326; --surface-3:#2c2c2e; --surface-4:#3a3a3c;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --blue:#0a84ff; --blue-2:#409cff; --blue-soft:rgba(10,132,255,.16);
+  --green:#30d158; --gold:#ffd60a; --red:#ff453a;
+  --soft:#aeaeb5; --muted:#8e8e96; --dim:#636369;
+  --lg-line:rgba(255,255,255,.15);
+  --lg-bg:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  --lg-bg-h:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));
+  --lg-rim:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.06);
+  --lg-drop:0 10px 24px -16px rgba(0,0,0,.7);
 }
+body{background:#1c1c1e}
 
-/* 1) плавающие панели — стекло с размытием фона (только 6 штук) */
-.notif-panel,.side-nav,.bal-pill,.dock-pill,.cookie,.toast{
-  background:var(--lg-bg);
-  -webkit-backdrop-filter:var(--lg-blur);
-  backdrop-filter:var(--lg-blur);
-  border-color:var(--lg-line);
-  box-shadow:0 22px 52px -20px rgba(0,0,0,.85),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.2),inset 1.5px 0 0 rgba(255,255,255,.14),inset 0 0 26px rgba(255,255,255,.05);
+/* ---------- жидкое стекло ---------- */
+/* плавающие панели: настоящее размытие фона (всего 6 элементов) */
+.dock-pill,.side-nav,.notif-panel,.cookie,.toast,.header-row{
+  background-color:rgba(28,28,30,.40);
+  background-image:radial-gradient(120% 140% at 16% -20%,rgba(255,255,255,.26),rgba(255,255,255,0) 55%),linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+  -webkit-backdrop-filter:blur(20px) saturate(200%) brightness(1.05);
+  backdrop-filter:blur(20px) saturate(200%) brightness(1.05);
+  border-color:rgba(255,255,255,.20);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.14),inset 0 0 24px rgba(255,255,255,.05);
+  will-change:transform,opacity;
+  contain:layout paint;
 }
-.bal-pill:hover{background:var(--lg-bg-hover);border-color:rgba(255,255,255,.38)}
-
-/* 2) карточки, панели, строки и поля — то же стекло, но без размытия: один общий градиент и кромка, без лишних слоёв */
-.panel,.stage-window,.stat-card,.chart-card,.task,.wr-card,.notif-row,.lb-row,.ticker,.stat-row .cell,.feed-row,.strip,.promo-card,.pod,.text-input,.search-box,.bet-pill,.slot-ico,.task-ico,.notif-ico,.score-pill,.side-link.active,.rail-group,.rail-burger,.round-btn,.btn-ghost,.px-btn,.cp-btn,.submode,.rl-bet,.lk-cell,.mine,.ava-pick,.profile-card,.top-status{
-  background:var(--lg-bg);
+/* остальные поверхности: та же стеклянная плёнка без размытия — дешево для слабых устройств */
+.panel,.stage-window,.stat-card,.chart-card,.task,.wr-card,.notif-row,.lb-row,.ticker,.stat-row .cell,.feed-row,.strip,.promo-card,.pod,.text-input,.search-box,.bet-pill,.slot-ico,.task-ico,.notif-ico,.score-pill,.side-link.active,.rail-group,.rail-burger,.round-btn,.btn-ghost,.px-btn,.cp-btn,.submode,.rl-bet,.lk-cell,.mine,.ava-pick,.profile-card,.top-status,.bal-pill{
+  background-color:rgba(28,28,30,.62);
+  background-image:var(--lg-bg);
   border-color:var(--lg-line);
   box-shadow:var(--lg-drop),var(--lg-rim);
 }
-/* сохраняем цветные акценты этих карточек */
-.pc-bonus{background:radial-gradient(240px 180px at 100% 50%,rgba(96,170,255,.34),transparent 72%),var(--lg-bg)}
-.pc-top{background:radial-gradient(240px 180px at 100% 50%,rgba(255,203,69,.24),transparent 72%),var(--lg-bg)}
-.wr-hero{background:radial-gradient(480px 200px at 50% 0%,rgba(96,170,255,.26),transparent 70%),var(--lg-bg);border-color:var(--lg-line);box-shadow:var(--lg-drop),var(--lg-rim)}
-.pod-1{background:radial-gradient(240px 140px at 50% 0%,rgba(96,170,255,.32),transparent 70%),var(--lg-bg)}
-.pod-2{background:radial-gradient(240px 140px at 50% 0%,rgba(43,213,118,.24),transparent 70%),var(--lg-bg)}
-.pod-3{background:radial-gradient(240px 140px at 50% 0%,rgba(190,205,230,.2),transparent 70%),var(--lg-bg)}
+/* цветные акценты карточек сохраняем */
+.pc-bonus{background-image:radial-gradient(240px 180px at 100% 50%,rgba(10,132,255,.32),transparent 72%),var(--lg-bg)}
+.pc-top{background-image:radial-gradient(240px 180px at 100% 50%,rgba(255,214,10,.18),transparent 72%),var(--lg-bg)}
+.wr-hero{background-color:rgba(28,28,30,.62);background-image:radial-gradient(480px 200px at 50% 0%,rgba(10,132,255,.24),transparent 70%),var(--lg-bg);border-color:var(--lg-line);box-shadow:var(--lg-drop),var(--lg-rim)}
+.pod-1{background-image:radial-gradient(240px 140px at 50% 0%,rgba(10,132,255,.3),transparent 70%),var(--lg-bg)}
+.pod-2{background-image:radial-gradient(240px 140px at 50% 0%,rgba(48,209,88,.22),transparent 70%),var(--lg-bg)}
+.pod-3{background-image:radial-gradient(240px 140px at 50% 0%,rgba(190,205,230,.16),transparent 70%),var(--lg-bg)}
 .pod.me{box-shadow:0 0 0 1px var(--blue),var(--lg-drop),var(--lg-rim)}
-.notif-row.unread,.lb-row.me{background:linear-gradient(rgba(47,127,247,.2),rgba(47,127,247,.1)),var(--lg-bg)}
-
-/* блик при наведении и фокусе — тот же градиент, без новых слоёв */
-.btn-ghost:hover,.px-btn:hover,.cp-btn:hover,.round-btn:hover,.cat-chip:hover,.side-link:hover,.submode:hover,.rl-bet:hover,.mine:hover,.lk-cell:hover,.ava-pick:hover,.icon-btn:hover,.rail-btn:hover,.search-box:focus-within,.text-input:focus{background:var(--lg-bg-hover)}
+.notif-row.unread,.lb-row.me{background-image:linear-gradient(rgba(10,132,255,.2),rgba(10,132,255,.1)),var(--lg-bg)}
+/* блик при наведении и фокусе — тот же градиент */
+.btn-ghost:hover,.px-btn:hover,.cp-btn:hover,.round-btn:hover,.cat-chip:hover,.side-link:hover,.submode:hover,.rl-bet:hover,.mine:hover,.lk-cell:hover,.ava-pick:hover,.icon-btn:hover,.rail-btn:hover,.search-box:focus-within,.text-input:focus,.bal-pill:hover{background-image:var(--lg-bg-h)}
 /* цветные состояния возвращаем поверх hover */
-.cat-chip.active,.side-link.active,.rail-group .rail-btn.active,.icon-btn.active{background:var(--lg-bg-hover)}
-.lk-cell.sel{background:var(--blue);border-color:transparent}
-.lk-cell.hit{background:#1f7a4d;border-color:rgba(43,213,118,.7)}
-.mine.gem{background:#0e3b2a;border-color:rgba(43,213,118,.55)}
-.mine.bomb{background:#4a1420;border-color:rgba(255,82,82,.55)}
-.rl-bet.active{background:var(--blue);color:#fff}
-.cp-btn.ok{background:var(--blue);color:#fff}
-.ava-pick.selected{background:var(--blue-soft);border-color:var(--blue)}
-
-/* 3) цветные плитки, баннеры и окна игр — цвет сохраняем, добавляем стеклянную кромку и блик */
+.cat-chip.active,.side-link.active,.rail-group .rail-btn.active,.icon-btn.active{background-image:var(--lg-bg-h);background-color:rgba(255,255,255,.14)}
+.lk-cell.sel{background-image:none;background-color:var(--blue);border-color:transparent}
+.lk-cell.hit{background-image:none;background-color:#1f7a4d;border-color:rgba(48,209,88,.7)}
+.mine.gem{background-image:none;background-color:#0e3b2a;border-color:rgba(48,209,88,.55)}
+.mine.bomb{background-image:none;background-color:#4a1420;border-color:rgba(255,69,58,.55)}
+.rl-bet.active,.cp-btn.ok{background-image:none;background-color:var(--blue);color:#fff}
+.ava-pick.selected{background-image:none;background-color:var(--blue-soft);border-color:var(--blue)}
+/* цветные плитки, баннеры и окна игр: цвет сохраняем, добавляем стеклянную кромку */
 .gc-art::before{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.18),inset 1px 0 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.12)}
 .page-banner{border-color:var(--lg-line)}
 .page-banner::after{border-radius:inherit;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.14)}
 .island,.slot-machine,.bj-table,.si-pill,.reels-frame{
-  border-color:rgba(255,255,255,.24);
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.14),0 16px 34px -18px rgba(0,0,0,.8);
+  border-color:rgba(255,255,255,.22);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.12),0 14px 30px -18px rgba(0,0,0,.8);
 }
-.bj-table{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.14),inset 0 0 46px rgba(0,0,0,.35),0 16px 34px -18px rgba(0,0,0,.8)}
-.btn-gold,.wallet-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.22),0 10px 22px -12px rgba(0,0,0,.7)}
+.bj-table{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 46px rgba(0,0,0,.35),0 14px 30px -18px rgba(0,0,0,.8)}
+.btn-gold,.wallet-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.22),0 8px 18px -12px rgba(0,0,0,.7)}
 
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .notif-panel,.side-nav,.bal-pill,.dock-pill,.cookie,.toast{background:linear-gradient(180deg,#273140,#151b24 60%,#1c242f)}
+/* ---------- интерфейс как на iOS ---------- */
+/* плавающая верхняя капсула: бренд, баланс и кнопки в одном стекле */
+.app-header{padding:calc(10px + env(safe-area-inset-top)) 16px 0}
+.header-row{
+  height:58px;padding:0 8px 0 12px;border-radius:29px;
+  background-color:rgba(28,28,30,.62);background-image:var(--lg-bg);
+  border:1px solid var(--lg-line);
+  box-shadow:var(--lg-drop),var(--lg-rim);
 }
-
-/* ---------- скругление в стиле iOS: единая шкала радиусов ---------- */
-.panel,.stage-window,.page-banner,.promo-card,.wr-hero,.notif-panel,.slot-machine,.bj-table,.cookie{
-  border-radius:26px;
-}
+.brand-tree,.brand-text{animation:none}
+.brand-text{font-size:20px;letter-spacing:-.025em}
+/* крупные заголовки */
+.sect-title.big{font-size:clamp(26px,3vw,34px);letter-spacing:-.025em}
+.stage-title{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
+/* сегментированные переключатели */
+.cat-chip{height:40px;font-size:14px}
+.cat-chip.active{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 6px rgba(0,0,0,.25)}
+/* переключатели как в iOS */
+.slider-sw{background:rgba(120,120,128,.32);border-color:transparent}
+.slider-sw::after{background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.switch input:checked+.slider-sw{background:var(--green)}
+/* блик кнопки — только transform (не пересчитывает вёрстку) */
+.btn-gold::after{left:0;transform:translateX(-180%) skewX(-18deg);animation:festiveShineX 6s ease-in-out infinite}
+@keyframes festiveShineX{0%,70%{transform:translateX(-180%) skewX(-18deg)}92%,100%{transform:translateX(360%) skewX(-18deg)}}
+/* заставка: после скрытия анимации выключаются */
+.splash.hide *{animation:none!important}
+/* скругления: одна шкала */
+.panel,.stage-window,.page-banner,.promo-card,.wr-hero,.notif-panel,.slot-machine,.bj-table,.cookie{border-radius:26px}
 .side-nav{border-radius:30px}
-.reels-frame,.island,.stat-card,.chart-card,.wr-card,.task,.pod{
-  border-radius:22px;
-}
-.lb-row,.notif-row,.feed-row,.strip,.ticker,.stat-row .cell,.lb-empty,.games-empty{
-  border-radius:18px;
-}
-.gc-art,.die,.reel,.btn-danger{
-  border-radius:20px;
-}
-.bet-pill,.text-input,.lk-cell,.mine,.ava-pick,.menu-link,.side-link,.icon-btn,.rail-btn,.slot-ico,.rail-burger{
-  border-radius:16px;
-}
+.reels-frame,.island,.stat-card,.chart-card,.wr-card,.task,.pod{border-radius:22px}
+.lb-row,.notif-row,.feed-row,.strip,.ticker,.stat-row .cell,.lb-empty,.games-empty{border-radius:18px}
+.gc-art,.die,.reel,.btn-danger{border-radius:20px}
+.bet-pill,.text-input,.lk-cell,.mine,.ava-pick,.menu-link,.side-link,.icon-btn,.rail-btn,.slot-ico,.rail-burger{border-radius:16px}
 .rail-group{border-radius:28px}
 .card{border-radius:14px}
-.notif-ico,.island-ico,.island-close,.task-ico{
-  border-radius:14px;
-}
-.pc-badge,.gc-badge,.stage-chip,.notif-clear,.lb-name em{
-  border-radius:999px;
-}
+.notif-ico,.island-ico,.island-close,.task-ico{border-radius:14px}
+.pc-badge,.gc-badge,.stage-chip,.notif-clear,.lb-name em{border-radius:999px}
+.search-box{border-radius:18px}
 code{border-radius:8px}
 ::-webkit-scrollbar-thumb{border-radius:999px}
 .h-dot{border-radius:10px}
-.search-box{border-radius:18px}
+
+/* ---------- режим экономии: слабое устройство или низкий FPS ---------- */
+.lite .dock-pill,.lite .side-nav,.lite .notif-panel,.lite .cookie,.lite .toast{
+  -webkit-backdrop-filter:none;backdrop-filter:none;background-color:#1c1c1e;background-image:none;
+}
+.lite .panel,.lite .stage-window,.lite .stat-card,.lite .chart-card,.lite .task,.lite .wr-card,.lite .notif-row,.lite .lb-row,.lite .ticker,.lite .stat-row .cell,.lite .feed-row,.lite .strip,.lite .promo-card,.lite .pod,.lite .text-input,.lite .search-box,.lite .bet-pill,.lite .slot-ico,.lite .task-ico,.lite .notif-ico,.lite .score-pill,.lite .side-link.active,.lite .rail-group,.lite .rail-burger,.lite .round-btn,.lite .btn-ghost,.lite .px-btn,.lite .cp-btn,.lite .submode,.lite .rl-bet,.lite .lk-cell,.lite .mine,.lite .ava-pick,.lite .top-status,.lite .bal-pill,.lite .header-row{
+  background-image:none;background-color:#1c1c1e;box-shadow:none;
+}
+.lite .garland,.lite .ticker-track,.lite .dot-pulse,.lite .tk-dot,.lite .si-dot,.lite .live-dot,.lite .btn-gold::after,.lite .splash-tree{animation:none!important}
+.lite .page.active :is(.promo-card,.panel,.game-card,.stat-card,.chart-card,.task,.wr-card,.wr-hero,.lb-row,.pod,.cell,.ava-pick,.feed-row,.strip,.profile-card,.top-status){animation:none!important}
+.lite #snow{display:none}
+
+#snow{display:none!important}
+.page-banner::before,.promo-card::before,.stage-window::before{display:none!important}
+.lite body{background:linear-gradient(180deg,#0a0f1a,#120d1f)!important}
+.lite body::before,.lite body::after{display:none!important;animation:none!important}
+@media (prefers-reduced-motion: reduce){body::before,body::after{animation:none!important}}
+
+/* =========================================================
+   ПЛАВНЫЕ АНИМАЦИИ · ПОЯВЛЕНИЕ · ВЫДВИЖЕНИЕ · НАЖАТИЕ
+   только transform и opacity: дешево даже для слабых устройств
+   ========================================================= */
+@keyframes cardIn{from{opacity:0;transform:translate3d(0,16px,0) scale(.975)}to{opacity:1;transform:none}}
+@keyframes slideInLeft{from{opacity:0;transform:translate3d(-22px,0,0)}to{opacity:1;transform:none}}
+@keyframes dropIn{from{opacity:0;transform:translate3d(0,-14px,0) scale(.97)}to{opacity:1;transform:none}}
+@keyframes riseUp{from{opacity:0;transform:translate3d(0,26px,0) scale(.9)}to{opacity:1;transform:none}}
+@keyframes hitPop{0%{transform:scale(1)}55%{transform:scale(1.14)}100%{transform:scale(1.06)}}
+@keyframes tilePop{0%{transform:scale(.72)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes balBump{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+/* 1. контент страницы выезжает волной снизу вверх */
+.page.active :is(.page-banner,.promo-card,.panel,.game-card,.stat-card,.chart-card,.task,.wr-card,.wr-hero,.lb-row,.pod,.cell,.ava-pick,.feed-row,.strip,.profile-card,.top-status,.stage-head,.stage-window,.ticker){
+  animation:cardIn .56s var(--ease-out) backwards;
+  animation-delay:calc(var(--st,0)*45ms);
+}
+.page.active :nth-child(1){--st:0}
+.page.active :nth-child(2){--st:1}
+.page.active :nth-child(3){--st:2}
+.page.active :nth-child(4){--st:3}
+.page.active :nth-child(5){--st:4}
+.page.active :nth-child(6){--st:5}
+.page.active :nth-child(7){--st:6}
+.page.active :nth-child(n+8){--st:7}
+
+/* 2. выдвижное меню: строки выезжают слева по очереди */
+.side-nav.open .drawer-head,.side-nav.open .side-title{animation:slideInLeft .32s var(--ease-out) backwards}
+.side-nav.open .side-link{animation:slideInLeft .32s var(--ease-out) backwards}
+.side-nav.open :nth-child(1){--st:0}
+.side-nav.open :nth-child(2){--st:1}
+.side-nav.open :nth-child(3){--st:2}
+.side-nav.open :nth-child(4){--st:3}
+.side-nav.open :nth-child(5){--st:4}
+.side-nav.open :nth-child(6){--st:5}
+.side-nav.open :nth-child(7){--st:6}
+.side-nav.open :nth-child(n+8){--st:7}
+
+/* 3. панель уведомлений: строки падают сверху по очереди */
+.notif-panel{transform:translate3d(0,-14px,0) scale(.95);transition:transform .3s var(--ease-spring),opacity .18s,visibility .3s}
+.notif-panel.open .notif-head{animation:dropIn .28s var(--ease-out) backwards}
+.notif-panel.open .notif-row{animation:dropIn .28s var(--ease-out) backwards}
+.notif-panel.open :nth-child(1){--st:0}
+.notif-panel.open :nth-child(2){--st:1}
+.notif-panel.open :nth-child(3){--st:2}
+.notif-panel.open :nth-child(4){--st:3}
+.notif-panel.open :nth-child(5){--st:4}
+.notif-panel.open :nth-child(6){--st:5}
+.notif-panel.open :nth-child(7){--st:6}
+.notif-panel.open :nth-child(n+8){--st:7}
+
+/* 4. тост: пружинистый выезд сверху */
+.toast{transform:translate3d(-50%,-18px,0) scale(.9);transition:transform .38s var(--ease-spring),opacity .22s}
+.toast.show{transform:translate3d(-50%,0,0) scale(1)}
+
+/* 5. отклик на нажатие */
+.icon-btn,.side-link,.menu-link{transition:transform .22s var(--ease-spring),background-color .16s,background-image .16s,color .16s,border-color .16s}
+.icon-btn:active{transform:scale(.91)}
+.side-link:active,.menu-link:active{transform:scale(.98)}
+
+/* 6. игра: вспышки результата */
+.lk-cell.hit{animation:hitPop .45s var(--ease-pop)}
+.mine.opened{animation:tilePop .38s var(--ease-pop)}
+.bal-pill.bump{animation:balBump .42s var(--ease-out)}
+
+/* 7. старт после заставки: шапка и нижняя панель плавно выезжают */
+body.booted .header-row{animation:dropIn .55s var(--ease-out) both}
+body.booted .dock-pill{animation:riseUp .62s var(--ease-spring) both}
+
+/* 8. лёгкое приподнимание карточек на мышке */
+@media (hover:hover) and (pointer:fine){
+  .promo-card,.task,.wr-card,.lb-row,.stat-card{transition:transform .26s var(--ease-out),background-color .18s,border-color .18s,box-shadow .26s}
+  .promo-card:hover,.task:hover,.wr-card:hover,.lb-row:hover,.stat-card:hover{transform:translateY(-2px)}
+}
+
+/* 9. режим экономии: новые анимации выключаем */
+.lite body.booted .header-row,.lite body.booted .dock-pill,.lite .side-nav.open *,.lite .notif-panel.open *,.lite .game-stage.open .stage-window,.lite .lk-cell.hit,.lite .mine.opened,.lite .bal-pill.bump{animation:none!important}
